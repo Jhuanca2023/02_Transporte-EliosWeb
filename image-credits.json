@@ -1,319 +1,337 @@
 [
- {
-  "file": "assets/images/hero/carretera-nocturna-luces.webp",
-  "source": "Unsplash (vía Wikimedia Commons)",
-  "title": "Lightstreaks (Unsplash).jpg",
-  "author": "Jonathan Denney jdenney",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:Lightstreaks_(Unsplash).jpg"
- },
- {
-  "file": "assets/images/hero/camion-ruta-montana-noche.webp",
-  "source": "Unsplash (vía Wikimedia Commons)",
-  "title": "Sky Route (Unsplash).jpg",
-  "author": "Seb Creativo sebcreativo",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:Sky_Route_(Unsplash).jpg"
- },
- {
-  "file": "assets/images/hero/valle-carretera-atardecer.webp",
-  "source": "Unsplash (vía Wikimedia Commons)",
-  "title": "Zigzagging mountain road (Unsplash).jpg",
-  "author": "Blair Fraser mrblairfraser",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:Zigzagging_mountain_road_(Unsplash).jpg"
- },
- {
-  "file": "assets/images/services/camion-carga-panamericana-peru.webp",
-  "source": "Wikimedia Commons",
-  "title": "PanAmericanHighwayPeru.jpg",
-  "author": "Markus Leupold-Löwenthal",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:PanAmericanHighwayPeru.jpg"
- },
- {
-  "file": "assets/images/services/conductor-vista-carretera.webp",
-  "source": "Unsplash (vía Wikimedia Commons)",
-  "title": "Evening car trip (Unsplash).jpg",
-  "author": "Patrick Tomasso impatrickt",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:Evening_car_trip_(Unsplash).jpg"
- },
- {
-  "file": "assets/images/services/camion-montanas-tormenta.webp",
-  "source": "Unsplash (vía Wikimedia Commons)",
-  "title": "Highway 395, Indio, United States (Unsplash).jpg",
-  "author": "Robson Hatsukami Morgan robsonhmorgan",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:Highway_395,_Indio,_United_States_(Unsplash).jpg"
- },
- {
-  "file": "assets/images/fleet/carretera-curva-atardecer.webp",
-  "source": "Unsplash (vía Wikimedia Commons)",
-  "title": "Twin Peaks sunset. (Unsplash).jpg",
-  "author": "Joshua Sortino sortino",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:Twin_Peaks_sunset._(Unsplash).jpg"
- },
- {
-  "file": "assets/images/about/volcan-misti-arequipa.webp",
-  "source": "Wikimedia Commons",
-  "title": "Volcán Misti desde Arequipa, Perú, 2015-08-02, DD 03.JPG",
-  "author": "Diego Delso",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Misti_desde_Arequipa,_Per%C3%BA,_2015-08-02,_DD_03.JPG"
- },
- {
-  "file": "assets/images/about/casco-seguridad.webp",
-  "source": "Wikimedia Commons",
-  "title": "Yellow hard hat.jpg",
-  "author": "רנדום",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Yellow_hard_hat.jpg"
- },
- {
-  "file": "assets/images/about/carretera-andina-nevado.webp",
-  "source": "Unsplash (vía Wikimedia Commons)",
-  "title": "Road towards Mount Cook (Unsplash).jpg",
-  "author": "Jean-Pierre Brungs johnnyabroad",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:Road_towards_Mount_Cook_(Unsplash).jpg"
- },
- {
-  "file": "assets/images/hero/carretera-desierto-aerea.webp",
-  "source": "Unsplash (vía Wikimedia Commons)",
-  "title": "Arizona Heat (Unsplash).jpg",
-  "author": "Matt Howard thematthoward",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:Arizona_Heat_(Unsplash).jpg"
- },
- {
-  "file": "assets/images/services/panamericana-sur-peru.webp",
-  "source": "Wikimedia Commons",
-  "title": "14-Pan-American Highway (Peru)-nX-10.jpg",
-  "author": "PsamatheM",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:14-Pan-American_Highway_(Peru)-nX-10.jpg"
- },
- {
-  "file": "assets/images/services/serpentinas-montana.webp",
-  "source": "Unsplash (vía Wikimedia Commons)",
-  "title": "Dirt road up the dry mountain (Unsplash).jpg",
-  "author": "Cagatay Orhan cagatayorhan",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:Dirt_road_up_the_dry_mountain_(Unsplash).jpg"
- },
- {
-  "file": "assets/images/hero/flota-mercedes-actros-elio.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "transporteselios2.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/equipo-elio-flota-arequipa.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "transporteseliosnosotros.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/fleet/cisternas-volvo-elio.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "transporteseliosperu.jpg",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/fleet/cisterna-combustible-volvo.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "flota1.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/fleet/equipo-respuesta-emergencias.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "flota2.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/fleet/patio-unidades-planta.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "foto3.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/fleet/patio-cisternas.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "foto4.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/services/cisterna-ruta-andina.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "servicio4.jpg",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/services/actros-cisterna-atardecer.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "servicio3.jpg",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/services/camioneta-escolta.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "25.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/oficinas-administrativas.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "foto1.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/grifo-planta.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "foto2.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/simulacro-extintores.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "personal1.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/primeros-auxilios.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "personal2.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/capacitacion-conductores.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "personal4.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/inspeccion-preoperacional.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "nos_foto1.jpg",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/certifications/sgs-iso-9001-2015.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "sgs_iso_9001_2015_pe14175306_es.jpg",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/personal-01.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "personal1.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/personal-02.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "personal2.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/personal-03.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "personal3.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/personal-04.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "personal4.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/charla-capacitacion-sala.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "nos_foto (sitio actual)",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/protocolo-higiene-ingreso.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "nos_foto (sitio actual)",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/about/protocolo-prevencion-covid.webp",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "nos_foto (sitio actual)",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- },
- {
-  "file": "assets/images/brand/elio-logo-oficial-color.png",
-  "source": "Transportes Elio S.A.C. (transporteselio.com)",
-  "title": "elio-logo-oficial-color.png",
-  "author": "Transportes Elio S.A.C.",
-  "license": "Material institucional de la empresa",
-  "url": "https://transporteselio.com/"
- }
+  {
+    "file": "assets/images/hero/carretera-nocturna-luces.webp",
+    "source": "Unsplash (vía Wikimedia Commons)",
+    "title": "Lightstreaks (Unsplash).jpg",
+    "author": "Jonathan Denney jdenney",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Lightstreaks_(Unsplash).jpg"
+  },
+  {
+    "file": "assets/images/hero/camion-ruta-montana-noche.webp",
+    "source": "Unsplash (vía Wikimedia Commons)",
+    "title": "Sky Route (Unsplash).jpg",
+    "author": "Seb Creativo sebcreativo",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Sky_Route_(Unsplash).jpg"
+  },
+  {
+    "file": "assets/images/hero/valle-carretera-atardecer.webp",
+    "source": "Unsplash (vía Wikimedia Commons)",
+    "title": "Zigzagging mountain road (Unsplash).jpg",
+    "author": "Blair Fraser mrblairfraser",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Zigzagging_mountain_road_(Unsplash).jpg"
+  },
+  {
+    "file": "assets/images/services/camion-carga-panamericana-peru.webp",
+    "source": "Wikimedia Commons",
+    "title": "PanAmericanHighwayPeru.jpg",
+    "author": "Markus Leupold-Löwenthal",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:PanAmericanHighwayPeru.jpg"
+  },
+  {
+    "file": "assets/images/services/conductor-vista-carretera.webp",
+    "source": "Unsplash (vía Wikimedia Commons)",
+    "title": "Evening car trip (Unsplash).jpg",
+    "author": "Patrick Tomasso impatrickt",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Evening_car_trip_(Unsplash).jpg"
+  },
+  {
+    "file": "assets/images/services/camion-montanas-tormenta.webp",
+    "source": "Unsplash (vía Wikimedia Commons)",
+    "title": "Highway 395, Indio, United States (Unsplash).jpg",
+    "author": "Robson Hatsukami Morgan robsonhmorgan",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Highway_395,_Indio,_United_States_(Unsplash).jpg"
+  },
+  {
+    "file": "assets/images/fleet/carretera-curva-atardecer.webp",
+    "source": "Unsplash (vía Wikimedia Commons)",
+    "title": "Twin Peaks sunset. (Unsplash).jpg",
+    "author": "Joshua Sortino sortino",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Twin_Peaks_sunset._(Unsplash).jpg"
+  },
+  {
+    "file": "assets/images/about/volcan-misti-arequipa.webp",
+    "source": "Wikimedia Commons",
+    "title": "Volcán Misti desde Arequipa, Perú, 2015-08-02, DD 03.JPG",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Misti_desde_Arequipa,_Per%C3%BA,_2015-08-02,_DD_03.JPG"
+  },
+  {
+    "file": "assets/images/about/casco-seguridad.webp",
+    "source": "Wikimedia Commons",
+    "title": "Yellow hard hat.jpg",
+    "author": "רנדום",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Yellow_hard_hat.jpg"
+  },
+  {
+    "file": "assets/images/about/carretera-andina-nevado.webp",
+    "source": "Unsplash (vía Wikimedia Commons)",
+    "title": "Road towards Mount Cook (Unsplash).jpg",
+    "author": "Jean-Pierre Brungs johnnyabroad",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Road_towards_Mount_Cook_(Unsplash).jpg"
+  },
+  {
+    "file": "assets/images/hero/carretera-desierto-aerea.webp",
+    "source": "Unsplash (vía Wikimedia Commons)",
+    "title": "Arizona Heat (Unsplash).jpg",
+    "author": "Matt Howard thematthoward",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Arizona_Heat_(Unsplash).jpg"
+  },
+  {
+    "file": "assets/images/services/panamericana-sur-peru.webp",
+    "source": "Wikimedia Commons",
+    "title": "14-Pan-American Highway (Peru)-nX-10.jpg",
+    "author": "PsamatheM",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:14-Pan-American_Highway_(Peru)-nX-10.jpg"
+  },
+  {
+    "file": "assets/images/services/serpentinas-montana.webp",
+    "source": "Unsplash (vía Wikimedia Commons)",
+    "title": "Dirt road up the dry mountain (Unsplash).jpg",
+    "author": "Cagatay Orhan cagatayorhan",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Dirt_road_up_the_dry_mountain_(Unsplash).jpg"
+  },
+  {
+    "file": "assets/images/hero/flota-mercedes-actros-elio.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "transporteselios2.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/equipo-elio-flota-arequipa.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "transporteseliosnosotros.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/fleet/cisternas-volvo-elio.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "transporteseliosperu.jpg",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/fleet/cisterna-combustible-volvo.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "flota1.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/fleet/equipo-respuesta-emergencias.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "flota2.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/fleet/patio-unidades-planta.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "foto3.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/fleet/patio-cisternas.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "foto4.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/services/cisterna-ruta-andina.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "servicio4.jpg",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/services/actros-cisterna-atardecer.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "servicio3.jpg",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/services/camioneta-escolta.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "25.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/oficinas-administrativas.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "foto1.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/grifo-planta.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "foto2.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/simulacro-extintores.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "personal1.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/primeros-auxilios.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "personal2.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/capacitacion-conductores.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "personal4.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/inspeccion-preoperacional.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "nos_foto1.jpg",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/certifications/sgs-iso-9001-2015.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "sgs_iso_9001_2015_pe14175306_es.jpg",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/personal-01.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "personal1.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/personal-02.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "personal2.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/personal-03.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "personal3.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/personal-04.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "personal4.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/charla-capacitacion-sala.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "nos_foto (sitio actual)",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/protocolo-higiene-ingreso.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "nos_foto (sitio actual)",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/about/protocolo-prevencion-covid.webp",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "nos_foto (sitio actual)",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/brand/elio-logo-oficial-color.png",
+    "source": "Transportes Elio S.A.C. (transporteselio.com)",
+    "title": "elio-logo-oficial-color.png",
+    "author": "Transportes Elio S.A.C.",
+    "license": "Material institucional de la empresa",
+    "url": "https://transporteselio.com/"
+  },
+  {
+    "file": "assets/images/services/descarga-combustible-cisterna.webp",
+    "source": "Wikimedia Commons",
+    "title": "Fuel tank truck delievering fuel to petrol station 20180604.jpg",
+    "author": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fuel_tank_truck_delievering_fuel_to_petrol_station_20180604.jpg"
+  },
+  {
+    "file": "assets/images/services/terminal-almacenamiento-combustible.webp",
+    "source": "Wikimedia Commons",
+    "title": "Chile-03183 - Vinapu Terminal (49072985261).jpg",
+    "author": "Dennis G. Jarvis",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chile-03183_-_Vinapu_Terminal_(49072985261).jpg"
+  }
 ]

@@ -1,51 +1,59 @@
 /* =========================================================================
-   ANIMACIONES
-   Estados iniciales solo cuando JS + GSAP están activos (html.js-anim).
-   Sin JS o con prefers-reduced-motion, todo el contenido es visible.
-   Solo se animan transform, opacity y clip-path (GPU).
+   ANIMACIONES — estados iniciales
+   Solo se aplican cuando JS + GSAP están activos (html.js-anim).
+   Sin JS o con prefers-reduced-motion todo el contenido es visible.
+   Se animan transform, opacity y clip-path (GPU).
    ========================================================================= */
 
-html.js-anim [data-reveal="up"]    { opacity: 0; transform: translateY(48px); }
-html.js-anim [data-reveal="down"]  { opacity: 0; transform: translateY(-32px); }
-html.js-anim [data-reveal="left"]  { opacity: 0; transform: translateX(-64px); }
-html.js-anim [data-reveal="right"] { opacity: 0; transform: translateX(64px); }
+/* ---------- Revelados por scroll (data-reveal) ---------- */
+html.js-anim [data-reveal="up"]    { opacity: 0; transform: translateY(44px); }
+html.js-anim [data-reveal="left"]  { opacity: 0; transform: translateX(-56px); }
+html.js-anim [data-reveal="right"] { opacity: 0; transform: translateX(56px); }
 html.js-anim [data-reveal="fade"]  { opacity: 0; }
 html.js-anim [data-reveal="scale"] { opacity: 0; transform: scale(0.94); }
-html.js-anim [data-reveal="mask"]  { clip-path: inset(100% 0 0 0); }
-html.js-anim [data-reveal="mask-left"] { clip-path: inset(0 100% 0 0); }
-html.js-anim [data-reveal="mask"] img,
-html.js-anim [data-reveal="mask-left"] img { transform: scale(1.25); }
-html.js-anim [data-stagger] > * { opacity: 0; transform: translateY(32px); }
+html.js-anim [data-reveal="mask"]       { clip-path: inset(100% 0 0 0 round var(--radius-md)); }
+html.js-anim [data-reveal="mask-left"]  { clip-path: inset(0 100% 0 0 round var(--radius-md)); }
+html.js-anim [data-reveal="mask-right"] { clip-path: inset(0 0 0 100% round var(--radius-md)); }
+html.js-anim [data-reveal="mask-top"]   { clip-path: inset(0 0 100% 0 round var(--radius-md)); }
+html.js-anim [data-reveal^="mask"] img  { transform: scale(1.25); }
+
+/* ---------- Grupos escalonados (data-stagger) ---------- */
+html.js-anim [data-stagger] > *         { opacity: 0; transform: translateY(32px); }
+html.js-anim [data-stagger="scale"] > * { opacity: 0; transform: scale(0.9); }
+html.js-anim [data-stagger="left"] > *  { opacity: 0; transform: translateX(-40px); }
+html.js-anim [data-stagger="right"] > * { opacity: 0; transform: translateX(40px); }
+html.js-anim [data-stagger="flip"] > *  { opacity: 0; transform: none; }
+[data-stagger="flip"] { perspective: 1200px; }
+
+/* ---------- Titulares por líneas y letras ---------- */
 html.js-anim [data-split] .line > span { transform: translateY(105%); }
+[data-split-chars] { overflow: hidden; padding-bottom: 0.06em; }
+
+/* ---------- Banner: textos y collage ---------- */
 html.js-anim [data-hero-fade] { opacity: 0; transform: translateY(24px); }
+html.js-anim .hero-full > .hero-slider .hero-slider__stage { transform: scale(1.1); }
+html.js-anim .hero-full__veil { opacity: 0; }
+html.js-anim .hero-full [data-pop] { opacity: 0; transform: translateY(24px) scale(0.92); }
+html.js-anim .hero-quick__list > li { opacity: 0; transform: translateY(30px); }
+html.js-anim [data-collage] .collage__main  { clip-path: inset(12% 12% 12% 12% round 32px); }
+html.js-anim [data-collage] .collage__main .hero-slider__stage,
+html.js-anim [data-collage] .collage__main > img { transform: scale(1.3); }
+html.js-anim [data-collage] .collage__inset { opacity: 0; transform: translate(-30px, 40px) rotate(-4deg); }
+html.js-anim [data-collage] [data-pop] { opacity: 0; transform: translateY(24px) scale(0.92); }
+html.js-anim [data-collage] .collage__shape { opacity: 0; transform: rotate(-12deg) scale(0.8); }
 
-/* Palabras con scrub de opacidad */
-[data-scrub-words] .w { opacity: 1; }
-html.js-anim [data-scrub-words] .w { opacity: 0.16; }
-
-/* Indicador de scroll del hero */
-.scroll-cue { display: inline-flex; align-items: center; gap: var(--space-3); font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; }
-.scroll-cue__bar { position: relative; width: 1px; height: 56px; background: rgba(255,255,255,0.25); overflow: hidden; }
-.scroll-cue__bar::after {
-  content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 40%;
-  background: var(--green-400); animation: cue 2.2s var(--ease-in-out) infinite;
-}
-@keyframes cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(260%); } }
-
-/* Líneas de carril en movimiento */
-.road-dash {
-  height: 3px; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.7) 0 44px, transparent 44px 88px);
-  background-size: 88px 3px; animation: road 1.6s linear infinite;
-}
-@keyframes road { to { background-position: -88px 0; } }
-
-/* Pulso de nodo en mapa de rutas */
+/* ---------- Animaciones continuas ---------- */
 .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s var(--ease-out) infinite; }
 @keyframes pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 
-/* Parpadeo de estado "en verificación" */
-.blink { animation: blink 1.8s ease-in-out infinite; }
-@keyframes blink { 50% { opacity: 0.35; } }
+/* Brillo de las tarjetas con inclinación 3D */
+.tilt-glare { position: relative; transform-style: preserve-3d; will-change: transform; }
+.tilt-glare::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(0, 98, 160, 0.08), transparent 45%);
+  opacity: 0; transition: opacity 300ms ease;
+}
+@media (hover: hover) and (pointer: fine) { .tilt-glare:hover::after { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -58,32 +66,5 @@ html.js-anim [data-scrub-words] .w { opacity: 0.16; }
   .btn::before, .media--zoom img, .nav__link span { transition: none; }
 }
 
-/* v2 — variantes adicionales */
-html.js-anim [data-reveal="mask-right"] { clip-path: inset(0 0 0 100%); }
-html.js-anim [data-reveal="mask-top"]   { clip-path: inset(0 0 100% 0); }
-html.js-anim [data-reveal="mask-right"] img,
-html.js-anim [data-reveal="mask-top"] img { transform: scale(1.25); }
-html.js-anim [data-reveal="blur"] { opacity: 0; filter: blur(10px); transform: translateY(16px); }
-html.js-anim [data-stagger="scale"] > * { opacity: 0; transform: scale(0.9); }
-html.js-anim [data-stagger="left"] > * { opacity: 0; transform: translateX(-40px); }
-html.js-anim [data-stagger="right"] > * { opacity: 0; transform: translateX(40px); }
-[data-split-chars] { overflow: hidden; padding-bottom: 0.06em; }
-
-/* Mosaicos de hero (Servicios, Nosotros): estado inicial antes del revelado */
-html.js-anim [data-hero-mosaic] figure { clip-path: inset(100% 0 0 0); }
-html.js-anim [data-hero-mosaic] img:not(.hero-slide img),
-html.js-anim [data-hero-mosaic] .hero-slider__stage { transform: scale(1.3); }
-html.js-anim [data-hero-mosaic] .hero-mosaic__tag { opacity: 0; }
-
-/* Tarjetas que caen en 3D (data-stagger="flip") */
-html.js-anim [data-stagger="flip"] > * { opacity: 0; transform: none; }
-[data-stagger="flip"] { perspective: 1200px; }
-
-/* Brillo de las tarjetas con inclinación 3D */
-.tilt-glare { position: relative; transform-style: preserve-3d; will-change: transform; }
-.tilt-glare::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.14), transparent 45%);
-  opacity: 0; transition: opacity 300ms ease;
-}
-@media (hover: hover) and (pointer: fine) { .tilt-glare:hover::after { opacity: 1; } }
+/* ---------- Profundidad 3D al entrar y salir con el scroll ([data-3d]) ---------- */
+[data-3d] { transform-style: preserve-3d; will-change: transform; }

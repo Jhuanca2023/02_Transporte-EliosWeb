@@ -1,0 +1,43 @@
+<?php
+ $cfg=$emailConfig??\App\Support\EmailTemplate::config();
+ $kind=$emailType??'contacto';$d=$datos??[];
+ $vars=['nombre'=>$nombre??$txt_nombre??'','asunto'=>$txt_asunto??$txt_puesto??'','puesto'=>$txt_puesto??'','codigo'=>'','estado'=>'','contenido'=>''];
+ $copy=$cfg['templates'][$kind]??\App\Support\EmailTemplate::catalog()[$kind];
+ $heading=\App\Support\EmailTemplate::text($copy['titulo'],$vars);$intro=\App\Support\EmailTemplate::text($copy['intro']??'',$vars);
+ $preview=(bool)($emailPreview??false);$logo=\App\Support\EmailTemplate::image($cfg['logo_path'],$message??null,$preview);$banner=$cfg['banner_activo']?\App\Support\EmailTemplate::image($cfg['banner_path'],$message??null,$preview):null;
+ $action=null;$fallback=false;
+ if($kind==='verificacion'){$action=\Illuminate\Support\Facades\Route::has('user.verify')?route('user.verify',$token??''):null;$fallback=(bool)$action;}
+ elseif($kind==='recuperacion'){$action=\Illuminate\Support\Facades\Route::has('reset.password.get')?route('reset.password.get',$token??''):null;$fallback=(bool)$action;}
+elseif($kind==='contacto'){
+   $phone=preg_replace('/\D/','',(string)($txt_telefono??''));
+   if(strlen($phone)===9)$phone='51'.$phone;
+   $action=filter_var($txt_email??'',FILTER_VALIDATE_EMAIL)?'mailto:'.$txt_email.'?subject='.rawurlencode('Re: '.($txt_asunto??'')):($phone?'https://wa.me/'.$phone:url('/admin/contacto-mensajes/index'));
+   if(!filter_var($txt_email??'',FILTER_VALIDATE_EMAIL))$copy['boton']=$phone?'Responder por WhatsApp':'Ver mensaje';
+ }
+ elseif($kind==='postulacion'){$action=url('/admin/bolsa/postulaciones');}
+ else $action=$d['url']??null;
+ $baja=$d['baja']??$unsubscribeLink??null;
+?>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?php echo e($heading); ?></title><style>body{margin:0;padding:0}table{border-collapse:collapse}img{border:0;outline:none;text-decoration:none}a{color:<?php echo e($cfg['acento']); ?>}@media(max-width:600px){.email-pad{padding:24px 20px!important}.email-heading{font-size:26px!important}.email-table td,.email-table th{padding:10px 8px!important}.email-footer{padding:26px 20px!important}}</style></head>
+<body style="margin:0;background:<?php echo e($cfg['fondo']); ?>;font-family:Arial,Helvetica,sans-serif;color:<?php echo e($cfg['texto']); ?>">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="<?php echo e($cfg['ancho']); ?>" cellpadding="0" cellspacing="0" style="width:100%;max-width:<?php echo e($cfg['ancho']); ?>px;background:#ffffff;border-radius:<?php echo e($cfg['radio']); ?>px;overflow:hidden">
+<tr><td align="<?php echo e($cfg['alineacion']); ?>" style="padding:24px;background:<?php echo e($cfg['cabecera']); ?>;border-top:4px solid <?php echo e($cfg['acento']); ?>"><?php if($logo): ?><img data-email-logo src="<?php echo e($logo); ?>" alt="<?php echo e($cfg['empresa']); ?>" width="<?php echo e($cfg['logo_width']); ?>" style="display:block;width:<?php echo e($cfg['logo_width']); ?>px;max-width:100%;height:auto"><?php else: ?><strong style="font-size:22px;color:<?php echo e($cfg['acento']); ?>"><?php echo e($cfg['empresa']); ?></strong><?php endif; ?></td></tr>
+<?php if($cfg['banner_activo']): ?><tr><td data-email-banner style="background:<?php echo e($cfg['cabecera']); ?>"><?php if($banner): ?><img src="<?php echo e($banner); ?>" width="<?php echo e($cfg['ancho']); ?>" alt="<?php echo e($cfg['banner_titulo']); ?>" style="display:block;width:100%;height:auto"><?php else: ?><table role="presentation" width="100%"><tr><td class="email-pad" style="padding:24px 36px 30px;border-top:1px solid #e0e4df"><p style="margin:0;font-family:Georgia,serif;font-size:30px;line-height:1.15;color:<?php echo e($cfg['acento']); ?>"><?php echo e($cfg['banner_titulo']); ?></p><p style="margin:10px 0 0;font-size:14px;line-height:1.6;color:<?php echo e($cfg['texto']); ?>"><?php echo e($cfg['banner_texto']); ?></p></td></tr></table><?php endif; ?></td></tr><?php endif; ?>
+<tr><td class="email-pad" style="padding:36px">
+<h1 class="email-heading" style="margin:0 0 16px;font-size:29px;line-height:1.2;letter-spacing:-.5px;color:<?php echo e($cfg['texto']); ?>"><?php echo e($heading); ?></h1>
+<p style="margin:0 0 24px;font-size:15px;line-height:1.75;white-space:pre-line"><?php echo e($intro); ?></p>
+<?php if($kind==='contacto'): ?><table role="presentation" width="100%" style="background:#fafafa;font-size:14px;line-height:1.8"><tr><td style="padding:20px"><strong><?php echo e($txt_nombre??''); ?></strong><br><?php echo e($txt_email??''); ?><br><?php echo e($txt_telefono??''); ?><br>Asunto: <?php echo e($txt_asunto??''); ?></td></tr></table><p style="margin:24px 0;white-space:pre-line;line-height:1.8"><?php echo e($txt_mensaje??''); ?></p>
+<?php elseif($kind==='postulacion'): ?><table role="presentation" width="100%" style="background:#fafafa;font-size:14px;line-height:1.8"><tr><td style="padding:20px"><strong><?php echo e($txt_nombre??''); ?></strong><br>DNI: <?php echo e($txt_dni??''); ?><br>Correo: <?php echo e($txt_email??''); ?><br>Teléfono: <?php echo e($txt_telefono??''); ?><br>Ciudad: <?php echo e($txt_ciudad??''); ?><br>Puesto: <?php echo e($txt_puesto??''); ?><br>Licencia: <?php echo e($txt_licencia??'—'); ?><br>Experiencia: <?php echo e($txt_experiencia??''); ?><br>CV recibido: <?php echo e($txt_cv??''); ?></td></tr></table><?php if(!empty($txt_mensaje)): ?><p style="margin:24px 0;white-space:pre-line;line-height:1.8"><?php echo e($txt_mensaje); ?></p><?php endif; ?>
+<?php elseif($kind==='recuperacion'): ?><p style="padding:16px;background:<?php echo e($cfg['cabecera']); ?>;font-size:14px">Cuenta: <?php echo e($email??''); ?></p><p style="font-size:13px;line-height:1.7">Si no solicitaste este cambio, puedes ignorar este mensaje. Tu contraseña permanecerá igual.</p>
+<?php endif; ?>
+<?php if($action): ?><table role="presentation" style="margin:30px auto"><tr><td align="center" style="background:<?php echo e($cfg['boton']); ?>;border-radius:6px"><a href="<?php echo e($action); ?>" style="display:inline-block;padding:15px 26px;font-size:14px;font-weight:bold;color:<?php echo e($cfg['texto_boton']); ?>;text-decoration:none"><?php echo e($copy['boton']); ?></a></td></tr></table><?php endif; ?>
+<?php if($fallback): ?><p style="font-size:12px;line-height:1.7">Si el botón no abre, copia este enlace en tu navegador:<br><a href="<?php echo e($action); ?>" style="word-break:break-all;color:<?php echo e($cfg['acento']); ?>"><?php echo e($action); ?></a></p><?php endif; ?>
+<p style="margin:24px 0 0;font-size:14px;line-height:1.6"><?php echo e($cfg['despedida']); ?></p>
+</td></tr>
+<tr><td class="email-footer" style="padding:30px 36px;background:<?php echo e($cfg['pie']); ?>;color:<?php echo e($cfg['texto_pie']); ?>">
+<table role="presentation" width="100%" style="font-size:12px"><tr><td width="33%"><a href="<?php echo e(url('/servicios')); ?>" style="color:<?php echo e($cfg['texto_pie']); ?>;text-decoration:none;font-weight:bold">Servicios</a></td><td width="33%"><a href="<?php echo e(url('/nosotros')); ?>" style="color:<?php echo e($cfg['texto_pie']); ?>;text-decoration:none;font-weight:bold">Nosotros</a></td><td><a href="<?php echo e(url('/contacto')); ?>" style="color:<?php echo e($cfg['texto_pie']); ?>;text-decoration:none;font-weight:bold">Contáctanos</a></td></tr></table>
+<p style="margin:24px 0 6px;font-size:16px;font-weight:bold"><?php echo e($cfg['empresa']); ?></p><p style="font-size:12px;line-height:1.8;margin:0"><?php echo e($cfg['direccion']); ?><br><?php echo e($cfg['correo']); ?> <?php echo e($cfg['telefono']? ' · '.$cfg['telefono']:''); ?></p>
+<p style="border-top:1px solid <?php echo e($cfg['texto_pie']); ?>;padding-top:16px;margin:22px 0 0;font-size:11px;line-height:1.9"><a href="<?php echo e(url('/')); ?>" style="color:<?php echo e($cfg['texto_pie']); ?>"><?php echo e(preg_replace('#^https?://#', '', url('/'))); ?></a><?php if($baja): ?><br><a href="<?php echo e($baja); ?>" style="color:<?php echo e($cfg['texto_pie']); ?>">Cancelar suscripción</a><?php endif; ?></p><p style="font-size:10px;line-height:1.6;margin:14px 0 0"><?php echo e($cfg['nota']); ?></p>
+</td></tr></table></td></tr></table></body></html>
+<?php /**PATH D:\JOSE\PROYECTOS\02_Transporte-EliosWeb\transportes-elio\transporte-backend\resources\views/email/shared/message.blade.php ENDPATH**/ ?>

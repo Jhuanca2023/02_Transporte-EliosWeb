@@ -35,7 +35,7 @@
     var kenBurns = null, timer = null;
     var dots = [], bars = [];
     var countEl = ui && ui.querySelector('[data-slider-current]');
-    var capEl = ui && ui.querySelector('[data-slider-caption]');
+    var capEl = root.querySelector('[data-slider-caption]') || (ui && ui.querySelector('[data-slider-caption]'));
     var toggle = ui && ui.querySelector('[data-slider-toggle]');
 
     /* ---- Estado inicial ---- */
@@ -118,7 +118,7 @@
       var img = slides[index].querySelector('img');
       if (!reduced && img) {
         var dx = (turn % 2 ? -1 : 1) * 3;
-        kenBurns = gsap.fromTo(img, { scale: 1.06, xPercent: 0 }, { scale: 1.18, xPercent: dx, duration: interval + 2, ease: 'none' });
+        kenBurns = gsap.fromTo(img, { scale: 1, xPercent: 0 }, { scale: 1.07, xPercent: dx * 0.6, duration: interval + 2, ease: 'none' });
       }
       if (bars[index]) {
         timer = gsap.fromTo(bars[index], { scaleX: 0 }, {
@@ -180,7 +180,7 @@
           .to(from, { rotationY: -dir * 90, duration: 1.4, ease: EASE }, 0)
           .fromTo(nextShade, { opacity: 0.75 }, { opacity: 0, duration: 1.4, ease: EASE }, 0)
           .to(fromShade, { opacity: 0.75, duration: 1.4, ease: EASE }, 0)
-          .fromTo(nextImg, { scale: 1.2 }, { scale: 1.06, duration: 1.6, ease: 'expo.out' }, 0.2);
+          .fromTo(nextImg, { scale: 1.16 }, { scale: 1, duration: 1.6, ease: 'expo.out' }, 0.2);
       } else {
         /* Cortina: la nueva foto se descubre en diagonal; la anterior retrocede */
         var start = dir > 0 ? 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)' : 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)';
@@ -188,7 +188,7 @@
         var mid = dir > 0 ? 'polygon(18% 0%, 100% 0%, 100% 100%, 0% 100%)' : 'polygon(0% 0%, 100% 0%, 82% 100%, 0% 100%)';
         tl.fromTo(next, { clipPath: start }, { clipPath: mid, duration: 0.8, ease: 'power3.in' }, 0)
           .to(next, { clipPath: end, duration: 0.6, ease: 'expo.out' }, 0.8)
-          .fromTo(nextImg, { scale: 1.32, xPercent: dir * 6 }, { scale: 1.06, xPercent: 0, duration: 1.8, ease: 'expo.out' }, 0)
+          .fromTo(nextImg, { scale: 1.24, xPercent: dir * 6 }, { scale: 1, xPercent: 0, duration: 1.8, ease: 'expo.out' }, 0)
           .to(from, { z: -260, rotationY: -dir * 14, duration: 1.4, ease: EASE }, 0)
           .to(fromShade, { opacity: 0.8, duration: 1.2, ease: 'power2.in' }, 0)
           .to(fromImg, { xPercent: -dir * 8, duration: 1.4, ease: EASE }, 0);
@@ -224,7 +224,7 @@
 
     /* ---- Inclinación 3D con el puntero ---- */
     if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      var area = root.closest('.hero, .page-hero') || root;
+      var area = root.closest('.hero-full, .hero, .page-hero') || root;
       var rx = gsap.quickTo(track, 'rotationX', { duration: 1.2, ease: 'power3.out' });
       var ry = gsap.quickTo(track, 'rotationY', { duration: 1.2, ease: 'power3.out' });
       var strength = parseFloat(root.getAttribute('data-tilt-strength')) || 5;

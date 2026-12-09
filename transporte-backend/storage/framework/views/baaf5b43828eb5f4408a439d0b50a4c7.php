@@ -1,0 +1,2 @@
+<?php echo $__env->make('email.shared.message', ['emailType' => 'recuperacion'], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+<?php /**PATH D:\JOSE\PROYECTOS\02_Transporte-EliosWeb\transportes-elio\transporte-backend\resources\views/email/forgetPassword.blade.php ENDPATH**/ ?>

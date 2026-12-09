@@ -41,6 +41,20 @@
        El anillo es un <circle> SVG: stroke-dasharray = circunferencia y
        stroke-dashoffset = circunferencia × (1 − progreso). Se actualiza
        como máximo una vez por frame (requestAnimationFrame). */
+    /* ---- Mensaje de WhatsApp: aparece una vez por sesión tras unos segundos ---- */
+    var waBubble = document.querySelector('[data-wa-bubble]');
+    if (waBubble) {
+      var KEY = 'elio-wa-closed';
+      var closed = false;
+      try { closed = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+      if (!closed) setTimeout(function () { waBubble.hidden = false; }, 3500);
+      var waClose = document.querySelector('[data-wa-close]');
+      if (waClose) waClose.addEventListener('click', function () {
+        waBubble.hidden = true;
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      });
+    }
+
     var toTop = document.querySelector('[data-to-top]');
     if (toTop) {
       var ring = toTop.querySelector('[data-to-top-bar]');

@@ -1,0 +1,1 @@
+import{g as t}from"./getThemeProps-CvX8bDm8.js";import{gl as p}from"./index-IFPhSA1I.js";function i({props:o,name:m,defaultTheme:s,themeId:r}){let e=p(s);return r&&(e=e[r]||e),t({theme:e,name:m,props:o})}export{i as u};

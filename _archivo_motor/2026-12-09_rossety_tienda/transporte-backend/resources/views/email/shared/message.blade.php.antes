@@ -1,0 +1,73 @@
+@php
+ $cfg=$emailConfig??\App\Support\EmailTemplate::config();
+ $kind=$emailType??'pedido';$p=$pedido??[];$d=$datos??[];
+ $states=[1=>'Pedido recibido',2=>'Pedido confirmado',3=>'Preparando tu pedido',4=>'Pedido listo',5=>'Pedido en camino',6=>'Pedido entregado',7=>'Pedido cancelado'];
+ $stateText=$estado??($states[$p['estado']??0]??'');
+ $vars=['nombre'=>$p['direccion_envio_nombre']??$p['nombre']??$nombre??$nombres??$txt_nombre??'', 'codigo'=>$p['codigo_pedido']??$p['codigo']??$numero_reclamo??'', 'estado'=>str_replace('_',' ',(string)$stateText),'asunto'=>$d['asunto']??$txt_asunto??'','contenido'=>$d['contenido']??''];
+ $copy=$cfg['templates'][$kind]??\App\Support\EmailTemplate::catalog()[$kind];
+ $heading=\App\Support\EmailTemplate::text($copy['titulo'],$vars);$intro=\App\Support\EmailTemplate::text($copy['intro']??'',$vars);
+ $preview=(bool)($emailPreview??false);$logo=\App\Support\EmailTemplate::image($cfg['logo_path'],$message??null,$preview);$banner=$cfg['banner_activo']?\App\Support\EmailTemplate::image($cfg['banner_path'],$message??null,$preview):null;
+ $money=fn($value)=>number_format((float)str_replace(',','',(string)$value),2);
+ $action=null;$fallback=false;
+ if($kind==='verificacion'){$action=route('user.verify',$token);$fallback=true;}
+ elseif($kind==='recuperacion'){$action=route('reset.password.get',$token);$fallback=true;}
+ elseif($kind==='pedido_admin')$action=url('/admin/pedidos/index');
+ elseif(in_array($kind,['pedido','estado_pedido']))$action=url('/mi-cuenta?tab=pedidos');
+ elseif(in_array($kind,['reclamo','estado_reclamo']))$action=route('libro.reclamos.estado');
+ elseif($kind==='nuevo_reclamo')$action=url('/admin/libro_reclamo/index');
+ elseif($kind==='contacto'){
+   $phone=preg_replace('/\D/','',(string)($txt_telefono??''));
+   if(strlen($phone)===9)$phone='51'.$phone;
+   $action=filter_var($txt_email??'',FILTER_VALIDATE_EMAIL)?'mailto:'.$txt_email.'?subject='.rawurlencode('Re: '.($txt_asunto??'')):($phone?'https://wa.me/'.$phone:url('/admin/contacto-mensajes/index'));
+   if(!filter_var($txt_email??'',FILTER_VALIDATE_EMAIL))$copy['boton']=$phone?'Responder por WhatsApp':'Ver mensaje';
+ }
+ elseif($kind==='admin_suscripcion')$action=url('/admin/suscripciones/index');
+ else $action=$d['url']??url('/tienda');
+ $baja=$d['baja']??$unsubscribeLink??null;
+@endphp
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ $heading }}</title><style>body{margin:0;padding:0}table{border-collapse:collapse}img{border:0;outline:none;text-decoration:none}a{color:{{ $cfg['acento'] }}}@media(max-width:600px){.email-pad{padding:24px 20px!important}.email-heading{font-size:26px!important}.email-table td,.email-table th{padding:10px 8px!important}.email-footer{padding:26px 20px!important}}</style></head>
+<body style="margin:0;background:{{ $cfg['fondo'] }};font-family:Arial,Helvetica,sans-serif;color:{{ $cfg['texto'] }}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="{{ $cfg['ancho'] }}" cellpadding="0" cellspacing="0" style="width:100%;max-width:{{ $cfg['ancho'] }}px;background:#ffffff;border-radius:{{ $cfg['radio'] }}px;overflow:hidden">
+<tr><td align="{{ $cfg['alineacion'] }}" style="padding:24px;background:{{ $cfg['cabecera'] }};border-top:4px solid {{ $cfg['acento'] }}">@if($logo)<img data-email-logo src="{{ $logo }}" alt="{{ $cfg['empresa'] }}" width="{{ $cfg['logo_width'] }}" style="display:block;width:{{ $cfg['logo_width'] }}px;max-width:100%;height:auto">@else<strong style="font-size:22px;color:{{ $cfg['acento'] }}">{{ $cfg['empresa'] }}</strong>@endif</td></tr>
+@if($cfg['banner_activo'])<tr><td data-email-banner style="background:{{ $cfg['cabecera'] }}">@if($banner)<img src="{{ $banner }}" width="{{ $cfg['ancho'] }}" alt="{{ $cfg['banner_titulo'] }}" style="display:block;width:100%;height:auto">@else<table role="presentation" width="100%"><tr><td class="email-pad" style="padding:24px 36px 30px;border-top:1px solid #e0e4df"><p style="margin:0;font-family:Georgia,serif;font-size:30px;line-height:1.15;color:{{ $cfg['acento'] }}">{{ $cfg['banner_titulo'] }}</p><p style="margin:10px 0 0;font-size:14px;line-height:1.6;color:{{ $cfg['texto'] }}">{{ $cfg['banner_texto'] }}</p></td></tr></table>@endif</td></tr>@endif
+<tr><td class="email-pad" style="padding:36px">
+<h1 class="email-heading" style="margin:0 0 16px;font-size:29px;line-height:1.2;letter-spacing:-.5px;color:{{ $cfg['texto'] }}">{{ $heading }}</h1>
+<p style="margin:0 0 24px;font-size:15px;line-height:1.75;white-space:pre-line">{{ $intro }}</p>
+@if(in_array($kind,['pedido','pedido_admin','estado_pedido','reclamo','nuevo_reclamo','estado_reclamo']))<table role="presentation" width="100%" style="margin:0 0 26px;background:{{ $cfg['cabecera'] }}"><tr><td style="padding:18px 20px;border-bottom:1px solid {{ $cfg['acento'] }}"><small style="font-size:11px;color:{{ $cfg['texto'] }}">{{ in_array($kind,['reclamo','nuevo_reclamo','estado_reclamo'])?'NÚMERO DE SOLICITUD':'NÚMERO DE PEDIDO' }}</small><p style="margin:7px 0 0;color:{{ $cfg['acento'] }};font-size:22px;font-weight:bold">{{ $vars['codigo'] }}</p></td></tr></table>@endif
+@if(in_array($kind,['pedido','pedido_admin']))
+ <h2 style="font-size:17px;margin:26px 0 12px">Detalles de tu pedido</h2><table role="presentation" width="100%" style="font-size:13px;line-height:1.7;background:#fafafa"><tr><td style="padding:16px;width:50%"><strong>Fecha</strong><br>{{ !empty($p['created_at'])?\Carbon\Carbon::parse($p['created_at'])->format('d/m/Y H:i'):'' }}<br><strong>Comprobante</strong><br>{{ $p['codigo_boleta_o_factura']??'' }}</td><td style="padding:16px"><strong>Estado</strong><br>{{ $states[$p['estado']??0]??'Recibido' }}<br><strong>Pago</strong><br>{{ $p['pasarela_metodo']??$p['metodo_pago']??'Por coordinar' }}</td></tr></table>
+ <h2 style="font-size:17px;margin:26px 0 12px">Información del cliente</h2><p style="font-size:14px;line-height:1.8;margin:0">{{ trim(($p['direccion_envio_nombre']??'').' '.($p['direccion_envio_apellido']??'')) }}<br>{{ $p['direccion_envio_correo']??'' }}<br>{{ $p['direccion_envio_telefono']??'' }}<br>{{ $p['direccion_envio_ubicacion']??'' }} {{ $p['direccion_envio_distrito']??'' }}<br>{{ $p['delivery_mensaje']??'' }}</p>
+ <h2 style="font-size:17px;margin:26px 0 12px">Tus productos</h2><table width="100%" class="email-table" style="font-size:13px;line-height:1.5"><thead><tr style="background:{{ $cfg['acento'] }};color:#ffffff"><th align="left" style="padding:12px">Producto</th><th align="center" style="padding:12px">Cant.</th><th align="right" style="padding:12px">Subtotal</th></tr></thead><tbody>
+ @php($gross=0)
+ @foreach($p['productos']??[] as $product)
+ @php($qty=data_get($product,'qty',data_get($product,'pro_cantidad',1)))@php($price=data_get($product,'price',data_get($product,'pro_precio',0)))@php($line=(float)$price*(int)$qty)@php($gross+=$line)
+ <tr><td style="padding:14px 12px;border-bottom:1px solid #eee">{{ data_get($product,'name',data_get($product,'pro_nombre','Producto')) }}</td><td align="center" style="padding:14px 12px;border-bottom:1px solid #eee">{{ $qty }}</td><td align="right" style="padding:14px 12px;border-bottom:1px solid #eee;white-space:nowrap">S/ {{ $money($line) }}</td></tr>
+ @endforeach
+ <tr><td colspan="2" style="padding:12px">Subtotal de productos</td><td align="right" style="padding:12px">S/ {{ $money($gross) }}</td></tr>
+ @if(!empty($p['descuento_cupon']))<tr><td colspan="2" style="padding:8px 12px">Cupón {{ $p['cupon']??'' }}</td><td align="right" style="padding:8px 12px;color:{{ $cfg['acento'] }}">- S/ {{ $money($p['descuento_cupon']) }}</td></tr>@endif
+ @php($shipping=is_numeric($p['costo_envio']??null)?(float)$p['costo_envio']:0)
+ <tr><td colspan="2" style="padding:8px 12px">Envío</td><td align="right" style="padding:8px 12px">{{ is_numeric($p['costo_envio']??null)?'S/ '.$money($shipping):($p['costo_envio']??'Por coordinar') }}</td></tr>
+ <tr style="background:{{ $cfg['cabecera'] }}"><td colspan="2" style="padding:16px 12px;font-weight:bold">TOTAL</td><td align="right" style="padding:16px 12px;color:{{ $cfg['acento'] }};font-weight:bold;font-size:20px;white-space:nowrap">S/ {{ $money((float)str_replace(',','',(string)($p['total']??$gross))+$shipping) }}</td></tr></tbody></table>
+@elseif($kind==='estado_pedido')<p style="padding:20px;background:{{ $cfg['cabecera'] }};font-size:19px;color:{{ $cfg['acento'] }};font-weight:bold">{{ $vars['estado'] }}</p><p style="font-size:13px">Actualizado el {{ $p['fecha']??'' }}</p>
+@elseif(in_array($kind,['reclamo','nuevo_reclamo','estado_reclamo']))
+ <table role="presentation" width="100%" style="font-size:14px;line-height:1.8;background:#fafafa"><tr><td style="padding:20px"><strong>{{ $tipo_solicitud??'Solicitud' }}</strong><br>{{ trim(($nombres??'').' '.($apellidos??'')) }}<br>{{ $email??'' }}<br>{{ $telefono??'' }}<br>{{ $fecha_registro??'' }}@if(!empty($numero_documento))<br>Documento: {{ $tipo_documento??'' }} {{ $numero_documento }}@endif @if(!empty($direccion))<br>Dirección: {{ $direccion }} {{ $distrito??'' }}, {{ $provincia??'' }} {{ $departamento??'' }}@endif@if(!empty($estado))<br>Estado: {{ str_replace('_',' ',$estado) }}@endif</td></tr></table>
+ @if(!empty($detalles_solicitud))<h2 style="font-size:17px;margin:24px 0 10px">Detalle de la solicitud</h2><p style="line-height:1.75;white-space:pre-line">{{ $detalles_solicitud }}</p>@endif
+ @if(!empty($comentario_atencion))<h2 style="font-size:17px;margin:24px 0 10px">Respuesta de nuestro equipo</h2><p style="line-height:1.75;white-space:pre-line">{{ $comentario_atencion }}</p>@endif
+ @if(!empty($archivos_adjuntos))<p style="font-size:13px">Archivos adjuntos: @foreach($archivos_adjuntos as $file){{ $file['nombre_original']??'' }}{{ !$loop->last?', ':'' }}@endforeach</p>@endif
+@elseif($kind==='contacto')<table role="presentation" width="100%" style="background:#fafafa;font-size:14px;line-height:1.8"><tr><td style="padding:20px"><strong>{{ $txt_nombre??'' }}</strong><br>{{ $txt_email??'' }}<br>{{ $txt_telefono??'' }}<br>Asunto: {{ $txt_asunto??'' }}</td></tr></table><p style="margin:24px 0;white-space:pre-line;line-height:1.8">{{ $txt_mensaje??'' }}</p>
+@elseif($kind==='admin_suscripcion')<p style="padding:20px;background:{{ $cfg['cabecera'] }};font-size:16px;font-weight:bold">{{ $txt_email??'' }}</p>
+@elseif(in_array($kind,['suscripcion','campana']))
+ @if($kind==='suscripcion'&&!empty($d['contenido']))<p style="line-height:1.7">{{ $d['contenido'] }}</p>@endif
+ @if(!empty($d['cupon']))@php($coupon=$d['cupon'])<table role="presentation" width="100%" style="margin:24px 0;background:{{ $cfg['cabecera'] }}"><tr><td align="center" style="padding:26px;border:1px dashed {{ $cfg['acento'] }}"><p style="margin:0;font-size:15px">Tu beneficio especial</p><p style="margin:10px 0;font-size:34px;font-weight:bold;color:{{ $cfg['acento'] }}">{{ $coupon->porcentaje }}% de descuento</p><p style="margin:12px 0;font-size:20px;font-weight:bold;letter-spacing:1px;color:{{ $cfg['texto'] }}">{{ $coupon->codigo }}</p><p style="font-size:12px;line-height:1.7">Válido hasta {{ \Carbon\Carbon::parse($coupon->vence_at)->format('d/m/Y H:i') }}. Usa el mismo correo de suscripción. Un solo uso; no incluye envío. {{ $coupon->primera_compra?'Exclusivo para tu primera compra.':'' }}</p></td></tr></table>@endif
+@elseif($kind==='recuperacion')<p style="padding:16px;background:{{ $cfg['cabecera'] }};font-size:14px">Cuenta: {{ $email??'' }}</p><p style="font-size:13px;line-height:1.7">Si no solicitaste este cambio, puedes ignorar este mensaje. Tu contraseña permanecerá igual.</p>
+@endif
+@if($action)<table role="presentation" style="margin:30px auto"><tr><td align="center" style="background:{{ $cfg['boton'] }};border-radius:6px"><a href="{{ $action }}" style="display:inline-block;padding:15px 26px;font-size:14px;font-weight:bold;color:{{ $cfg['texto_boton'] }};text-decoration:none">{{ $copy['boton'] }}</a></td></tr></table>@endif
+@if($fallback)<p style="font-size:12px;line-height:1.7">Si el botón no abre, copia este enlace en tu navegador:<br><a href="{{ $action }}" style="word-break:break-all;color:{{ $cfg['acento'] }}">{{ $action }}</a></p>@endif
+<p style="margin:24px 0 0;font-size:14px;line-height:1.6">{{ $cfg['despedida'] }}</p>
+</td></tr>
+<tr><td class="email-footer" style="padding:30px 36px;background:{{ $cfg['pie'] }};color:{{ $cfg['texto_pie'] }}">
+<table role="presentation" width="100%" style="font-size:12px"><tr><td width="33%"><a href="{{ url('/tienda') }}" style="color:{{ $cfg['texto_pie'] }};text-decoration:none;font-weight:bold">Nuestra tienda</a></td><td width="33%"><a href="{{ url('/nosotros') }}" style="color:{{ $cfg['texto_pie'] }};text-decoration:none;font-weight:bold">Sobre Rossety</a></td><td><a href="{{ url('/contacto') }}" style="color:{{ $cfg['texto_pie'] }};text-decoration:none;font-weight:bold">Contáctanos</a></td></tr></table>
+<p style="margin:24px 0 6px;font-size:16px;font-weight:bold">{{ $cfg['empresa'] }}</p><p style="font-size:12px;line-height:1.8;margin:0">{{ $cfg['direccion'] }}<br>{{ $cfg['correo'] }} {{ $cfg['telefono']? ' · '.$cfg['telefono']:'' }}</p>
+<p style="border-top:1px solid {{ $cfg['texto_pie'] }};padding-top:16px;margin:22px 0 0;font-size:11px;line-height:1.9"><a href="{{ url('/politica-privacidad') }}" style="color:{{ $cfg['texto_pie'] }}">Privacidad</a> · <a href="{{ url('/terminos-condiciones') }}" style="color:{{ $cfg['texto_pie'] }}">Términos</a> · <a href="{{ url('/libro-reclamaciones') }}" style="color:{{ $cfg['texto_pie'] }}">Libro de reclamaciones</a>@if($baja)<br><a href="{{ $baja }}" style="color:{{ $cfg['texto_pie'] }}">Cancelar suscripción</a>@endif</p><p style="font-size:10px;line-height:1.6;margin:14px 0 0">{{ $cfg['nota'] }}</p>
+</td></tr></table></td></tr></table></body></html>

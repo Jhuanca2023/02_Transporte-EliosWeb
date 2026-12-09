@@ -1,0 +1,29 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Redirect imágenes OG legacy (Royal Masajes / Valento) → Detalles Rossety
+    RewriteRule ^imagenes/royal-share-og[^/]*\.jpg$ /wa-og/rossety-rossety-square.jpg [R=301,L]
+    RewriteRule ^imagenes/royal-whatsapp-share\.jpg$ /wa-og/rossety-rossety-square.jpg [R=301,L]
+    RewriteRule ^imagenes/rossety-share-og[^/]*\.jpg$ /wa-og/rossety-rossety-square.jpg [R=301,L]
+    RewriteRule ^wa-og/rossety-square\.jpg$ /wa-og/rossety-rossety-square.jpg [R=301,L]
+    RewriteRule ^wa-og/rossety-wide\.jpg$ /wa-og/rossety-rossety-wide.jpg [R=301,L]
+    RewriteRule ^og-share\.jpg$ /wa-og/rossety-rossety-square.jpg [R=301,L]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

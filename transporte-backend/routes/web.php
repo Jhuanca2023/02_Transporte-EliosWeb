@@ -1,0 +1,129 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web — Transportes Elio
+|--------------------------------------------------------------------------
+| Sitio institucional: Inicio, Nosotros, Servicios, Contacto y Bolsa de trabajo.
+| Sin tienda, carrito, pagos ni cuentas de clientes (archivado en _archivo_motor).
+|
+| Cada página se arma con la plantilla (resources/elio/*.html) y el contenido
+| publicado desde el admin (App\Support\ElioCms). /cms-preview/{slug} muestra
+| el borrador dentro del editor; solo abre con URL firmada.
+*/
+
+if (! function_exists('adminSpaResponse')) {
+    /**
+     * Local (APP_ENV=local): redirige a Vite :5173 — no usa public/admin.
+     * Probar build local: ADMIN_DIST_PATH=C:/.../systemWeb-Frontend/dist
+     * Producción: public/admin/index.html
+     */
+    function adminSpaResponse(?string $any = null)
+    {
+        if (app()->environment('local') && ! env('ADMIN_DIST_PATH')) {
+            $frontend = rtrim(env('APP_URL_FROND', 'http://localhost:5173'), '/');
+            $path = '/admin' . ($any ? '/'.$any : '');
+            $qs = request()->getQueryString();
+
+            return redirect()->away($frontend . $path . ($qs ? '?'.$qs : ''));
+        }
+
+        $devPath = env('ADMIN_DIST_PATH');
+        $indexHtml = $devPath
+            ? rtrim($devPath, '/\\') . '/index.html'
+            : public_path('admin/index.html');
+
+        if (! file_exists($indexHtml)) {
+            abort(404, 'Panel admin no encontrado. Ejecute pnpm run build:production en systemWeb-Frontend.');
+        }
+
+        return response(file_get_contents($indexHtml), 200, [
+            'Content-Type' => 'text/html; charset=UTF-8',
+        ]);
+    }
+}
+
+$elioPaginas = [
+    '/'              => 'index',
+    '/nosotros'      => 'nosotros',
+    '/servicios'     => 'servicios',
+    '/contacto'      => 'contacto',
+    '/bolsa-trabajo' => 'bolsa-trabajo',
+];
+
+foreach ($elioPaginas as $uri => $archivo) {
+    $slug = $archivo === 'index' ? 'inicio' : $archivo;
+    Route::get($uri, fn () => response(\App\Support\ElioCms::publico($slug), 200, [
+        'Content-Type' => 'text/html; charset=UTF-8',
+    ]))->name($archivo === 'index' ? 'home' : $archivo);
+
+    // Enlaces internos de la plantilla (nosotros.html → /nosotros)
+    Route::redirect("/{$archivo}.html", $uri, 301);
+}
+
+Route::get('/cms-preview/{slug}', fn (string $slug) => response((new \App\Support\ElioCms())->render($slug, true), 200, [
+    'Content-Type'  => 'text/html; charset=UTF-8',
+    'Cache-Control' => 'no-store',
+    'X-Robots-Tag'  => 'noindex, nofollow',
+]))->middleware('signed')->where('slug', 'inicio|nosotros|servicios|contacto|bolsa-trabajo')->name('elio.preview');
+
+Route::get('/robots.txt', fn () => response(
+    "User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /cms-preview\nSitemap: ".url('/sitemap.xml')."\n",
+    200, ['Content-Type' => 'text/plain; charset=UTF-8']
+));
+
+Route::get('/sitemap.xml', function () use ($elioPaginas) {
+    $urls = collect(array_keys($elioPaginas))
+        ->map(fn ($u) => '  <url><loc>'.e(url($u)).'</loc></url>')->implode("\n");
+    return response("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{$urls}\n</urlset>\n",
+        200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+});
+
+// ========= Es una ruta para el compilador de admin ==========================
+// Dev:  ADMIN_DIST_PATH=C:/xampp/htdocs_pro/01-miweb/miweb-Frontend/dist
+// Prod: dejar vacío → usa public/admin automáticamente
+Route::get('/admin/{any?}', function () {
+    if (app()->environment('local') && ! env('ADMIN_DIST_PATH')) {
+        $frontend = rtrim(env('APP_URL_FROND', 'http://localhost:5173'), '/');
+        $any = request()->route('any') ?? '';
+        $path = '/admin' . ($any ? '/'.$any : '');
+        $qs = request()->getQueryString();
+
+        return redirect()->away($frontend . $path . ($qs ? '?'.$qs : ''));
+    }
+
+    $devPath = env('ADMIN_DIST_PATH');
+    $indexHtml = $devPath
+        ? rtrim($devPath, '/\\') . '/index.html'
+        : public_path('admin/index.html');
+    // En local, si el build del admin no existe, redirigir al Vite dev server (5173)
+    if (!file_exists($indexHtml)) {
+        $frontend = rtrim(env('APP_URL_FROND', 'http://localhost:5173'), '/');
+        $any = request()->route('any') ?? '';
+        $path = '/admin' . ($any ? '/'.$any : '');
+        $qs = request()->getQueryString();
+        $url = $frontend . $path . ($qs ? ('?'.$qs) : '');
+        return redirect()->away($url);
+    }
+    return file_get_contents($indexHtml);
+})->where('any', '.*');
+
+Route::get('/admin', function () {
+    if (app()->environment('local') && ! env('ADMIN_DIST_PATH')) {
+        $frontend = rtrim(env('APP_URL_FROND', 'http://localhost:5173'), '/');
+
+        return redirect()->away($frontend . '/admin');
+    }
+
+    $devPath = env('ADMIN_DIST_PATH');
+    $indexHtml = $devPath
+        ? rtrim($devPath, '/\\') . '/index.html'
+        : public_path('admin/index.html');
+    if (!file_exists($indexHtml)) {
+        $frontend = rtrim(env('APP_URL_FROND', 'http://localhost:5173'), '/');
+        return redirect()->away($frontend . '/admin');
+    }
+    return file_get_contents($indexHtml);
+});

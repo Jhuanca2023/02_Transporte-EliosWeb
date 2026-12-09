@@ -1,0 +1,1 @@
+const n="assets/logos/elio-logo-oficial-color.png";function e(){const t="/admin/",o="assets/logos/logo-principal.png".trim(),s=`${t}${n}`;if(!o)return s;if(/^https?:\/\//i.test(o)||o.startsWith("/"))return o;const r=o.replace(/^(\.\.\/)+/,"");return`${t}${r.replace(/^\//,"")}`}export{e as a};

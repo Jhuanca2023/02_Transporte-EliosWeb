@@ -12,16 +12,10 @@
     var menu = document.getElementById('mobile-menu');
     if (!header) return;
 
-    /* ---- Header: estado sólido y ocultar al bajar / mostrar al subir ---- */
-    var lastY = window.scrollY;
+    /* ---- Header: siempre visible; al bajar se compacta y toma sombra ---- */
     var ticking = false;
     function update() {
-      var y = window.scrollY;
-      var menuOpen = menu && menu.classList.contains('is-open');
-      header.classList.toggle('is-scrolled', y > 40);
-      if (!menuOpen && y > lastY + 6 && y > 320) header.classList.add('is-hidden');
-      else if (y < lastY - 6 || y < 320) header.classList.remove('is-hidden');
-      lastY = y;
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
       ticking = false;
     }
     window.addEventListener('scroll', function () {

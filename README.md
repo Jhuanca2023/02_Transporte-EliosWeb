@@ -1,13 +1,14 @@
 # Transportes Elio S.A.C. — Rediseño web
 
-Rediseño completo del sitio corporativo de **Transportes Elio S.A.C.** (https://transporteselio.com/) en cuatro páginas independientes, construidas con **HTML5 semántico, CSS moderno y JavaScript sin frameworks**.
+Rediseño completo del sitio corporativo de **Transportes Elio S.A.C.** (https://transporteselio.com/) en cinco páginas independientes, construidas con **HTML5 semántico, CSS moderno y JavaScript sin frameworks**.
 
 | Página | Archivo | Contenido |
 | --- | --- | --- |
-| Inicio | `index.html` | Hero, presentación, cifras verificadas, servicios en scroll horizontal, seguridad, flota, cobertura con mapa de rutas, certificaciones, clientes y llamada a la acción |
-| Nosotros | `nosotros.html` | Quiénes somos, historia, misión y visión, valores, seguridad y capacitación, Sistema de Gestión Integrado, certificaciones y 11 políticas, infraestructura y equipo humano |
-| Servicios | `servicios.html` | Combustibles líquidos, carga en general, camioneta de escolta, equipamiento, proceso de trabajo, flota y cobertura |
-| Contacto | `contacto.html` | Canales de atención, formulario con validación, sedes y mapa bajo demanda |
+| Inicio | `index.html` | Banner a pantalla completa con accesos rápidos, cifras en tarjetas con foto, servicios, «Cada kilómetro, bajo control» (mosaico de 4 fotos grandes numeradas), «Entendemos la ruta» (mosaico editorial con tarjeta de acento y 3 columnas), nuestra planta, banda de políticas a ancho completo, cobertura, clientes y llamada a la acción con la ruta Lima → Arequipa |
+| Nosotros | `nosotros.html` | Misión y visión, video, historia, valores, Sistema de Gestión Integrado, certificaciones y políticas |
+| Servicios | `servicios.html` | Combustibles líquidos, carga en general, camioneta de escolta, instalaciones, unidades, personal, capacitación de conductores y proceso de trabajo |
+| Contacto | `contacto.html` | Canales de atención, acceso a la Bolsa de trabajo, formulario con validación, sedes y mapa bajo demanda |
+| Bolsa de trabajo | `bolsa-trabajo.html` | Beneficios, convocatorias con filtro por área, proceso de selección y formulario de postulación con CV adjunto. **No está en el menú principal:** se llega desde Contacto y desde el pie de página |
 
 ---
 
@@ -16,11 +17,13 @@ Rediseño completo del sitio corporativo de **Transportes Elio S.A.C.** (https:/
 ```
 transportes-elio/
 ├── template/                 ← código fuente (se edita aquí)
-│   ├── index.html · nosotros.html · servicios.html · contacto.html
+│   ├── index.html · nosotros.html · servicios.html · contacto.html · bolsa-trabajo.html
 │   └── assets/
 │       ├── css/   variables · reset · global · components · animations
-│       │          home · nosotros · servicios · contacto
-│       ├── js/    main · navigation · scroll · animations · carousel · counters · contact
+│       │          home · nosotros · servicios · contacto · bolsa
+│       ├── js/    main · navigation · scroll · animations · hero-slider · carousel · counters · video
+│       │          forms (validación común) · contact · careers (bolsa de trabajo)
+│       ├── data/  puestos.js  ← convocatorias de la Bolsa de trabajo (se edita a mano)
 │       │   └── vendor/  gsap 3.13 · ScrollTrigger · lenis 1.3 · lucide 0.469 (copias locales)
 │       ├── images/ hero · services · fleet · about · certifications · clients · brand
 │       └── fonts/  Barlow, Barlow Condensed, IBM Plex Mono (woff2, licencia OFL)
@@ -52,35 +55,44 @@ Sin npm: `node scripts/build.mjs` y `node scripts/serve.mjs dist 4174`.
 
 ## 3. Sistema de diseño
 
-- **Colores corporativos** (tomados del CSS original): azul `#00365f` (base de la escala `--navy-*`), verdes `#338a00 / #459822 / #63b800` (`--green-*`), rojo `#c9292a`, gris `#7e9099`. Ámbar `#f2b705` solo para avisos de «Por confirmar».
+- **Colores (v4)**: azul corporativo `#0062a0` (`--blue-500`, escala `--blue-*`) sobre fondos claros (blanco y `--surface-soft`). No hay secciones oscuras: los bloques de color usan el azul con la clase `.on-blue`, que pasa los tokens de texto a blanco. El **verde** se usa en dosis pequeñas como acento (`--green-400 #7ccf3a` sobre azul, `--green-500 #4fae1f` sobre blanco): puntos de las etiquetas, chevrons, subrayado del titular y barra superior de las tarjetas de cifras. Ámbar `#f2b705` solo para avisos de «Por confirmar».
 - **Tipografía**: el sitio original usaba Agency FB y Calibri (no disponibles para web). Se reemplazaron por **Barlow Condensed** (titulares), **Barlow** (texto) e **IBM Plex Mono** (etiquetas técnicas), incluidas localmente. La escala tipográfica es fluida con `clamp()`.
 - **Tokens** en `assets/css/variables.css`: espaciado, radios, sombras, curvas de animación (`--ease-out`, `--ease-in-out`, `--ease-drawer`), duraciones y capas (`z-index`).
 - **Mobile-first**, con puntos de quiebre en 640, 760, 900, 1024 y 1280 px.
 
-## 3b. Paleta (v3)
+## 3b. Banners
 
-A pedido del cliente se redujo el azul: los fondos oscuros y los titulares pasaron a una base **grafito neutra** (`#0a0c0b` a `#343b36`), con el **verde corporativo** como color de acento y el rojo para avisos. Los tokens `--navy-*` conservan su nombre para no romper estilos, pero ya no son azules; el azul original queda reservado en `--brand-navy`.
+Las cinco páginas abren con un banner a ancho completo (`.hero-full`): carrusel de fotos claras de fondo, velo azul degradado de izquierda a derecha (sin desenfoque), titular con subrayado verde y tarjetas blancas flotantes con datos verificados. En Inicio ocupa toda la pantalla y lleva debajo una barra blanca de accesos rápidos (`.hero-quick`); en las páginas interiores mide el 88 % de la altura (`.hero-full--page`). Las fotos de cada banner se definen en el generador de páginas (lista `SLIDERS`).
+
+Las dos fotos de stock que no son de la empresa (descarga de combustible y terminal de almacenamiento) llevan la etiqueta «Imagen referencial». Los fondos suaves son grises neutros (`--blue-50`, `--blue-100`), sin tinte celeste. En móvil el banner muestra menos elementos (sin etiqueta superior, texto de 3 líneas y sin controles del carrusel, que se cambian deslizando).
+
+No se usan efectos borrosos (`backdrop-filter`, revelados con `blur`) ni secciones formadas solo por números: las cifras se presentan en tarjetas con fotografía, ícono y texto.
 
 ## 4. Animación e interacción
 
 | Recurso | Implementación |
 | --- | --- |
-| Hero cinematográfico | GSAP: líneas del titular con máscara, imagen con zoom de entrada, textos escalonados |
+| Banner de entrada | GSAP: el velo aparece, la foto pasa de escala 1.1 a 1, las líneas del titular caen girando en 3D, las tarjetas flotantes entran girando sobre su eje vertical (`[data-pop]`), los accesos rápidos entran escalonados y la foto y el texto tienen parallax al hacer scroll |
 | Revelados al hacer scroll | `ScrollTrigger.batch` sobre `[data-reveal]`, `[data-split]`, `[data-stagger]` |
 | Parallax | `[data-parallax="factor"]` con scrub |
-| Scroll horizontal fijado | Servicios en la home (≥1024 px); en móvil, carrusel con scroll-snap |
+| Profundidad 3D con scroll | `[data-3d]` (o `data-3d="strong"`): el bloque entra inclinado desde abajo y sale inclinándose hacia atrás, sincronizado con el scroll y reversible (≥900 px). Se usa en tarjetas de cifras y servicios, collages, galería, mapa, diagrama SGI y llamadas a la acción |
+| Salida del banner | Al bajar, el banner se repliega como una tarjeta (escala 0.92 e inclinación 3D) mientras la foto y el texto se separan en parallax |
+| Servicios en Inicio | Tres tarjetas con fotografía protagonista, ícono que gira en 3D al pasar el ratón y entrada en cascada girando sobre su borde |
 | Rutas y líneas dibujadas | SVG con `stroke-dashoffset` animado (`[data-route]`, `[data-draw-line]`) |
 | Contadores | `[data-count]` con IntersectionObserver y easing exponencial |
 | Carruseles | Scroll-snap nativo + botones, arrastre con inercia, teclado, progreso y contador |
 | Scroll suave | Lenis (solo con puntero fino; en táctil se usa el scroll nativo) |
 | Botón «volver arriba» | Botón circular flotante (abajo a la derecha) con anillo SVG `stroke-dasharray`/`stroke-dashoffset` que muestra el porcentaje real de scroll; aparece tras 320 px, vuelve arriba con Lenis (`scroll.js`, `[data-to-top]`). No hay barra superior. |
-| Cabecera que se oculta, página activa resaltada | `navigation.js`, `aria-current="page"` |
+| Cabecera siempre visible, página activa resaltada | `navigation.js`: al bajar se compacta y toma sombra, pero nunca se oculta; `aria-current="page"` |
+| Zoom de imágenes | `img[data-zoom]`: la foto entra ampliada y llega a su tamaño al centro de la pantalla (scrub); `.zoom-hover`: acercamiento suave al pasar el puntero |
+| Ruta en la llamada a la acción | `[data-cta-route]`: un camión recorre el trazado Lima → Arequipa siguiendo el scroll |
+| Pie de página | Carretera con camión en movimiento continuo (CSS, se detiene con reduced-motion) y la marca «Transportes Elio» gigante que se desliza con el scroll |
 | Lightbox | Galerías `[data-lightbox]` con `<dialog>` nativo: flechas, teclado, gesto de deslizar, foco devuelto al cerrar (`carousel.js`) |
 | Video | Fachada propia con póster local y botón de reproducción; el iframe oficial de `youtube-nocookie.com` se inserta solo al pulsar (`video.js`) |
 | Texto por letras, organigrama, escala al hacer scroll | `[data-split-chars]`, `[data-org]` (nodos + línea trazada), `[data-scale-in]` |
-| Carrusel en los banners | `hero-slider.js`: las cuatro portadas son carruseles de fotos (como el slider del sitio original), con transiciones 3D alternadas (cubo y cortina en profundidad), zoom lento en la foto activa, inclinación 3D con el ratón, barras de progreso, pausa automática (ratón encima, fuera de pantalla, pestaña oculta), botón de pausa, teclado y gesto de deslizar |
+| Carrusel en los banners | `hero-slider.js`: las cinco portadas son carruseles de fotos (como el slider del sitio original), con transiciones 3D alternadas (cubo y cortina en profundidad), zoom lento en la foto activa, inclinación 3D con el ratón, barras de progreso, pausa automática (ratón encima, fuera de pantalla, pestaña oculta), botón de pausa, teclado y gesto de deslizar |
 | Tarjetas 3D | `data-stagger="flip"` (las tarjetas entran girando sobre su borde) e inclinación 3D con brillo que sigue al puntero |
-| Variantes de revelado | `data-reveal` = up, down, left, right, fade, scale, blur, mask, mask-left, mask-right, mask-top; `data-stagger` = scale, left, right |
+| Variantes de revelado | `data-reveal` = up, left, right, fade, scale, mask, mask-left, mask-right, mask-top; `data-stagger` = scale, left, right |
 | Transiciones entre páginas | View Transitions API (`@view-transition`) con telón animado de respaldo |
 | Microinteracciones | Botones con relleno por `clip-path`, `:active` a `scale(0.97)`, hover solo en dispositivos con puntero fino |
 
@@ -90,17 +102,36 @@ Solo se animan `transform`, `opacity` y `clip-path`. Con `prefers-reduced-motion
 
 Enlace «Saltar al contenido», jerarquía de encabezados por página, `aria-current` en la navegación, menú móvil con `inert`, foco atrapado y cierre con Escape, foco visible personalizado, textos alternativos en todas las imágenes de contenido, etiquetas `<label>` en cada campo, errores asociados con `aria-describedby` y `aria-invalid`, y un estado `role="status"` para el resultado del envío.
 
-## 6. Formulario de contacto
+## 6. Formularios
 
-Campos: Nombres y apellidos\*, Correo\*, Empresa, Teléfono\*, Tipo de servicio\*, Mensaje\* y autorización de uso de datos\*. Incluye validación en el navegador con mensajes por campo, contador de caracteres, campo trampa anti-spam y una pantalla de confirmación.
+Los dos formularios usan el mismo módulo `forms.js` (atributo `data-form`): validación en el navegador con mensajes por campo, contador de caracteres, campo trampa anti-spam, aviso de Ley 29733 y pantalla de confirmación con el nombre y el motivo elegidos.
 
-- `contacto.html?tipo=combustibles|carga|escolta|bolsa|sugerencia` preselecciona el motivo; así enlazan los botones «Cotizar» y los enlaces de Bolsa de trabajo y Buzón de sugerencias del pie de página.
-- **Hoy no se envía nada.** Con `data-endpoint=""` el envío se simula y la confirmación lo indica.
-- **Para conectar un backend** (Formspree, un PHP propio, una función serverless, etc.), ponga la URL en el formulario:
-  ```html
-  <form class="contact-form" id="contact-form" novalidate data-endpoint="https://su-servicio/endpoint">
-  ```
-  `contact.js` enviará un `POST` con `FormData` (campos `nombre`, `correo`, `empresa`, `telefono`, `tipo`, `mensaje`, `acepto`) y mostrará la confirmación ante una respuesta 2xx, o un mensaje de error si falla. La validación del servidor sigue siendo obligatoria.
+**Hoy no se envía nada.** Con `data-endpoint=""` el envío se simula y la confirmación dice que es una vista previa.
+
+### Contacto (`contacto.html`, `#form-contacto`)
+
+Campos: Nombres y apellidos\*, Correo\*, Empresa, Teléfono\*, Motivo\* (combustibles, carga, escolta, sugerencia, otro), Mensaje\* y autorización\*. `contacto.html?tipo=combustibles|carga|escolta|sugerencia` preselecciona el motivo.
+
+### Postulación (`bolsa-trabajo.html`, `#form-postulacion`)
+
+Campos: Nombres y apellidos\*, DNI o CE\*, Correo\*, Teléfono\*, Puesto\* (las convocatorias vigentes más «Postulación espontánea»), Ciudad\*, Licencia de conducir, Experiencia\*, **CV\*** (PDF, DOC o DOCX de hasta 5 MB, con zona para arrastrar y soltar), Mensaje y autorización\*. El botón «Postular» de cada convocatoria preselecciona el puesto. Se envía como `multipart/form-data`.
+
+### Conectar un backend
+
+Ponga la URL en el atributo del formulario:
+
+```html
+<form id="form-contacto" data-form data-endpoint="https://su-servicio/contacto" …>
+<form id="form-postulacion" data-form data-endpoint="https://su-servicio/postulaciones" enctype="multipart/form-data" …>
+```
+
+`forms.js` enviará un `POST` con `FormData` (incluido el archivo `cv`) y mostrará la confirmación ante una respuesta 2xx, o un mensaje de error si falla. **La validación del servidor sigue siendo obligatoria**, en especial el tipo y el tamaño del CV.
+
+### Convocatorias (`assets/data/puestos.js`)
+
+Las convocatorias se editan en `window.ElioJobs`; el archivo explica cada campo (`id`, `titulo`, `area`, `ciudad`, `modalidad`, `publicado`, `cierre`, `resumen`, `requisitos`, `ejemplo`). Los filtros por área se generan solos y una convocatoria con fecha de `cierre` pasada deja de mostrarse. Si la lista queda vacía aparece un aviso que invita a la postulación espontánea.
+
+**Las tres convocatorias actuales son de ejemplo** (`ejemplo: true`, se muestran con la etiqueta «Ejemplo» y un aviso). Reemplácelas por convocatorias reales o bórrelas antes de publicar.
 
 El mapa de la planta de Arequipa (Google Maps) **solo se carga cuando el usuario pulsa el botón**, para no enviar datos a terceros sin su acción.
 
@@ -118,6 +149,7 @@ Todo el contenido proviene del sitio original. No se inventaron cifras, años, c
 | Teléfono, correo y horario de atención | Contacto | No publicados en el sitio original. Completar en `contacto.html` (sección «Canales») y en el pie de página. |
 | Dirección exacta de la sede de Lima | Contacto | No publicada. |
 | Año de fundación | Nosotros (historia) | No publicado; la línea de tiempo dice «Año por confirmar». |
+| Proceso de selección y tiempos de respuesta | Bolsa de trabajo | Los pasos son orientativos; confirmar con RR. HH. |
 | Rutas internacionales (Brasil, Bolivia, Chile) | Inicio, Servicios | Solo aparecen en el título del sitio original; confirmar si están activas. |
 | Vigencia de pólizas y permisos | Servicios | Confirmar fechas vigentes. |
 | Logos de clientes | Inicio | Usados como referencia de clientes publicados en el sitio original; confirmar autorización de uso de marca. |
@@ -146,6 +178,8 @@ Todas las imágenes están convertidas a **WebP**, con variantes `-sm` (900 px) 
 | about/volcan-misti-arequipa | Diego Delso | CC BY-SA 4.0 |
 | about/casco-seguridad | רנדום | CC BY-SA 3.0 |
 | about/carretera-andina-nevado | Jean-Pierre Brungs (Unsplash) | CC0 |
+| services/descarga-combustible-cisterna | Santeri Viinamäki | CC BY-SA 4.0 |
+| services/terminal-almacenamiento-combustible | Dennis G. Jarvis | CC BY-SA 2.0 |
 | Resto de imágenes | Transportes Elio S.A.C. | Material institucional |
 
 Las fotografías del personal (`about/personal-01…04`) proceden del sitio actual de la empresa y se muestran solo en la sección «Nuestro personal» de Servicios. No se añadieron fotos de personas que no sean de la empresa.

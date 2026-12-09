@@ -1,0 +1,1 @@
+import{bx as e,bw as s}from"./index-D7eZC6h1.js";function a(t){return s("MuiListItemText",t)}const l=e("MuiListItemText",["root","multiline","dense","inset","primary","secondary"]);export{a as g,l};

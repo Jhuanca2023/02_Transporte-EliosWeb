@@ -1,0 +1,113 @@
+.menu-historial-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px;
+
+  &__tag {
+    margin: 0 !important;
+    cursor: pointer;
+    user-select: none;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    border-radius: 999px !important;
+    border-color: rgba(196, 163, 90, 0.45) !important;
+    background: rgba(196, 163, 90, 0.15) !important;
+    color: #e7b669 !important;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 22px;
+    padding: 0 8px 0 10px;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+
+    &:hover,
+    &.ant-dropdown-open {
+      background: rgba(196, 163, 90, 0.28) !important;
+      border-color: #C4A35A !important;
+      transform: translateY(-1px);
+    }
+  }
+
+  &__icon {
+    font-size: 16px !important;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 200px;
+    max-width: 280px;
+  }
+
+  &__item-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__item-count {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: #389e0d;
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    border-radius: 999px;
+    padding: 0 7px;
+    line-height: 18px;
+  }
+
+  &__item-remove {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-left: -8px;
+    border-radius: 50%;
+    color: #94a3b8;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    svg {
+      font-size: 15px !important;
+    }
+
+    &:hover {
+      color: #dc2626;
+      background: #fee2e2;
+    }
+  }
+
+  &__clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+
+    svg {
+      font-size: 18px !important;
+    }
+  }
+}
+
+.theme-dark .menu-historial-chips__tag {
+  background: rgba(196, 163, 90, 0.15) !important;
+  border-color: rgba(196, 163, 90, 0.45) !important;
+  color: #e7b669 !important;
+
+  &:hover,
+  &.ant-dropdown-open {
+    background: rgba(196, 163, 90, 0.28) !important;
+  }
+}

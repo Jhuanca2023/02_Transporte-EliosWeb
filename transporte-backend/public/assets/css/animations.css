@@ -1,0 +1,70 @@
+/* =========================================================================
+   ANIMACIONES — estados iniciales
+   Solo se aplican cuando JS + GSAP están activos (html.js-anim).
+   Sin JS o con prefers-reduced-motion todo el contenido es visible.
+   Se animan transform, opacity y clip-path (GPU).
+   ========================================================================= */
+
+/* ---------- Revelados por scroll (data-reveal) ---------- */
+html.js-anim [data-reveal="up"]    { opacity: 0; transform: translateY(44px); }
+html.js-anim [data-reveal="left"]  { opacity: 0; transform: translateX(-56px); }
+html.js-anim [data-reveal="right"] { opacity: 0; transform: translateX(56px); }
+html.js-anim [data-reveal="fade"]  { opacity: 0; }
+html.js-anim [data-reveal="scale"] { opacity: 0; transform: scale(0.94); }
+html.js-anim [data-reveal="mask"]       { clip-path: inset(100% 0 0 0 round var(--radius-md)); }
+html.js-anim [data-reveal="mask-left"]  { clip-path: inset(0 100% 0 0 round var(--radius-md)); }
+html.js-anim [data-reveal="mask-right"] { clip-path: inset(0 0 0 100% round var(--radius-md)); }
+html.js-anim [data-reveal="mask-top"]   { clip-path: inset(0 0 100% 0 round var(--radius-md)); }
+html.js-anim [data-reveal^="mask"] img  { transform: scale(1.25); }
+
+/* ---------- Grupos escalonados (data-stagger) ---------- */
+html.js-anim [data-stagger] > *         { opacity: 0; transform: translateY(32px); }
+html.js-anim [data-stagger="scale"] > * { opacity: 0; transform: scale(0.9); }
+html.js-anim [data-stagger="left"] > *  { opacity: 0; transform: translateX(-40px); }
+html.js-anim [data-stagger="right"] > * { opacity: 0; transform: translateX(40px); }
+html.js-anim [data-stagger="flip"] > *  { opacity: 0; transform: none; }
+[data-stagger="flip"] { perspective: 1200px; }
+
+/* ---------- Titulares por líneas y letras ---------- */
+html.js-anim [data-split] .line > span { transform: translateY(105%); }
+[data-split-chars] { overflow: hidden; padding-bottom: 0.06em; }
+
+/* ---------- Banner: textos y collage ---------- */
+html.js-anim [data-hero-fade] { opacity: 0; transform: translateY(24px); }
+html.js-anim .hero-full > .hero-slider .hero-slider__stage { transform: scale(1.1); }
+html.js-anim .hero-full__veil { opacity: 0; }
+html.js-anim .hero-full [data-pop] { opacity: 0; transform: translateY(24px) scale(0.92); }
+html.js-anim .hero-quick__list > li { opacity: 0; transform: translateY(30px); }
+html.js-anim [data-collage] .collage__main  { clip-path: inset(12% 12% 12% 12% round 32px); }
+html.js-anim [data-collage] .collage__main .hero-slider__stage,
+html.js-anim [data-collage] .collage__main > img { transform: scale(1.3); }
+html.js-anim [data-collage] .collage__inset { opacity: 0; transform: translate(-30px, 40px) rotate(-4deg); }
+html.js-anim [data-collage] [data-pop] { opacity: 0; transform: translateY(24px) scale(0.92); }
+html.js-anim [data-collage] .collage__shape { opacity: 0; transform: rotate(-12deg) scale(0.8); }
+
+/* ---------- Animaciones continuas ---------- */
+.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s var(--ease-out) infinite; }
+@keyframes pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+
+/* Brillo de las tarjetas con inclinación 3D */
+.tilt-glare { position: relative; transform-style: preserve-3d; will-change: transform; }
+.tilt-glare::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(0, 98, 160, 0.08), transparent 45%);
+  opacity: 0; transition: opacity 300ms ease;
+}
+@media (hover: hover) and (pointer: fine) { .tilt-glare:hover::after { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee__track { animation: none; flex-wrap: wrap; width: auto; }
+  .marquee__group[aria-hidden="true"] { display: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .btn::before, .media--zoom img, .nav__link span { transition: none; }
+}
+
+/* ---------- Profundidad 3D al entrar y salir con el scroll ([data-3d]) ---------- */
+[data-3d] { transform-style: preserve-3d; will-change: transform; }

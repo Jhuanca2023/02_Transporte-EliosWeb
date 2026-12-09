@@ -1,0 +1,82 @@
+/* =========================================================================
+   CONTACTO — estilos propios de la página
+   Índice: canales · acceso a bolsa de trabajo · formulario · sedes y mapa
+   (los estilos de los campos están en components.css → Formularios)
+   ========================================================================= */
+
+/* ---------- Canales ---------- */
+.channels-section .section-head { margin-bottom: var(--space-7); }
+.channels { list-style: none; display: grid; gap: var(--space-4); }
+@media (min-width: 640px) { .channels { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .channels { grid-template-columns: repeat(4, 1fr); } }
+.channel {
+  position: relative; display: grid; gap: var(--space-2); align-content: start; justify-items: start;
+  padding: var(--space-6) var(--space-5); background: var(--white);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+.channel__link { display: grid; gap: var(--space-2); justify-items: start; color: inherit; }
+.channel .icon-box { margin-bottom: var(--space-3); }
+.channel__label { font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.channel__value { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: var(--fs-xl); color: var(--ink); }
+.channel__value svg { width: 18px; height: 18px; color: var(--blue-500); }
+.channel__note { font-size: var(--fs-sm); color: var(--text-muted); }
+@media (hover: hover) and (pointer: fine) {
+  .channel:hover .icon-box { background: var(--blue-500); color: var(--white); transform: rotate(-6deg); }
+}
+
+/* Acceso a la bolsa de trabajo: franja azul con icono, texto y botón */
+.jobs-link {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; gap: var(--space-5); align-items: center;
+  margin-top: var(--space-7); padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius-xl);
+}
+.jobs-link::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(50% 120% at 100% 0%, rgba(255, 255, 255, 0.08), transparent 70%);
+}
+.jobs-link__icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--green-400); color: var(--blue-700); }
+.jobs-link__icon svg { width: 28px; height: 28px; }
+.jobs-link__text { display: grid; gap: 4px; }
+.jobs-link__text .mono { font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-400); }
+.jobs-link__text strong { font-family: var(--font-display); font-size: var(--fs-xl); color: var(--white); }
+.jobs-link__text > span:last-child { color: var(--text-muted); }
+.jobs-link .btn { justify-self: start; }
+@media (min-width: 900px) { .jobs-link { grid-template-columns: auto 1fr auto; gap: var(--space-6); } }
+@media (hover: hover) and (pointer: fine) { .jobs-link:hover .jobs-link__icon { transform: rotate(-8deg); } }
+.jobs-link__icon { transition: transform 400ms var(--ease-out); }
+
+/* ---------- Formulario ---------- */
+.contact-grid { display: grid; gap: var(--space-8); align-items: start; }
+.contact-aside { display: grid; gap: var(--space-5); }
+.contact-aside .next-steps { margin-top: var(--space-3); }
+@media (min-width: 1024px) {
+  .contact-grid { grid-template-columns: 0.8fr 1.2fr; gap: var(--space-9); }
+  .contact-aside { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+}
+
+/* ---------- Sedes ---------- */
+.sites .section-head { margin-bottom: var(--space-7); }
+.sites__grid { display: grid; gap: var(--space-5); }
+@media (min-width: 900px) { .sites__grid { grid-template-columns: 1fr 1fr; } }
+.site-card { display: grid; overflow: hidden; background: var(--white); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); }
+.site-card__media { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--blue-100); }
+.site-card__media > img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+.site-card__tag {
+  position: absolute; left: var(--space-4); top: var(--space-4); z-index: 2;
+  padding: 6px 12px; border-radius: var(--radius-pill); background: var(--white); color: var(--blue-600);
+  font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; box-shadow: var(--shadow-sm);
+}
+.site-card__body { display: grid; gap: var(--space-4); align-content: start; padding: clamp(1.5rem, 3vw, 2.25rem); }
+.site-card__body h3 { font-size: var(--fs-2xl); }
+.site-card__data { display: grid; border-top: 1px solid var(--line); }
+.site-card__data > div { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-3); padding-block: var(--space-3); border-bottom: 1px solid var(--line); align-items: baseline; }
+.site-card__data dt { font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-500); }
+.site-card__data dd { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .site-card:hover .site-card__media > img { transform: scale(1.05); } }
+
+/* Mapa bajo demanda */
+.map .map__btn { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); }
+.map .map__btn:active { transform: translate(-50%, -50%) scale(0.97); }
+.map__note { font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: 0.04em; }
+.map iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 400ms ease; }
+.map.is-loaded iframe { opacity: 1; }

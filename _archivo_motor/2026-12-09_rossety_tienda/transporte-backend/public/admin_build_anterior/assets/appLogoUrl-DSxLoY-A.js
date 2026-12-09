@@ -1,0 +1,1 @@
+const r="assets/logos/logo-principal.png";function a(){const o="/admin/",t="assets/logos/logo-principal.png".trim(),s=`${o}${r}`;if(!t)return s;if(/^https?:\/\//i.test(t)||t.startsWith("/"))return t;const n=t.replace(/^(\.\.\/)+/,"");return`${o}${n.replace(/^\//,"")}`}export{a};

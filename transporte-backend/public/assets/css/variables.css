@@ -1,0 +1,131 @@
+/* =========================================================================
+   TRANSPORTES ELIO S.A.C. — Design tokens (v4 · paleta clara)
+   Color principal: azul corporativo #0062A0, tomado de transporteselio.com.
+   Fondos claros (blanco y gris muy suave, sin celeste); el azul se usa en cabecera,
+   pie, bandas de cifras y llamadas a la acción. Sin zonas negras ni
+   grafitos. El verde aparece en dosis pequeñas como acento (puntos,
+   galones, subrayados); el rojo queda solo para errores.
+
+   Tokens contextuales: --ink, --text, --text-muted, --line y --accent
+   cambian de valor dentro de .on-blue, así los componentes se adaptan
+   solos cuando se colocan sobre azul.
+   ========================================================================= */
+
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  /* ---- Azul corporativo ---- */
+  --blue-50:  #f6f7f8;   /* fondo suave neutro (sin tinte celeste) */
+  --blue-100: #eceef0;
+  --blue-200: #d8dde2;
+  --blue-300: #98a6b3;
+  --blue-400: #2f86c0;
+  --blue-500: #0062a0;   /* color principal de la marca */
+  --blue-600: #005489;
+  --blue-700: #004573;
+  --sky-300:  #e6ebef;   /* relleno claro neutro sobre azul */
+
+  /* ---- Verde de acento (pequeñas dosis: puntos, galones, subrayados) ---- */
+  --green-400: #7ccf3a;  /* sobre azul */
+  --green-500: #4fae1f;  /* sobre blanco */
+
+  /* ---- Estados (uso puntual) ---- */
+  --green-600: #2e8a12;  /* éxito / validación */
+  --red-600:   #c9292a;  /* error / obligatorio */
+  --amber-400: #f2b705;  /* "Por confirmar" */
+  --amber-700: #8a6400;
+
+  --white: #ffffff;
+
+  /* ---- Semánticos (contexto claro) ---- */
+  --bg: var(--white);
+  --bg-soft: var(--blue-50);
+  --surface: var(--white);
+  --ink: #0d2c47;        /* titulares: azul muy profundo, nunca negro */
+  --text: #2b4054;
+  --text-muted: #5d7183;
+  --line: rgba(13, 44, 71, 0.12);
+  --accent: var(--blue-500);
+  --accent-soft: rgba(0, 98, 160, 0.1);
+  --focus: var(--blue-400);
+
+  /* ---- Tipografía ---- */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  --fs-xs: clamp(0.72rem, 0.70rem + 0.10vw, 0.78rem);
+  --fs-sm: clamp(0.88rem, 0.85rem + 0.15vw, 0.96rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.20vw, 1.1rem);
+  --fs-lg: clamp(1.12rem, 1.04rem + 0.40vw, 1.32rem);
+  --fs-xl: clamp(1.35rem, 1.18rem + 0.85vw, 1.9rem);
+  --fs-2xl: clamp(1.8rem, 1.40rem + 2.00vw, 2.9rem);
+  --fs-3xl: clamp(2.3rem, 1.60rem + 3.20vw, 4.2rem);
+  --fs-hero: clamp(2.8rem, 1.70rem + 4.60vw, 5.6rem);
+
+  --lh-tight: 0.98;
+  --lh-snug: 1.15;
+  --lh-body: 1.65;
+  --tracking-caps: 0.14em;
+
+  /* ---- Espaciado (escala 4/8) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --container: 1320px;
+
+  /* ---- Radios: esquinas suaves, como la referencia ---- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---- Sombras teñidas de azul ---- */
+  --shadow-sm: 0 1px 2px rgba(13, 44, 71, 0.06), 0 4px 12px -4px rgba(13, 44, 71, 0.08);
+  --shadow-md: 0 18px 40px -18px rgba(13, 44, 71, 0.28);
+  --shadow-lg: 0 34px 80px -30px rgba(13, 44, 71, 0.38);
+  --shadow-blue: 0 18px 40px -16px rgba(0, 98, 160, 0.5);
+
+  /* ---- Movimiento ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 140ms;
+  --dur-fast: 200ms;
+  --dur-base: 280ms;
+
+  --header-h: 84px;
+  --z-header: 50;
+  --z-menu: 45;
+  --z-progress: 70;
+}
+
+/* Contexto sobre azul (cabecera, pie, bandas): los tokens se invierten */
+.on-blue {
+  --ink: var(--white);
+  --text: rgba(255, 255, 255, 0.92);
+  --text-muted: rgba(255, 255, 255, 0.74);
+  --line: rgba(255, 255, 255, 0.2);
+  --accent: var(--sky-300);
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --focus: var(--white);
+  background-color: var(--blue-500);
+  color: var(--text);
+}

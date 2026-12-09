@@ -1,0 +1,186 @@
+/* =========================================================================
+   SERVICIOS — estilos propios de la página
+   Índice: servicios 01-03 · tarjetas de características · instalaciones ·
+   unidades · personal y organigrama · capacitación · proceso
+   ========================================================================= */
+
+.svc__content { display: grid; gap: var(--space-5); align-content: center; justify-items: start; }
+.svc__content .checks { margin-block: var(--space-2); }
+.svc__content .checks a { color: var(--blue-500); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 01 Combustibles: collage + texto ---------- */
+.svc-fuel__grid { display: grid; gap: var(--space-8); align-items: center; }
+.collage--fuel .collage__main { aspect-ratio: 4 / 3.2; }
+@media (min-width: 1024px) { .svc-fuel__grid { grid-template-columns: 1fr 1fr; gap: var(--space-9); } }
+
+/* ---------- 02 Carga: foto panorámica con tarjeta blanca superpuesta ---------- */
+.svc-cargo { padding-block: var(--section-y); }
+.svc-cargo__band {
+  position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: flex-end;
+  min-height: clamp(460px, 62vh, 640px); padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: var(--radius-xl); background: var(--blue-100); box-shadow: var(--shadow-md);
+}
+.svc-cargo__band > img { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; }
+.svc-cargo__card {
+  position: relative; display: grid; gap: var(--space-4); justify-items: start; max-width: 480px;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem); background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+}
+.svc-cargo__card h2 { font-size: var(--fs-2xl); }
+.svc-cargo__card p { color: var(--text-muted); }
+
+/* Tarjetas de características (carga y unidades) */
+.feature-cards { list-style: none; display: grid; gap: var(--space-4); margin-top: var(--space-6); }
+@media (min-width: 760px) { .feature-cards { grid-template-columns: repeat(3, 1fr); } }
+.feature-card {
+  position: relative; display: grid; gap: var(--space-3); align-content: start;
+  padding: var(--space-6) var(--space-5); background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+  transition: box-shadow 400ms var(--ease-out);
+}
+.feature-card::after {
+  content: ""; position: absolute; left: var(--space-5); right: var(--space-5); bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, var(--blue-500), var(--green-500)); transform: scaleX(0); transform-origin: left;
+  transition: transform 500ms var(--ease-out);
+}
+.feature-card h3 { font-size: var(--fs-xl); }
+.feature-card p { color: var(--text-muted); font-size: var(--fs-sm); }
+@media (hover: hover) and (pointer: fine) {
+  .feature-card:hover { box-shadow: var(--shadow-lg); }
+  .feature-card:hover::after { transform: scaleX(1); }
+  .feature-card:hover .icon-box { background: var(--blue-500); color: var(--white); transform: rotate(-6deg); }
+}
+
+/* ---------- 03 Escolta ---------- */
+.svc-escort__strip { height: clamp(120px, 16vw, 200px); border-radius: var(--radius-lg); margin-bottom: var(--space-8); }
+.svc-escort__grid { display: grid; gap: var(--space-8); align-items: center; }
+.svc-escort__img { aspect-ratio: 4 / 3; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+.svc-escort__img img { height: 116%; }
+@media (min-width: 1024px) { .svc-escort__grid { grid-template-columns: 1fr 1fr; gap: var(--space-9); } }
+
+/* ---------- Instalaciones ---------- */
+.facilities .section-head { margin-bottom: var(--space-7); }
+.areas { list-style: none; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-bottom: var(--space-7); }
+.areas li {
+  display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4);
+  background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+  font-weight: 500; color: var(--ink);
+}
+.areas svg { width: 36px; height: 36px; padding: 8px; border-radius: var(--radius-sm); flex: none; color: var(--blue-500); background: var(--blue-100); }
+
+.gallery { display: grid; gap: var(--space-3); grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(150px, 18vw, 230px); }
+.gallery__item { position: relative; display: block; overflow: hidden; border-radius: var(--radius-lg); background: var(--blue-100); margin: 0; }
+.gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+.gallery__item--a { grid-column: 1 / -1; grid-row: span 2; }
+@media (min-width: 900px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); }
+  .gallery__item--a { grid-column: 1 / 3; }
+  .gallery__item--b { grid-column: 3 / 5; }
+  .gallery__item--c { grid-column: 3 / 4; }
+  .gallery__item--d { grid-column: 4 / 5; }
+}
+.gallery__cap {
+  position: absolute; left: var(--space-3); bottom: var(--space-3); right: var(--space-3);
+  display: flex; align-items: center; gap: var(--space-2); justify-content: space-between;
+  padding: 8px 12px; border-radius: var(--radius-pill); background: var(--white); color: var(--ink);
+  font-size: var(--fs-sm); font-weight: 500; box-shadow: var(--shadow-sm);
+  width: fit-content; max-width: calc(100% - var(--space-6));
+}
+.gallery__cap .mono { color: var(--blue-500); font-size: var(--fs-xs); }
+.gallery__cap svg { width: 16px; height: 16px; color: var(--blue-500); }
+@media (hover: hover) and (pointer: fine) { .gallery__item:hover img, .people__shot:hover img { transform: scale(1.06); } }
+
+/* ---------- Unidades ---------- */
+.units__grid { display: grid; gap: var(--space-8); margin-bottom: var(--space-8); }
+.units__text { display: grid; gap: var(--space-5); align-content: start; justify-items: start; }
+.units__features { list-style: none; display: grid; gap: var(--space-4); }
+@media (min-width: 640px) { .units__features { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .units__features { grid-template-columns: repeat(3, 1fr); } }
+.feature-card--policy dl { display: grid; gap: var(--space-2); }
+.feature-card--policy dt { font-size: var(--fs-xs); color: var(--text-muted); }
+.feature-card--policy dd { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--ink); }
+.feature-card--policy .pending { justify-self: start; }
+@media (min-width: 1024px) {
+  .units__grid { grid-template-columns: 0.8fr 1.6fr; gap: var(--space-9); }
+  .units__text { position: sticky; top: calc(var(--header-h) + var(--space-6)); align-self: start; }
+}
+
+.units__carousel .carousel__slide { width: min(82vw, 520px); }
+.unit-slide { display: grid; gap: var(--space-4); }
+.unit-slide .media { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.unit-slide__meta { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-3); align-items: baseline; padding-inline: var(--space-2); }
+.unit-slide__meta .mono { grid-row: span 2; color: var(--blue-500); font-size: var(--fs-sm); }
+.unit-slide__meta h3 { font-size: var(--fs-lg); }
+.unit-slide__meta p { color: var(--text-muted); font-size: var(--fs-sm); }
+
+/* ---------- Personal y organigrama ---------- */
+.people__grid { display: grid; gap: var(--space-8); align-items: center; margin-bottom: var(--space-8); }
+.people__text { display: grid; gap: var(--space-5); }
+@media (min-width: 1024px) { .people__grid { grid-template-columns: 0.8fr 1.4fr; gap: var(--space-9); } }
+
+.org { position: relative; display: grid; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--white); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); }
+.org__top { display: flex; justify-content: center; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.org__node {
+  display: flex; align-items: center; gap: var(--space-3); justify-content: center; text-align: center;
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  background: var(--blue-50); color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 1.05rem;
+}
+.org__node svg { width: 20px; height: 20px; color: var(--blue-500); flex: none; }
+.org__node--lead { background: var(--blue-500); color: var(--white); font-size: 1.2rem; padding: var(--space-4) var(--space-6); box-shadow: var(--shadow-blue); }
+.org__node--lead svg { color: var(--green-400); }
+.org__node--ext { background: transparent; box-shadow: inset 0 0 0 1.5px var(--blue-200); color: var(--text-muted); }
+.org__lines { display: none; width: 100%; height: 56px; }
+.org__lines path { fill: none; stroke: var(--blue-300); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.org__row { list-style: none; display: grid; gap: var(--space-3); grid-template-columns: repeat(2, 1fr); margin-top: var(--space-5); }
+@media (min-width: 900px) {
+  .org__lines { display: block; }
+  .org__row { grid-template-columns: repeat(5, 1fr); margin-top: 0; }
+  .org__row .org__node { flex-direction: column; gap: var(--space-2); }
+}
+
+.people__gallery { display: grid; gap: var(--space-3); grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .people__gallery { grid-template-columns: repeat(4, 1fr); } }
+.people__shot { position: relative; display: block; overflow: hidden; border-radius: var(--radius-lg); background: var(--blue-100); aspect-ratio: 4 / 3; }
+.people__shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+
+/* ---------- Capacitación del conductor ---------- */
+.driver__grid { display: grid; gap: var(--space-8); }
+.driver__sticky { display: grid; gap: var(--space-5); align-content: start; }
+.driver__img { aspect-ratio: 16 / 10; border-radius: var(--radius-xl); box-shadow: var(--shadow-md); }
+.driver__img img { height: 116%; }
+.driver__cats { display: grid; gap: var(--space-4); }
+.topic-cat {
+  display: grid; gap: var(--space-4); padding: var(--space-6);
+  background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--blue-100); transition: border-color 500ms var(--ease-out), box-shadow 400ms ease;
+}
+.topic-cat.is-in { border-left-color: var(--blue-500); }
+.topic-cat header { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: var(--space-3); }
+.topic-cat__n { color: var(--blue-300); font-size: var(--fs-sm); }
+.topic-cat h3 { font-size: var(--fs-xl); }
+.topic-cat ul { list-style: none; display: grid; gap: var(--space-2); }
+.topic-cat li { display: flex; gap: var(--space-3); align-items: center; color: var(--text); font-size: var(--fs-sm); }
+.topic-cat li svg { width: 18px; height: 18px; color: var(--green-500); flex: none; }
+@media (hover: hover) and (pointer: fine) { .topic-cat:hover { box-shadow: var(--shadow-lg); } }
+@media (min-width: 1024px) {
+  .driver__grid { grid-template-columns: 0.9fr 1.1fr; gap: var(--space-9); }
+  .driver__sticky { position: sticky; top: calc(var(--header-h) + var(--space-6)); align-self: start; }
+}
+
+/* ---------- Proceso ---------- */
+.process .section-head { margin-bottom: var(--space-8); }
+.steps { list-style: none; position: relative; display: grid; gap: var(--space-6); }
+.steps__line { display: none; }
+.step { position: relative; display: grid; gap: var(--space-2); justify-items: start; padding: var(--space-5); background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.step__n { position: relative; z-index: 1;
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin-bottom: var(--space-2);
+  background: var(--blue-500); color: var(--white); box-shadow: 0 0 0 8px var(--blue-100);
+}
+.step__n svg { width: 26px; height: 26px; }
+.step .mono { font-size: var(--fs-xs); color: var(--green-500); letter-spacing: 0.12em; }
+.step h3 { font-size: var(--fs-xl); }
+.step p { color: var(--text-muted); font-size: var(--fs-sm); }
+@media (min-width: 1024px) {
+  .steps { grid-template-columns: repeat(5, 1fr); gap: var(--space-4); }
+  .steps__line { display: block; position: absolute; left: 10%; right: 10%; top: calc(var(--space-5) + 32px); height: 3px; border-radius: 3px; background: var(--blue-200); }
+  .steps__line span { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--blue-500), var(--green-500)); }
+  .step { background: transparent; box-shadow: none; justify-items: center; text-align: center; }
+}
