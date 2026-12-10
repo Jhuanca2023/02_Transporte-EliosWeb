@@ -357,7 +357,7 @@
     var el = document.querySelector('[data-wordmark]');
     if (!el) return;
     gsap.fromTo(el, { xPercent: 12 }, {
-      xPercent: -6, ease: 'none',
+      xPercent: 0, ease: 'none', // termina con la palabra completa (antes -6 cortaba la T)
       scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom bottom', scrub: true }
     });
   }

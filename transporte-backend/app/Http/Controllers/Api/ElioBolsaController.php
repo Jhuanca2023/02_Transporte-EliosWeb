@@ -195,6 +195,7 @@ class ElioBolsaController extends Controller
     /** POST /api/web/postulacion — form#form-postulacion de bolsa-trabajo.html (multipart) */
     public function postulacion(Request $request)
     {
+        abort_unless(config('elio.bolsa_activa'), 404);
         if (filled($request->input('web'))) {
             return $this->ok(null, 'Postulación recibida');
         }

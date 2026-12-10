@@ -15,6 +15,12 @@ export const cmsSubirImagen = (file) => {
   return apiClient.post(`${CMS}/imagen`, fd, { headers: { "Content-Type": "multipart/form-data" } }).then((r) => r.data.result);
 };
 
+export const cmsSubirDocumento = (file) => {
+  const fd = new FormData();
+  fd.append("documento", file);
+  return apiClient.post(`${CMS}/documento`, fd, { headers: { "Content-Type": "multipart/form-data" } }).then((r) => r.data.result);
+};
+
 /* Bolsa de trabajo */
 const BOLSA = "/elio-bolsa";
 

@@ -240,6 +240,7 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/elio-cms/pagina/{slug}/seo',      [ElioCmsController::class, 'seo']);
     Route::post('/elio-cms/publicar',               [ElioCmsController::class, 'publicar']);
     Route::post('/elio-cms/imagen',                 [ElioCmsController::class, 'imagen']);
+    Route::post('/elio-cms/documento',              [ElioCmsController::class, 'documento']);
 
     // Bolsa de trabajo
     Route::get('/elio-bolsa/convocatorias',          [ElioBolsaController::class, 'convocatorias']);

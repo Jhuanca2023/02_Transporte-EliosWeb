@@ -21,3 +21,7 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Archivos subidos desde el panel (PDF e imágenes del sitio): viven en el servidor, no en Git
+/public/documentos
+/public/imagenes/sitio
