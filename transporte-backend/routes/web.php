@@ -54,6 +54,12 @@ $elioPaginas = [
 ];
 
 foreach ($elioPaginas as $uri => $archivo) {
+    // Bolsa de trabajo desactivada (config/elio.php): la página lleva a Contacto
+    if ($archivo === 'bolsa-trabajo' && ! config('elio.bolsa_activa')) {
+        Route::get($uri, fn () => redirect('/contacto'))->name($archivo);
+        Route::get("/{$archivo}.html", fn () => redirect('/contacto'));
+        continue;
+    }
     $slug = $archivo === 'index' ? 'inicio' : $archivo;
     Route::get($uri, fn () => response(\App\Support\ElioCms::publico($slug), 200, [
         'Content-Type' => 'text/html; charset=UTF-8',

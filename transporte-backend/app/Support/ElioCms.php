@@ -70,7 +70,7 @@ class ElioCms
     /** HTML público (con caché hasta publicar). */
     public static function publico(string $slug): string
     {
-        $key = 'elio_cms_html_' . $slug . '_' . self::version() . '_' . date('Ymd');
+        $key = 'elio_cms_html_' . $slug . '_' . self::version() . '_' . date('Ymd') . (config('elio.bolsa_activa') ? '_b' : '');
 
         return Cache::remember($key, now()->addDay(), fn () => (new self())->render($slug, false));
     }
@@ -584,6 +584,17 @@ class ElioCms
     private function ponerTexto(DOMElement $el, string $valor): void
     {
         $valor = trim(str_replace("\r", '', $valor));
+        // Enlaces y botones van en una sola línea: un salto de línea los rompe (menú, "Cotizar"…)
+        for ($p = $el; $p instanceof DOMElement; $p = $p->parentNode) {
+            if (in_array(strtolower($p->nodeName), ['a', 'button'], true)) {
+                $valor = trim(preg_replace('/\s*\n+\s*/u', ' ', $valor));
+                break;
+            }
+        }
+        // Texto rodante del menú (span[data-text]): el duplicado debe decir lo mismo
+        if ($el->hasAttribute('data-text')) {
+            $el->setAttribute('data-text', $valor);
+        }
         $textos = [];
         foreach (iterator_to_array($el->childNodes) as $n) {
             if (($n instanceof DOMText && trim($n->textContent) !== '') || ($n instanceof DOMElement && strtolower($n->nodeName) === 'br')) {
@@ -821,6 +832,23 @@ class ElioCms
             $json = json_encode(self::convocatoriasPublicas(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
             $nuevo->appendChild($dom->createTextNode("window.ElioJobs = {$json};"));
             $s->parentNode->replaceChild($nuevo, $s);
+        }
+
+        // Bolsa de trabajo desactivada: se quitan sus enlaces (pie, botón "Trabaje con nosotros",
+        // bloque de Contacto). Si el enlace es lo único de un <li>, se quita el <li> completo.
+        if (! config('elio.bolsa_activa')) {
+            $quitar = [];
+            foreach ($xp->query('//a[@href]') as $a) {
+                if (preg_match('#^/?bolsa-trabajo(\.html)?([?\#].*)?$#', $a->getAttribute('href'))) {
+                    $p = $a->parentNode;
+                    $soloEnLi = $p instanceof DOMElement && $p->nodeName === 'li'
+                        && trim(str_replace($a->textContent, '', $p->textContent)) === '';
+                    $quitar[] = $soloEnLi ? $p : $a;
+                }
+            }
+            foreach ($quitar as $n) {
+                $n->parentNode?->removeChild($n);
+            }
         }
 
         // Rutas limpias en lugar de *.html

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
-  Alert, Badge, Box, Button, Chip, CircularProgress, Collapse, Divider, IconButton, TextField,
+  Alert, Badge, Box, Button, Chip, CircularProgress, Collapse, Dialog, DialogActions, DialogContent, DialogTitle,
+  Divider, IconButton, Slide, TextField,
   Tooltip, Typography,
 } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -19,6 +20,8 @@ import TouchIcon from "@mui/icons-material/TouchAppOutlined";
 import WorkIcon from "@mui/icons-material/WorkOutline";
 import WebAssetOutlinedIcon from "@mui/icons-material/WebAssetOutlined";
 import VerticalAlignBottomOutlinedIcon from "@mui/icons-material/VerticalAlignBottomOutlined";
+import SaveIcon from "@mui/icons-material/SaveOutlined";
+import CloseIcon from "@mui/icons-material/Close";
 
 import {
   cmsDescartar, cmsGuardar, cmsPagina, cmsPublicar, cmsSeo,
@@ -26,6 +29,12 @@ import {
 import { confirmAction, handleErrorMessages, toastSuccess } from "app/components/notify-messages";
 import { GroupEditor } from "./canvas/CmsFields";
 import { ELIO } from "./canvas/elioTheme";
+
+/* Bloques comunes con entrada propia en el menú lateral */
+const BLOQUES = {
+  encabezado: { nombre: "Encabezado", sec: "encabezado", sub: "Logo, menú de navegación y botón Cotizar. Se ve igual en todas las páginas." },
+  pie: { nombre: "Pie de página", sec: "pie", sub: "Textos, enlaces, datos de contacto y redes. Se ve igual en todas las páginas." },
+};
 
 const PAGINAS = [
   { slug: "inicio", nombre: "Inicio" },
@@ -86,16 +95,22 @@ function Eyebrow({ children }) {
 
 /* ───────────────────────── página ───────────────────────── */
 export default function ElioCanvasPage() {
-  const { slug = "inicio" } = useParams();
+  const { slug: ruta = "inicio" } = useParams();
   const navigate = useNavigate();
-  const pagina = PAGINAS.find((p) => p.slug === slug) || PAGINAS[0];
+  // /sitio-web/encabezado y /sitio-web/pie: bloques comunes; se editan sobre la página Inicio
+  const bloque = BLOQUES[ruta] || null;
+  const slug = bloque ? "inicio" : ruta;
+  const pagina = bloque ? { slug: ruta, nombre: bloque.nombre } : PAGINAS.find((p) => p.slug === slug) || PAGINAS[0];
 
   const [info, setInfo] = useState(null);          // respuesta de /pagina
   const [docs, setDocs] = useState({ pagina: {}, comun: {} });
   const [sections, setSections] = useState([]);   // desde el iframe (cms:ready)
   const [section, setSection] = useState(null);   // sección abierta en el panel
+  const [partes, setPartes] = useState([]);       // partes del encabezado / pie (modo bloque)
+  const [guardandoParte, setGuardandoParte] = useState(false);
   const [focus, setFocus] = useState(null);
   const [openItem, setOpenItem] = useState(null); // "lista:i"
+  const [nuevoItem, setNuevoItem] = useState(null); // modal "+ Agregar": { desc, list, groups }
   const [frameKey, setFrameKey] = useState(0);
   const [estado, setEstado] = useState("listo");  // listo | guardando | guardado | error
   const [pendientes, setPendientes] = useState(0);
@@ -110,6 +125,8 @@ export default function ElioCanvasPage() {
   const scrollY = useRef(0);
   const pendingFocus = useRef(null);
   const focusRef = useRef(null);
+  const bloqueRef = useRef(bloque);    // encabezado / pie: el lienzo muestra solo ese bloque
+  bloqueRef.current = bloque;
   docsRef.current = docs;
 
   const origin = useMemo(() => { try { return new URL(info?.preview_url).origin; } catch { return "*"; } }, [info]);
@@ -118,6 +135,7 @@ export default function ElioCanvasPage() {
   /* ---------- carga ---------- */
   const cargar = useCallback(async () => {
     setInfo(null); setSection(null); setSections([]); setFocus(null);
+    setPartes([]);
     try {
       const r = await cmsPagina(slug);
       const norm = (o) => (Array.isArray(o) ? {} : o || {});
@@ -132,7 +150,8 @@ export default function ElioCanvasPage() {
     }
   }, [slug]);
 
-  useEffect(() => { cargar(); }, [cargar]);
+  // ruta: Inicio, Encabezado y Pie usan la misma página; recargar el lienzo al cambiar entre ellos
+  useEffect(() => { cargar(); }, [cargar, ruta]);
 
   /* ---------- guardado (borrador) ---------- */
   const guardarAhora = useCallback(async () => {
@@ -173,7 +192,9 @@ export default function ElioCanvasPage() {
       if (!m || !m.__elioCms) return;
       if (m.type === "cms:ready") {
         setSections(m.sections || []);
-        if (scrollY.current) send({ type: "cms:scrollTo", y: scrollY.current });
+        // Entrada desde el menú "Encabezado" / "Pie de página": solo ese bloque, con lápices
+        if (bloqueRef.current) send({ type: "cms:solo", scope: "comun", sec: bloqueRef.current.sec });
+        else if (scrollY.current) send({ type: "cms:scrollTo", y: scrollY.current });
         if (pendingFocus.current) {
           send({ type: "cms:get", ...pendingFocus.current });
           pendingFocus.current = null;
@@ -182,8 +203,12 @@ export default function ElioCanvasPage() {
         setSection(m.section);
         setFocus(m.focus || null);
         if (m.focus?.list != null) setOpenItem(`${m.focus.list}:${m.focus.item}`);
+      } else if (m.type === "cms:partes") {
+        setPartes(m.partes || []);
       } else if (m.type === "cms:scroll") {
         scrollY.current = m.y || 0;
+      } else if (m.type === "cms:add" && m.section && m.list) {
+        agregarRef.current?.(m.section, m.list);
       }
     };
     window.addEventListener("message", onMsg);
@@ -307,6 +332,60 @@ export default function ElioCanvasPage() {
     await recargarVista();
   };
 
+  /** Tarjeta "+ Agregar" de la vista previa: abre un modal con los mismos campos que un elemento existente, vacíos */
+  const agregarItem = (desc, list) => {
+    const l = desc.lists?.find((x) => x.list === list);
+    const ultimo = l?.items?.[l.items.length - 1];
+    if (!ultimo) return;
+    const groups = clone(ultimo.groups).map((g) => {
+      Object.values(g.roles).forEach((r) => { r.value = r.value && typeof r.value === "object" ? { src: "", alt: "" } : ""; delete r.preview; });
+      return g;
+    });
+    setNuevoItem({ desc, list, groups });
+  };
+  const agregarRef = useRef(agregarItem);
+  agregarRef.current = agregarItem;
+
+  const cambiarNuevo = (gid, role, key, value) => {
+    setNuevoItem((n) => {
+      const next = clone(n);
+      next.groups.forEach((g) => { const r = g.roles[role]; if (g.gid === gid && r && r.key === key) r.value = value; });
+      return next;
+    });
+  };
+
+  const nuevoCompleto = !!nuevoItem && nuevoItem.groups.every((g) =>
+    Object.entries(g.roles).every(([role, r]) => (role === "t" || role === "href" ? String(r.value || "").trim() !== "" : true)));
+
+  const confirmarNuevo = async () => {
+    if (!nuevoItem || !nuevoCompleto) return;
+    const { desc, list, groups } = nuevoItem;
+    const l = desc.lists.find((x) => x.list === list);
+    const { scope, sec } = desc;
+    const valores = {};
+    groups.forEach((g) => Object.values(g.roles).forEach((r) => { valores[r.key] = typeof r.value === "string" ? r.value.trim() : r.value; }));
+    // Se calcula el documento nuevo de inmediato (no en un updater de React, que corre después
+    // del guardado) para que recargarVista() guarde ya la lista con el elemento agregado.
+    const next = clone(docsRef.current);
+    const k = docKey(scope);
+    next[k][sec] = next[k][sec] || {};
+    const d = next[k][sec];
+    d.lists = d.lists || {};
+    if (!d.lists[list]) d.lists[list] = l.items.map((it) => ({ tpl: it.tpl, visible: !it.hidden, fields: {} }));
+    const items = d.lists[list];
+    const base = clone(items[items.length - 1]);
+    items.push({ ...base, visible: true, fields: { ...(base.fields || {}), ...valores } });
+    const nuevo = items.length - 1;
+    docsRef.current = next;
+    setDocs(next);
+    setSection(desc);
+    setNuevoItem(null);
+    setOpenItem(`${list}:${nuevo}`);
+    pendingFocus.current = { scope, sec, focus: { list, item: nuevo } };
+    await recargarVista();
+    toastSuccess("Elemento agregado");
+  };
+
   /* ---------- publicar / descartar / SEO ---------- */
   const publicar = async () => {
     setPublicando(true);
@@ -323,7 +402,9 @@ export default function ElioCanvasPage() {
   };
 
   const descartar = async () => {
-    const r = await confirmAction("¿Descartar los cambios sin publicar de esta página y de los bloques comunes?", "Sí, descartar", "Cancelar");
+    const r = await confirmAction(bloque
+      ? "¿Descartar los cambios sin publicar del encabezado, el pie y la página Inicio?"
+      : "¿Descartar los cambios sin publicar de esta página y de los bloques comunes?", "Sí, descartar", "Cancelar");
     if (!r?.isConfirmed) return;
     clearTimeout(saveTimer.current);
     try {
@@ -355,6 +436,19 @@ export default function ElioCanvasPage() {
   const headerSec = comSecs.find((s) => s.sec === "encabezado");
   const footerSec = comSecs.find((s) => s.sec === "pie");
 
+  const abrirParte = (id) => send({ type: "cms:parte", id });
+  const cerrarParte = () => { setSection(null); setFocus(null); send({ type: "cms:deselect" }); };
+  const guardarParte = async () => {
+    setGuardandoParte(true);
+    try {
+      await guardarAhora();
+      toastSuccess("Cambios guardados. Pulse Publicar para verlos en la web.");
+      cerrarParte();
+    } catch { /* el error ya se mostró */ } finally {
+      setGuardandoParte(false);
+    }
+  };
+  const parteActiva = section?.part?.id || null;
   const panelEstructura = (
     <Box>
       <PanelTitle sub="Haga clic en cualquier texto, foto o botón de la vista para editarlo.">{pagina.nombre}</PanelTitle>
@@ -418,13 +512,14 @@ export default function ElioCanvasPage() {
   const secIndex = section ? pagSecs.findIndex((s) => s.sec === section.sec) : -1;
   const panelSeccion = section && (
     <Box>
+      {!section.part && (<>
       <Button size="small" startIcon={<ArrowBackIcon />} onClick={() => { setSection(null); setFocus(null); send({ type: "cms:deselect" }); }}
         sx={{ textTransform: "none", color: ELIO.muted, fontWeight: 600, mb: 1, ml: -1 }}>
-        Todas las secciones
+        {section.part ? "Todas las partes" : "Todas las secciones"}
       </Button>
       <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
         <Box sx={{ flex: 1 }}>
-          <PanelTitle sub={section.scope === "comun" ? "Se muestra en todas las páginas" : undefined}>{section.label}</PanelTitle>
+          <PanelTitle sub={section.part ? `${section.part.bloque} · se muestra en todas las páginas` : section.scope === "comun" ? "Se muestra en todas las páginas" : undefined}>{section.label}</PanelTitle>
         </Box>
         {section.scope === "pagina" && (
           <>
@@ -440,6 +535,7 @@ export default function ElioCanvasPage() {
           </Tooltip>
         )}
       </Box>
+      </>)}
       {section.hidden && <Alert severity="warning" sx={{ mb: 1.5, borderRadius: "10px" }}>Esta sección está oculta: no se muestra en la web.</Alert>}
 
       {slug === "bolsa-trabajo" && section.sec === "jobs" && (
@@ -535,12 +631,38 @@ export default function ElioCanvasPage() {
       </Box>
 
       <Box sx={{ display: "flex", flexDirection: { xs: "column-reverse", md: "row" }, flex: 1, minHeight: 0 }}>
-        {/* Panel lateral */}
+        {/* Panel lateral (en Encabezado / Pie se edita en el cajón que tapa el menú) */}
+        {!bloque && (
         <Box sx={{ width: { xs: "100%", md: 360 }, flexShrink: 0, background: "#fff", borderRight: { md: `1px solid ${ELIO.line}` }, overflowY: "auto", p: 2.25 }}>
           {!info ? <Box sx={{ py: 6, textAlign: "center" }}><CircularProgress size={24} /></Box> : (section ? panelSeccion : panelEstructura)}
         </Box>
+        )}
 
         {/* Lienzo */}
+        <Box sx={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
+        {bloque && (
+          <Box sx={{ display: "flex", alignItems: "flex-start", gap: 2, flexWrap: "wrap", px: 3, pt: 2.25, pb: 1.75, background: "#fff", borderBottom: `1px solid ${ELIO.line}` }}>
+            <Box sx={{ minWidth: 240, flex: "1 1 260px" }}>
+              <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: ELIO.red }}>Administrador CMS</Typography>
+              <Typography sx={{ fontFamily: ELIO.display, fontWeight: 700, fontSize: 28, lineHeight: 1.1, color: ELIO.ink }}>{bloque.nombre} de Transportes Elio</Typography>
+              <Typography sx={{ fontSize: 13, color: ELIO.muted, mt: 0.25 }}>Haga clic en una parte o en su lápiz. Los cambios se muestran aquí antes de publicarlos.</Typography>
+            </Box>
+            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, flex: "1 1 360px", justifyContent: "flex-end" }}>
+              {partes.map((p) => {
+                const activa = parteActiva === p.id;
+                return (
+                  <Button key={p.id} size="small" onClick={() => abrirParte(p.id)}
+                    sx={{ textTransform: "none", fontWeight: 600, fontSize: 12.5, borderRadius: "8px", px: 1.5, py: 0.5,
+                      border: `1px solid ${activa ? ELIO.blue : "rgba(201,41,42,.55)"}`,
+                      color: activa ? "#fff" : ELIO.red, background: activa ? ELIO.blue : "#fff",
+                      "&:hover": { background: activa ? ELIO.blue600 : "rgba(201,41,42,.06)" } }}>
+                    {p.label}
+                  </Button>
+                );
+              })}
+            </Box>
+          </Box>
+        )}
         <Box ref={stageRef} sx={{ flex: 1, minWidth: 0, minHeight: { xs: 520, md: 0 }, position: "relative", overflow: "hidden", background: `radial-gradient(circle at 1px 1px, rgba(13,44,71,.08) 1px, transparent 0) 0 0/22px 22px, ${ELIO.soft2}` }}>
           {info && (
             <Box sx={{
@@ -555,7 +677,71 @@ export default function ElioCanvasPage() {
             </Box>
           )}
         </Box>
+        </Box>
       </Box>
+
+      {/* Cajón de edición (Encabezado / Pie): se abre sobre el menú lateral, como en un CMS clásico */}
+      {bloque && (
+        <Slide direction="right" in={!!section} mountOnEnter unmountOnExit>
+          <Box role="dialog" aria-label={`Editar ${section?.label || ""}`} sx={{
+            position: "fixed", top: 0, left: 0, bottom: 0, width: { xs: "100%", sm: 360 }, zIndex: 1250,
+            display: "flex", flexDirection: "column", background: "#fff",
+            boxShadow: "24px 0 60px -30px rgba(13,44,71,.6)",
+          }}>
+            <Box sx={{ px: 2.5, pt: 2.5, pb: 2, color: "#fff", background: "linear-gradient(180deg, #0062a0 0%, #005489 100%)" }}>
+              <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#ffd24d" }}>Editar parte</Typography>
+              <Typography sx={{ fontFamily: ELIO.display, fontWeight: 700, fontSize: 24, lineHeight: 1.1, textTransform: "uppercase" }}>{section?.label}</Typography>
+              <Typography sx={{ fontSize: 12.5, opacity: 0.8, mt: 0.25 }}>{bloque.nombre} · se ve en todas las páginas</Typography>
+            </Box>
+            <Box sx={{ flex: 1, overflowY: "auto", px: 2.25, pb: 2.25, pt: 0.5 }}>{panelSeccion}</Box>
+            <Box sx={{ display: "flex", gap: 1, p: 2, borderTop: `1px solid ${ELIO.line}` }}>
+              <Button fullWidth variant="contained" disableElevation onClick={guardarParte} disabled={guardandoParte}
+                startIcon={guardandoParte ? <CircularProgress size={16} sx={{ color: "#fff" }} /> : <SaveIcon />}
+                sx={{ textTransform: "none", fontWeight: 600, borderRadius: "10px", py: 1.1, background: ELIO.blue, "&:hover": { background: ELIO.blue600 } }}>
+                Guardar cambios
+              </Button>
+              <Tooltip title="Cerrar">
+                <IconButton onClick={cerrarParte} aria-label="Cerrar" sx={{ width: 46, borderRadius: "10px", border: `1px solid ${ELIO.line}`, color: ELIO.muted }}>
+                  <CloseIcon />
+                </IconButton>
+              </Tooltip>
+            </Box>
+          </Box>
+        </Slide>
+      )}
+
+      {/* Modal "+ Agregar": mismos campos que un elemento existente */}
+      <Dialog open={!!nuevoItem} onClose={() => setNuevoItem(null)} fullWidth maxWidth="xs"
+        PaperProps={{ sx: { borderRadius: "18px", overflow: "hidden", boxShadow: "0 30px 70px -20px rgba(13,44,71,.45)" } }}>
+        <Box sx={{ height: 4, background: `linear-gradient(90deg, ${ELIO.blue}, ${ELIO.blue400})` }} />
+        <DialogTitle sx={{ fontFamily: ELIO.display, fontWeight: 700, fontSize: 24, letterSpacing: ".01em", color: ELIO.ink, pt: 2.5, pb: 0.5 }}>
+          Agregar elemento
+          <Typography component="span" sx={{ display: "block", fontSize: 13, color: ELIO.muted, fontFamily: "Barlow, system-ui, sans-serif", mt: 0.25 }}>
+            Complete los campos y suba el PDF.
+          </Typography>
+        </DialogTitle>
+        <DialogContent sx={{
+          display: "grid", gap: 1.25, pt: "12px !important",
+          "& .MuiOutlinedInput-root": { borderRadius: "10px", background: "#fff" },
+          "& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: ELIO.blue },
+          "& .MuiButton-outlined": { borderRadius: "10px" },
+        }}>
+          {nuevoItem?.groups.map((g) => (
+            <GroupEditor key={g.gid} group={g} soloSubir
+              onRole={(role, key, value) => cambiarNuevo(g.gid, role, key, value)} />
+          ))}
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2.5, pt: 1, gap: 1 }}>
+          <Button onClick={() => setNuevoItem(null)}
+            sx={{ textTransform: "none", fontWeight: 600, borderRadius: "10px", px: 2, color: ELIO.muted }}>
+            Cancelar
+          </Button>
+          <Button variant="contained" disableElevation disabled={!nuevoCompleto} onClick={confirmarNuevo}
+            sx={{ textTransform: "none", fontWeight: 600, borderRadius: "10px", px: 2.5, background: ELIO.blue, "&:hover": { background: ELIO.blue600 } }}>
+            Agregar
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 }

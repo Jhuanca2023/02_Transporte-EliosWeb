@@ -5,11 +5,15 @@
      → cms:ready     { sections:[{scope,sec,label,hidden}] }
      → cms:section   descripción completa de una sección (campos y listas)
      → cms:scroll    { y }
+     → cms:add       { section, list }        clic en una tarjeta "+ Agregar"
+     → cms:partes    { sec, partes:[{id,label}] }  partes del bloque en modo solo
      ← cms:get       { scope, sec, focus }   pide la descripción de una sección
      ← cms:apply     { scope, sec, list, item, role, key, value }
      ← cms:goto      { scope, sec }          desplaza hasta la sección
      ← cms:scrollTo  { y }
      ← cms:hover     { scope, sec, list, item } resalta un ítem desde el panel
+     ← cms:solo      { scope, sec }          muestra solo ese bloque, con un lápiz por parte
+     ← cms:parte     { id }                  abre una parte del bloque
    ========================================================================== */
 (function () {
   'use strict';
@@ -133,10 +137,17 @@
 
   /* ---------------- aplicar valores ---------------- */
   function setText(el, value) {
+    // Igual que en el servidor (ElioCms::ponerTexto): enlaces en una línea y data-text sincronizado
+    if (el.closest && el.closest('a, button')) value = String(value).replace(/\s*\n+\s*/g, ' ');
+    if (el.hasAttribute('data-text')) el.setAttribute('data-text', String(value).trim());
     var nodes = [];
     el.childNodes.forEach(function (n) { if ((n.nodeType === 3 && n.textContent.trim()) || n.nodeName === 'BR') nodes.push(n); });
     var first = nodes.filter(function (n) { return n.nodeType === 3; })[0];
-    if (!first) return;
+    if (!first) {
+      // El campo se vació: reusar el hueco del texto (o crearlo) para que lo que se escriba después se vea
+      first = el.__cmsTxt && el.__cmsTxt.parentNode === el ? el.__cmsTxt : el.insertBefore(document.createTextNode(''), el.firstChild);
+      nodes.push(first);
+    }
     var lastTxt = nodes.filter(function (n) { return n.nodeType === 3; }).pop();
     var lead = (first.textContent.match(/^\s*/) || [''])[0], tail = (lastTxt.textContent.match(/\s*$/) || [''])[0];
     var frag = document.createDocumentFragment(), lines = String(value).replace(/\r/g, '').split('\n');
@@ -144,6 +155,7 @@
       if (i) frag.appendChild(document.createElement('br'));
       frag.appendChild(document.createTextNode((i === 0 ? lead : '') + l + (i === lines.length - 1 ? tail : '')));
     });
+    el.__cmsTxt = frag.firstChild;
     el.insertBefore(frag, first);
     nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
     if (el.hasAttribute('data-count')) {
@@ -228,7 +240,7 @@
   function onMove(e) {
     var el = editableFrom(e.target);
     place(hoverBox, el && el !== selected ? el : null);
-    var sec = ownerSection(e.target);
+    var sec = solo ? null : ownerSection(e.target);
     if (sec) {
       var r = sec.getBoundingClientRect();
       chip.textContent = sec.getAttribute('data-cms-label') + (sec.hasAttribute('data-cms-hidden') ? ' · oculta' : '');
@@ -243,9 +255,147 @@
     selected = el;
     place(selBox, el);
     place(hoverBox, null);
+    if (!el && solo) {
+      solo.activa = null;
+      selBox.classList.remove('cms-box--parte');
+      solo.partes.forEach(function (q) { q.lapiz.classList.remove('is-activo'); });
+    }
+  }
+
+  /* ---------------- modo bloque: Encabezado / Pie de página ----------------
+     El panel abre el bloque solo (cms:solo): se oculta el resto de la página y cada
+     parte del bloque lleva un lápiz. Al pulsar el lápiz (o algo dentro de la parte)
+     se describe solo esa parte: mismos campos, mismas claves, mismo guardado. */
+  var PARTES = {
+    encabezado: [
+      { id: 'logo', label: 'Logo', sel: '.brand' },
+      { id: 'menu', label: 'Menú de navegación', sel: '.nav' },
+      { id: 'cotizar', label: 'Botón Cotizar', sel: '.header-cta' }
+    ],
+    pie: [
+      { id: 'llamado', label: 'Llamado y botones', sel: '.footer-top' },
+      { id: 'marca', label: 'Logo y descripción', sel: '.footer-brand', excl: '.social' },
+      { id: 'redes', label: 'Redes sociales', sel: '.footer-brand .social' },
+      { id: 'navegacion', label: 'Navegación', sel: '.footer-grid > :nth-child(2)' },
+      { id: 'servicios', label: 'Servicios', sel: '.footer-grid > :nth-child(3)' },
+      { id: 'contacto', label: 'Contacto', sel: '.footer-grid > :nth-child(4)' },
+      { id: 'copyright', label: 'Copyright', sel: '.footer-bottom' }
+    ]
+  };
+  var solo = null;   // { secEl, partes: [{ id, label, el, excl, lapiz }], activa }
+
+  function enParte(p, el) {
+    if (!p.el.contains(el)) return false;
+    var x = p.excl && el.closest ? el.closest(p.excl) : null;
+    return !(x && p.el.contains(x));
+  }
+  function parteDe(el) {
+    return solo ? solo.partes.filter(function (p) { return enParte(p, el); })[0] || null : null;
+  }
+  function describeParte(p) {
+    var d = describeSection(solo.secEl), keep = {};
+    scopeElements(solo.secEl, null).forEach(function (el) { if (enParte(p, el)) keep[gid(el)] = 1; });
+    d.groups = d.groups.filter(function (g) { return keep[g.gid]; });
+    d.lists = d.lists.filter(function (l) {
+      var L = solo.secEl.querySelector('[data-cms-list="' + l.list + '"]');
+      return L && enParte(p, L);
+    });
+    d.part = { id: p.id, label: p.label, bloque: d.label };
+    d.label = p.label;
+    return d;
+  }
+  function ubicarLapices() {
+    if (!solo) return;
+    solo.partes.forEach(function (p) {
+      var r = p.el.getBoundingClientRect();
+      p.lapiz.style.top = (r.top + window.scrollY - 12) + 'px';
+      p.lapiz.style.left = (r.right + window.scrollX - 16) + 'px';
+    });
+  }
+  function abrirParte(p, focus, reveal) {
+    solo.activa = p;
+    selected = p.el;
+    selBox.classList.add('cms-box--parte');
+    place(selBox, p.el);
+    place(hoverBox, null);
+    solo.partes.forEach(function (q) { q.lapiz.classList.toggle('is-activo', q === p); });
+    if (reveal) p.el.scrollIntoView({ block: 'center' });
+    post({ type: 'cms:section', section: describeParte(p), focus: focus || null });
+  }
+  function activarSolo(scope, sec) {
+    var secEl = sectionEl(scope, sec);
+    if (!secEl || solo) return;
+    document.documentElement.classList.add('cms-solo');
+    secEl.classList.add('cms-solo__bloque');
+    // Ocultar todo lo que no sea el bloque (hermanos en cada nivel hasta <body>)
+    for (var n = secEl; n.parentElement && n !== document.body; n = n.parentElement) {
+      Array.prototype.forEach.call(n.parentElement.children, function (c) {
+        if (c !== n && !/\bcms-(box|chip|lapiz)\b/.test(c.className || '')) c.classList.add('cms-solo__oculto');
+      });
+    }
+    solo = { secEl: secEl, partes: [], activa: null };
+    (PARTES[sec] || []).forEach(function (d) {
+      var el = secEl.querySelector(d.sel);
+      if (!el) return;
+      var p = { id: d.id, label: d.label, el: el, excl: d.excl };
+      var desc = describeParte(p);
+      if (!desc.groups.length && !desc.lists.length) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cms-lapiz';
+      b.title = 'Editar ' + d.label.toLowerCase();
+      b.setAttribute('aria-label', b.title);
+      b.__parte = p;
+      document.body.appendChild(b);
+      p.lapiz = b;
+      solo.partes.push(p);
+    });
+    window.scrollTo(0, 0);
+    try { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); } catch (err) { /* sin animaciones */ }
+    ubicarLapices();
+    setTimeout(ubicarLapices, 400);
+    post({ type: 'cms:partes', sec: sec, partes: solo.partes.map(function (p) { return { id: p.id, label: p.label }; }) });
+  }
+
+  /* ---------------- tarjetas "+ Agregar" (solo en el editor) ----------------
+     Listas donde tiene sentido agregar elementos desde la vista previa.
+     La tarjeta no lleva data-cms-i: no se describe, no se guarda y nunca llega a la web. */
+  var LISTAS_AGREGABLES = [
+    { sel: '.policies__list', texto: 'Agregar política' }
+  ];
+
+  function agregarTarjetas() {
+    LISTAS_AGREGABLES.forEach(function (cfg) {
+      document.querySelectorAll(cfg.sel + '[data-cms-list]').forEach(function (L) {
+        if (L.querySelector(':scope > .cms-add')) return;
+        var items = Array.prototype.filter.call(L.children, function (c) { return c.hasAttribute('data-cms-i'); });
+        if (!items.length) return;
+        var add = document.createElement(L.tagName === 'UL' || L.tagName === 'OL' ? 'li' : 'div');
+        add.className = 'cms-add';
+        add.setAttribute('aria-hidden', 'true');
+        add.innerHTML = '<button type="button" class="cms-add__btn"><span class="cms-add__plus">+</span>' + cfg.texto + '</button>';
+        var alto = items[items.length - 1].getBoundingClientRect().height;
+        if (alto) add.firstChild.style.minHeight = alto + 'px';
+        L.appendChild(add);
+      });
+    });
+  }
+
+  function onAddClick(e) {
+    var add = e.target.closest ? e.target.closest('.cms-add') : null;
+    if (!add) return false;
+    e.preventDefault();
+    e.stopPropagation();
+    var L = add.parentElement, secEl = ownerSection(L);
+    if (!secEl) return true;
+    post({ type: 'cms:add', section: describeSection(secEl), list: L.getAttribute('data-cms-list') });
+    return true;
   }
 
   function onClick(e) {
+    if (onAddClick(e)) return;
+    var lz = e.target.closest ? e.target.closest('.cms-lapiz') : null;
+    if (lz) { e.preventDefault(); e.stopPropagation(); abrirParte(lz.__parte); return; }
     var inPanelChip = e.target === chip;
     var secEl = inPanelChip ? chip.__sec : ownerSection(e.target);
     if (!secEl && !e.target.closest('main, header, footer, [data-wa]')) return;
@@ -258,8 +408,13 @@
       var it = ownerItem(el);
       var L = it && it.parentElement;
       focus = { gid: gid(el), list: L ? L.getAttribute('data-cms-list') : null, item: it ? +it.getAttribute('data-cms-i') : null };
-      select(el);
-    } else select(null);
+    }
+    if (solo && secEl === solo.secEl) {
+      var parte = parteDe(el || e.target);
+      if (parte) abrirParte(parte, focus);
+      return;
+    }
+    select(el || null);
     post({ type: 'cms:section', section: describeSection(secEl), focus: focus });
   }
 
@@ -277,9 +432,18 @@
     var m = e.data;
     if (!m || !m.__elioCms) return;
     parentOrigin = e.origin || '*';
-    if (m.type === 'cms:apply') apply(m);
-    else if (m.type === 'cms:get') {
+    if (m.type === 'cms:apply') { apply(m); ubicarLapices(); }
+    else if (m.type === 'cms:solo') activarSolo(m.scope, m.sec);
+    else if (m.type === 'cms:parte') {
+      var pp = solo && solo.partes.filter(function (p) { return p.id === m.id; })[0];
+      if (pp) abrirParte(pp, null, true);
+    } else if (m.type === 'cms:get') {
       var s = sectionEl(m.scope, m.sec);
+      if (s && solo && s === solo.secEl) {
+        var L2 = m.focus && m.focus.list != null ? s.querySelector('[data-cms-list="' + m.focus.list + '"]') : null;
+        var pg = (L2 && parteDe(L2)) || solo.activa;
+        if (pg) { abrirParte(pg, m.focus || null); return; }
+      }
       if (s) post({ type: 'cms:section', section: describeSection(s), focus: m.focus || null });
     } else if (m.type === 'cms:goto') {
       var g = sectionEl(m.scope, m.sec);
@@ -310,7 +474,8 @@
       t = setTimeout(function () { post({ type: 'cms:scroll', y: window.scrollY }); }, 150);
       if (selected) place(selBox, selected);
     }, { passive: true });
-    window.addEventListener('resize', function () { if (selected) place(selBox, selected); });
+    window.addEventListener('resize', function () { if (selected) place(selBox, selected); ubicarLapices(); });
+    agregarTarjetas();
     post({ type: 'cms:ready', sections: sections() });
   }
 
