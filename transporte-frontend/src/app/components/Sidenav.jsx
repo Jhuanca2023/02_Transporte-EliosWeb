@@ -4,28 +4,16 @@ import styled from "@mui/material/styles/styled";
 import Box from "@mui/material/Box";
 import InputBase from "@mui/material/InputBase";
 import IconButton from "@mui/material/IconButton";
-import Typography from "@mui/material/Typography";
 import SearchIcon from "@mui/icons-material/Search";
 import ClearIcon from "@mui/icons-material/Clear";
-import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
-import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 
 import { MatxVerticalNav } from "app/components";
 import SidebarNavGroup from "app/components/SidebarNavGroup";
 import useSettings from "app/hooks/useSettings";
 import useAuth from "app/hooks/useAuth";
-import useTabs from "app/contexts/TabsContext";
 import useMenuFavoritos from "app/contexts/MenuFavoritosContext";
 import { listarSidebar } from "app/api/menu.api";
 import { subscribeSidebarReload } from "app/store/sidebarCache";
-import {
-  looksLikeProductCode,
-  setProductoCodigoFilter,
-} from "app/store/productoQuickFilterStore";
-import {
-  looksLikePedidoCode,
-  setPedidoCodigoFilter,
-} from "app/store/pedidoQuickFilterStore";
 import { filterNavItems } from "app/components/MatxVerticalNav/filterNavItems";
 import { SIDEBAR_PADDING_X, ACCENT, TEXT_MUTED } from "app/components/MatxVerticalNav/sidebarTheme";
 
@@ -93,23 +81,6 @@ const SearchWrapper = styled(Box)(() => ({
   }
 }));
 
-const ProductSearchHint = styled(Box)(() => ({
-  display: "flex",
-  alignItems: "center",
-  gap: 8,
-  marginTop: 6,
-  padding: "7px 10px",
-  borderRadius: 6,
-  cursor: "pointer",
-  background: "rgba(74, 222, 128, 0.08)",
-  border: "1px solid rgba(74, 222, 128, 0.28)",
-  transition: "background 150ms ease, border-color 150ms ease",
-  "&:hover": {
-    background: "rgba(74, 222, 128, 0.16)",
-    borderColor: "rgba(74, 222, 128, 0.5)",
-  },
-}));
-
 /** Normaliza ítems del API recursivamente (multinivel, path con /, formato esperado por MatxVerticalNav). */
 function normalizeSidebarItems(rows) {
   if (!Array.isArray(rows)) return [];
@@ -138,39 +109,11 @@ function normalizeSidebarItems(rows) {
 export default function Sidenav({ children }) {
   const { settings, updateSettings } = useSettings();
   const { isAuthenticated, perfil } = useAuth();
-  const { openTab } = useTabs();
   const { favoritosNavItems, registerSidebarItems } = useMenuFavoritos();
   const [menuItems, setMenuItems] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
 
   const { mode } = settings.layout1Settings.leftSidebar;
-
-  const productCodeQuery = useMemo(() => {
-    const q = searchQuery.trim();
-    if (looksLikePedidoCode(q)) return "";
-    return looksLikeProductCode(q) ? q : "";
-  }, [searchQuery]);
-
-  const pedidoCodeQuery = useMemo(() => {
-    const q = searchQuery.trim();
-    return looksLikePedidoCode(q) ? q : "";
-  }, [searchQuery]);
-
-  const goToProductoByCodigo = useCallback(() => {
-    const codigo = searchQuery.trim();
-    if (!looksLikeProductCode(codigo) || looksLikePedidoCode(codigo)) return;
-    setProductoCodigoFilter(codigo);
-    openTab("/producto/index", "Productos");
-    setSearchQuery("");
-  }, [searchQuery, openTab]);
-
-  const goToPedidoByCodigo = useCallback(() => {
-    const codigo = searchQuery.trim();
-    if (!looksLikePedidoCode(codigo)) return;
-    setPedidoCodigoFilter(codigo);
-    openTab("/pedidos/index", "Pedidos");
-    setSearchQuery("");
-  }, [searchQuery, openTab]);
 
   useEffect(() => {
     if (mode === "compact") setSearchQuery("");
@@ -238,25 +181,21 @@ export default function Sidenav({ children }) {
           <SearchWrapper
             component="form"
             autoComplete="off"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (pedidoCodeQuery) goToPedidoByCodigo();
-              else if (productCodeQuery) goToProductoByCodigo();
-            }}
+            onSubmit={(e) => e.preventDefault()}
           >
             <SearchIcon sx={{ color: TEXT_MUTED, fontSize: "16px", flexShrink: 0 }} />
             <InputBase
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Menú, ruta, producto o pedido..."
+              placeholder="Buscar menú o ruta..."
               autoComplete="off"
               inputProps={{
                 autoComplete: "off",
                 name: "sidebar_nav_menu_filter",
                 id: "sidebar-nav-menu-filter",
                 role: "searchbox",
-                "aria-label": "Buscar menú, ruta, código de producto o pedido",
+                "aria-label": "Buscar menú o ruta",
                 "data-lpignore": "true",
                 "data-form-type": "other",
                 readOnly: true,
@@ -278,70 +217,6 @@ export default function Sidenav({ children }) {
               </IconButton>
             )}
           </SearchWrapper>
-          {pedidoCodeQuery && (
-            <ProductSearchHint
-              role="button"
-              tabIndex={0}
-              onClick={goToPedidoByCodigo}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  goToPedidoByCodigo();
-                }
-              }}
-            >
-              <ReceiptLongOutlinedIcon sx={{ fontSize: 16, color: ACCENT, flexShrink: 0 }} />
-              <Box sx={{ minWidth: 0, flex: 1 }}>
-                <Typography sx={{ fontSize: "0.68rem", color: TEXT_MUTED, lineHeight: 1.2 }}>
-                  Buscar en pedidos
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "0.78rem",
-                    fontWeight: 700,
-                    color: "#86efac",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {pedidoCodeQuery}
-                </Typography>
-              </Box>
-            </ProductSearchHint>
-          )}
-          {productCodeQuery && (
-            <ProductSearchHint
-              role="button"
-              tabIndex={0}
-              onClick={goToProductoByCodigo}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  goToProductoByCodigo();
-                }
-              }}
-            >
-              <Inventory2OutlinedIcon sx={{ fontSize: 16, color: ACCENT, flexShrink: 0 }} />
-              <Box sx={{ minWidth: 0, flex: 1 }}>
-                <Typography sx={{ fontSize: "0.68rem", color: TEXT_MUTED, lineHeight: 1.2 }}>
-                  Buscar en productos
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "0.78rem",
-                    fontWeight: 700,
-                    color: "#86efac",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {productCodeQuery}
-                </Typography>
-              </Box>
-            </ProductSearchHint>
-          )}
         </SearchSticky>
 
         <StyledScrollBar options={{ suppressScrollX: true }}>

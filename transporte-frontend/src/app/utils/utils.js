@@ -178,30 +178,6 @@ export function rtrim(str, ch) {
   // console.log(rtrim("moo      ", "o"));
 }
 
- 
-export function EstadoDelProducto() {
-  return [
-    { Valor: 1, Descripcion: "Pedido recibido" },
-    { Valor: 2, Descripcion: "Pedido confirmado / Pago confirmado" },
-    { Valor: 3, Descripcion: "Preparando pedido" },
-    { Valor: 4, Descripcion: "Pedido listo" },
-    { Valor: 5, Descripcion: "En camino" },
-    { Valor: 6, Descripcion: "Entregado" },
-    { Valor: 7, Descripcion: "Cancelado o rechazado" },
-  ];
-}
- 
- export function EstadoDeEntrega() {
-  return [
-    { Valor: 1, Descripcion: "Pedido recibido" },
-    { Valor: 2, Descripcion: "Pedido confirmado / Pago confirmado" },
-    { Valor: 3, Descripcion: "Preparando pedido" },
-    { Valor: 4, Descripcion: "Pedido listo" },
-    { Valor: 5, Descripcion: "En camino" },
-    { Valor: 6, Descripcion: "Entregado" },
-    { Valor: 7, Descripcion: "Cancelado o rechazado" },
-  ];
-}
 
 // Función auxiliar para formatear fechas
 export function formatDateTimeForMySQL(dateString) {

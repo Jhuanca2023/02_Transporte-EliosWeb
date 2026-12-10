@@ -57,37 +57,11 @@ class CmsStorageUrl
 
         $candidates = [$path];
 
-        // Legacy: producto_principal/... → storage_/producto_principal/...
-        if (preg_match('#^producto_principal(?:_fotos)?/#i', $path)) {
-            $candidates[] = 'storage_/' . $path;
-        }
-        if (preg_match('#^storage_cliente/#i', $path)) {
-            $candidates[] = 'storage_/cliente/' . substr($path, strlen('storage_cliente/'));
-            // El checkout heredado cambia storage_/ por storage_cliente/ también en medios CMS.
-            // Conservar la ruta completa para recuperar la foto original, sin buscar por basename.
-            $candidates[] = 'storage_/' . substr($path, strlen('storage_cliente/'));
-            // Legacy cart/order lines often store storage_cliente/producto_principal/…
-            if (preg_match('#^storage_cliente/producto_principal/#i', $path)) {
-                $candidates[] = 'storage_/producto_principal/' . basename($path);
-            }
-        }
-
-        // Slider / header / footer: nueva carpeta storage_/{slider,footer,header} ⇄ antigua temp02/img/inicio.
-        // Las imágenes subidas antes del cambio siguen resolviéndose (y viceversa).
-        if (preg_match('#^storage_/(slider|footer|header)/([^/]+)$#i', $path, $m)) {
-            $candidates[] = 'temp02/img/inicio/' . $m[2];
-        } elseif (preg_match('#^temp02/img/inicio/([^/]+)$#i', $path, $m)) {
-            $candidates[] = 'storage_/slider/' . $m[1];
-            $candidates[] = 'storage_/footer/' . $m[1];
-        }
-
         // Rutas con subcarpeta (p. ej. storage_/categorias/…) → solo ruta exacta.
         // El fallback por basename provocaba imágenes repetidas en producción.
         if (!str_contains($path, '/')) {
             $basename = basename($path);
             if (!str_starts_with($path, 'storage_/')) {
-                $candidates[] = 'storage_/galeria_royal/' . $basename;
-                $candidates[] = 'storage_/producto_principal/' . $basename;
             }
             if (!str_starts_with($path, 'temp02/img/')) {
                 $candidates[] = 'temp02/img/' . $basename;

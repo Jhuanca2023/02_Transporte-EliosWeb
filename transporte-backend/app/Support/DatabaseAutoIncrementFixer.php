@@ -14,10 +14,6 @@ final class DatabaseAutoIncrementFixer
     public const TABLES = [
         // Etiquetas de menú
         'administracion_entidad_etiqueta' => 'id',
-        'administracion_cliente'          => 'id_cliente',
-        'administracion_cliente_direcciones' => 'id',
-        'administracion_producto_fotos'      => 'id_producto_foto',
-        'administracion_producto_ficha_tecnica' => 'id_ficha_tecnica',
     ];
 
     public static function fixAll(): void

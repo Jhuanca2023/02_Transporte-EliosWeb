@@ -8,8 +8,6 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Plantillas de correo de Transportes Elio (diseño editable desde el admin).
- * Las plantillas de tienda (pedidos, reclamos, suscripciones, campañas) se retiraron;
- * ver _archivo_motor/2026-12-09_rossety_tienda.
  */
 class EmailTemplate
 {
@@ -83,22 +81,6 @@ class EmailTemplate
         $config = array_replace_recursive($defaults, is_array($saved) ? $saved : []);
         // Solo las plantillas que existen hoy
         $config['templates'] = array_intersect_key($config['templates'] ?? [], self::catalog()) + self::catalog();
-        // La configuración que dejó la tienda puede existir antes de ejecutar
-        // la migración de marca. No mostrar logo, nombre o contacto anteriores.
-        if (preg_match('/rossety|valento/i', (string) ($config['empresa'] ?? ''))) {
-            $config['empresa'] = $defaults['empresa'];
-            $config['logo_path'] = $defaults['logo_path'];
-            $config['banner_path'] = null;
-            $config['direccion'] = '';
-            $config['telefono'] = '';
-            $config['correo'] = self::correoContacto();
-        }
-        if (preg_match('/rossety|valento/i', (string) ($config['logo_path'] ?? ''))) {
-            $config['logo_path'] = $defaults['logo_path'];
-        }
-        if (preg_match('/rossety|valento/i', (string) ($config['banner_path'] ?? ''))) {
-            $config['banner_path'] = null;
-        }
         if (trim((string) ($config['correo'] ?? '')) === '') {
             $config['correo'] = self::correoContacto();
         }

@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Route;
 | Web — Transportes Elio
 |--------------------------------------------------------------------------
 | Sitio institucional: Inicio, Nosotros, Servicios, Contacto y Bolsa de trabajo.
-| Sin tienda, carrito, pagos ni cuentas de clientes (archivado en _archivo_motor).
 |
 | Cada página se arma con la plantilla (resources/elio/*.html) y el contenido
 | publicado desde el admin (App\Support\ElioCms). /cms-preview/{slug} muestra

@@ -5,15 +5,15 @@ import useMenuFavoritos from "app/contexts/MenuFavoritosContext";
 import { normalizeNavPath, pathsMatch } from "app/utils/flattenNavItems";
 
 /** Corazón en ítems del sidebar (visible al hover en modo full). */
-export default function MenuFavoriteHeart({ item, mode }) {
+export default function MenuFavoriteHeart({ item, mode, allowRemove = false }) {
   const { isFavorite, toggleFavorite, favoritos, idRoles } = useMenuFavoritos();
   if (!item?.path || mode === "compact") return null;
 
   const path = normalizeNavPath(item.path);
   const active = isFavorite(path) || favoritos.some((f) => pathsMatch(f.path, path));
 
-  // Ya aparece en la sección FAVORITOS: no duplicar el icono en SISTEMA
-  if (active) return null;
+  // Ya aparece en la sección FAVORITOS: no duplicar el icono en SISTEMA.
+  if (active && !allowRemove) return null;
 
   const handleClick = (e) => {
     e.preventDefault();

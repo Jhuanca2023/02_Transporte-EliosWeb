@@ -214,7 +214,7 @@ const AuthProveedorIndexPage = () => {
       }}>
         <InfoOutlinedIcon sx={{ color: "#3b82f6", mt: 0.2, flexShrink: 0 }} />
         <Typography variant="body2" sx={{ color: "#1e40af", lineHeight: 1.7 }}>
-          Solo puede haber <strong>un método activo</strong> a la vez (como las pasarelas de pago).
+          Solo puede haber <strong>un método activo</strong> a la vez.
           Al activar uno, los demás se desactivan automáticamente.
           OAuth usa <strong>PKCE + state</strong>; los secretos se guardan cifrados y se listan enmascarados.
         </Typography>

@@ -76,7 +76,7 @@ const Layout1Topbar = () => {
   const { logout, user } = useAuth();
   const isMdScreen = useMediaQuery(theme.breakpoints.down("md"));
 
-  // URL de la tienda pública (mismo dominio que el backend Laravel)
+  // URL del sitio público (mismo dominio que el backend Laravel)
   const webUrl = (authJWTConfig.domain || "").replace(/\/+$/, "") || "/";
 
   const updateSidebarMode = (sidebarSettings) => {

@@ -28,7 +28,7 @@ class AuthSetupSyncCommand extends Command
 
         $providers = SeguridadAuthProveedor::with('configs')->orderBy('orden')->get();
         if ($providers->isEmpty()) {
-            $this->error('No hay proveedores. Ejecuta: php artisan db:seed --class=SeguridadAuthProveedorSeeder');
+            $this->error('No hay proveedores. Ejecuta: php artisan db:seed --class=ElioBaseSeeder');
             return 1;
         }
 

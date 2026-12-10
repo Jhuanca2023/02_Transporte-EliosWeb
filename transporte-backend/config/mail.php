@@ -109,7 +109,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS'),
-        'name' => !trim((string) env('MAIL_FROM_NAME', '')) || preg_match('/rossety|valento|laravel/i', (string) env('MAIL_FROM_NAME', '')) ? 'Transportes Elio' : env('MAIL_FROM_NAME', 'Transportes Elio'),
+        'name' => !trim((string) env('MAIL_FROM_NAME', '')) || preg_match('/laravel/i', (string) env('MAIL_FROM_NAME', '')) ? 'Transportes Elio' : env('MAIL_FROM_NAME', 'Transportes Elio'),
     ],
 
     /*

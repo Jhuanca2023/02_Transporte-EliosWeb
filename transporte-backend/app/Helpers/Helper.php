@@ -7,8 +7,6 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Utilidades generales del sitio y del admin.
- * (Las funciones de carrito, promociones, envíos y OG de clientes anteriores
- *  se retiraron; ver _archivo_motor/2026-12-09_rossety_tienda.)
  */
 class Helper
 {

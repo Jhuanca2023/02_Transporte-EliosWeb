@@ -1,1 +1,0 @@
-import{g4 as r}from"./index-DWdPhx2B.js";function p(t){const{theme:o,name:e,props:n}=t;return!o||!o.components||!o.components[e]||!o.components[e].defaultProps?n:r(o.components[e].defaultProps,n)}export{p as g};
