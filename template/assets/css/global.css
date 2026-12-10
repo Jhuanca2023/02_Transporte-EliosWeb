@@ -302,7 +302,7 @@ body.is-locked .to-top { opacity: 0; visibility: hidden; }
 .footer-wordmark {
   position: relative; display: block; overflow: hidden; white-space: nowrap; user-select: none; pointer-events: none;
   font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em;
-  font-size: clamp(4.5rem, 16vw, 15rem); line-height: 0.82; margin-bottom: -0.06em;
+  font-size: clamp(2.5rem, 14.4vw, 15rem); line-height: 0.82; /* cabe completo en el ancho */ margin-bottom: -0.06em;
   color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
 }
 .footer-wordmark span { display: inline-block; will-change: transform; }

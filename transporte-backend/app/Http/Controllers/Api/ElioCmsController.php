@@ -58,7 +58,8 @@ class ElioCmsController extends Controller
     public function paginas()
     {
         $this->idPagina(ElioCms::COMUN);
-        $paginas = DB::table('web_pagina')->whereIn('slug', self::SLUGS)->orderBy('orden_menu')->orderBy('id_pagina')->get()
+        $slugs = config('elio.bolsa_activa') ? self::SLUGS : array_values(array_diff(self::SLUGS, ['bolsa-trabajo']));
+        $paginas = DB::table('web_pagina')->whereIn('slug', $slugs)->orderBy('orden_menu')->orderBy('id_pagina')->get()
             ->map(fn ($p) => [
                 'slug' => $p->slug, 'nombre' => $p->nombre, 'ruta' => $p->ruta,
                 'titulo_seo' => $p->titulo_seo, 'descripcion_seo' => $p->descripcion_seo,
@@ -244,5 +245,21 @@ class ElioCmsController extends Controller
         [$w, $h] = @getimagesize($file->getRealPath()) ?: [null, null];
 
         return $this->ok(['src' => $dir . '/' . $final, 'url' => url($dir . '/' . $final), 'width' => $w, 'height' => $h], 'Imagen subida');
+    }
+
+    /** Sube un PDF (políticas, certificados…) para usarlo como enlace del sitio. */
+    public function documento(Request $request)
+    {
+        $request->validate(['documento' => 'required|file|mimes:pdf|mimetypes:application/pdf|max:20480']);
+        $file = $request->file('documento');
+        if (file_get_contents($file->getRealPath(), false, null, 0, 5) !== '%PDF-') {
+            return $this->fail('El archivo no es un PDF válido.');
+        }
+        $nombre = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'documento';
+        $dir = 'documentos/sitio/' . date('Y/m');
+        $final = $nombre . '-' . Str::lower(Str::random(6)) . '.pdf';
+        Storage::disk('public_imagenes')->putFileAs($dir, $file, $final);
+
+        return $this->ok(['href' => '/' . $dir . '/' . $final, 'url' => url($dir . '/' . $final), 'nombre' => $file->getClientOriginalName()], 'PDF subido');
     }
 }

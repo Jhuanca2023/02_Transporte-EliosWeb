@@ -201,22 +201,27 @@ const TipCard = styled(Box)(({ accent }) => ({
   background: `linear-gradient(135deg, #fff 60%, ${accent}07 100%)`,
 }));
 
+/* Bolsa de trabajo oculta salvo VITE_BOLSA_ACTIVA=true */
+const BOLSA_ACTIVA = import.meta.env.VITE_BOLSA_ACTIVA === "true";
+
 /* ── CMS Links ───────────────────────────────────────────────────── */
-const CMS_LINKS = [
+const CMS_LINKS_TODOS = [
   { label: "Inicio",           sub: "Editar la portada del sitio",     Icon: PublicOutlinedIcon,         accent: "#0062a0", path: "/sitio-web/inicio" },
   { label: "Nosotros",         sub: "Empresa, misión y gestión",       Icon: GroupsOutlinedIcon,         accent: "#0062a0", path: "/sitio-web/nosotros" },
   { label: "Servicios",        sub: "Líneas de servicio y unidades",   Icon: MiscellaneousServicesIcon,  accent: "#0062a0", path: "/sitio-web/servicios" },
   { label: "Contacto",         sub: "Datos y formulario de cotización", Icon: EditNoteOutlinedIcon,      accent: "#0062a0", path: "/sitio-web/contacto" },
-  { label: "Convocatorias",    sub: "Publicar puestos de trabajo",     Icon: WorkspacePremiumIcon,       accent: "#4fae1f", path: "/bolsa/convocatorias" },
-  { label: "Postulaciones",    sub: "CV recibidos desde la web",       Icon: VerifiedUserOutlinedIcon,   accent: "#4fae1f", path: "/bolsa/postulaciones" },
+  { label: "Convocatorias",    sub: "Publicar puestos de trabajo",     Icon: WorkspacePremiumIcon,       accent: "#4fae1f", path: "/bolsa/convocatorias", bolsa: true },
+  { label: "Postulaciones",    sub: "CV recibidos desde la web",       Icon: VerifiedUserOutlinedIcon,   accent: "#4fae1f", path: "/bolsa/postulaciones", bolsa: true },
   { label: "Mensajes",         sub: "Solicitudes de cotización",       Icon: FormatQuoteIcon,            accent: "#4fae1f", path: "/contacto-mensajes/index" },
 ];
+const CMS_LINKS = CMS_LINKS_TODOS.filter((l) => BOLSA_ACTIVA || !l.bolsa);
 
-const TIPS = [
+const TIPS_TODOS = [
   { icon: EditNoteOutlinedIcon, accent: "#0062a0", title: "Edite sobre la página", desc: "En Sitio web, haga clic en cualquier texto, foto o botón de la vista previa y cámbielo en el panel lateral." },
   { icon: PublicOutlinedIcon,   accent: "#4fae1f", title: "Nada sale sin Publicar", desc: "Los cambios se guardan como borrador. La web pública solo cambia cuando pulsa Publicar." },
-  { icon: RocketLaunchOutlinedIcon, accent: "#0062a0", title: "Convocatorias al día", desc: "Ponga fecha de cierre a cada puesto: después de esa fecha se oculta sola de la Bolsa de trabajo." },
+  { icon: RocketLaunchOutlinedIcon, accent: "#0062a0", title: "Convocatorias al día", desc: "Ponga fecha de cierre a cada puesto: después de esa fecha se oculta sola de la Bolsa de trabajo.", bolsa: true },
 ];
+const TIPS = TIPS_TODOS.filter((t) => BOLSA_ACTIVA || !t.bolsa);
 
 /* ── Analytics ───────────────────────────────────────────────────── */
 function Analytics() {
@@ -248,7 +253,7 @@ function Analytics() {
           </HeroTitle>
 
           <HeroSub>
-            Edite el sitio web de Transportes Elio y gestione la bolsa de trabajo desde un solo lugar.
+            Edite el sitio web de Transportes Elio{BOLSA_ACTIVA ? " y gestione la bolsa de trabajo" : ""} desde un solo lugar.
             Actualiza secciones, imágenes y textos en tiempo real.
           </HeroSub>
 
