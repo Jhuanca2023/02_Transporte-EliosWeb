@@ -13,7 +13,7 @@ import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import LockIcon from "@mui/icons-material/Lock";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 
-const DESC_MAX = 2000;
+const DESC_MAX = 180;
 
 /* ─── Character-count helper ─── */
 function CharCount({ value, max }) {
@@ -361,7 +361,7 @@ const MetadatosPaginaEditPage = ({ accessButton, dataRowEditNew, ...props }) => 
                 ))}
                 <Box sx={{ flex: 1, ml: 1, bgcolor: "#fff", borderRadius: 1, px: 1, py: 0.3, border: "1px solid #e2e8f0" }}>
                   <Typography sx={{ fontSize: "0.62rem", color: "#5f6368" }}>
-                    misitioweb.com/{slug || "pagina"}
+                    {window.location.host}{slug || "/"}
                   </Typography>
                 </Box>
               </Box>
@@ -371,7 +371,7 @@ const MetadatosPaginaEditPage = ({ accessButton, dataRowEditNew, ...props }) => 
                   {titulo || <span style={{ color: "#94a3b8" }}>Título de la página…</span>}
                 </Typography>
                 <Typography sx={{ fontSize: "0.68rem", color: "#006621", mb: 0.4 }}>
-                  misitioweb.com › {slug || "pagina"}
+                  {window.location.host} › {String(slug || "").replace(/^\//, "") || "inicio"}
                 </Typography>
                 <Typography sx={{
                   fontSize: "0.68rem", color: "#545454", lineHeight: 1.5,

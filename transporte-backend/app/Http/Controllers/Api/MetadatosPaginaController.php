@@ -3,223 +3,110 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\MetadatosPagina;
+use App\Support\ElioCms;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
+/**
+ * Metadatos SEO de las páginas públicas de Transportes Elio.
+ * Lee y guarda en web_pagina (titulo_seo / descripcion_seo), que es lo que usa
+ * ElioCms para el <title>, la meta description, Open Graph y los datos estructurados.
+ * Las páginas no se crean ni desactivan aquí: existen por el sitio (Inicio, Nosotros…).
+ * La tabla anterior metadatos_paginas (tienda) ya no se usa.
+ */
 class MetadatosPaginaController extends Controller
 {
-    /**
-     * @OA\Get(
-     *     path="/metadatospagina/obtener",
-     *     tags={"Sitio Web"},
-     *     summary="Obtener metadatos de página por ID",
-     *     security={{"bearerAuth":{}}},
-     *     @OA\Parameter(name="id", in="query", required=true, @OA\Schema(type="integer"), example=1),
-     *     @OA\Response(response=200, description="Metadatos encontrados", @OA\JsonContent(ref="#/components/schemas/SuccessResponse"))
-     * )
-     */
+    private function paginas()
+    {
+        $q = DB::table('web_pagina')->where('Activo', 'S')->where('slug', '!=', 'comun');
+        if (! config('elio.bolsa_activa')) {
+            $q->where('slug', '!=', 'bolsa-trabajo');
+        }
+
+        return $q->orderBy('orden_menu')->orderBy('id_pagina');
+    }
+
+    private function fila($p): array
+    {
+        return [
+            'id' => $p->id_pagina,
+            'nombre_pagina' => $p->ruta !== '' ? $p->ruta : '/'.$p->slug,
+            'nombre' => $p->nombre,
+            'slug' => $p->slug,
+            'titulo_pagina' => (string) $p->titulo_seo,
+            'descripcion_pagina' => (string) $p->descripcion_seo,
+            'activo' => 'S',
+            'created_at' => $p->created_at,
+            'updated_at' => $p->updated_at,
+        ];
+    }
+
+    private function error(string $msg, $errors = null, int $code = 422)
+    {
+        return response()->json(array_filter(['success' => false, 'message' => $msg, 'errors' => $errors]), $code);
+    }
+
+    /** GET /metadatospagina/obtener?id= */
     public function obtener(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'id' => 'required|integer|exists:metadatos_paginas,id',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Error de validación',
-                'errors' => $validator->errors(),
-            ], 422);
+        $p = $this->paginas()->where('id_pagina', (int) $request->query('id'))->first();
+        if (! $p) {
+            return $this->error('Página no encontrada', ['id' => ['La página no existe.']]);
         }
 
-        $result = MetadatosPagina::find($request->id);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Obtener registros!',
-            'data' => $result ? [$result] : [],
-        ]);
+        return response()->json(['success' => true, 'message' => 'Obtener registros!', 'data' => [$this->fila($p)]]);
     }
 
-    /**
-     * @OA\Parameter(name="solo", in="query", required=false, description="activos | inactivos | todos", @OA\Schema(type="string", enum={"activos","inactivos","todos"}))
-     *
-     * @OA\Get(
-     *     path="/metadatospagina/listar",
-     *     tags={"Sitio Web"},
-     *     summary="Listar metadatos (activos, inactivos o todos)",
-     *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Lista de metadatos", @OA\JsonContent(ref="#/components/schemas/PaginatedListResponse"))
-     * )
-     */
+    /** GET /metadatospagina/listar — solo hay páginas activas */
     public function listar(Request $request)
     {
-        $solo = $request->query('solo', 'activos');
-        if (! in_array($solo, ['activos', 'inactivos', 'todos'], true)) {
-            $solo = 'activos';
-        }
+        $data = $request->query('solo') === 'inactivos' ? [] : $this->paginas()->get()->map(fn ($p) => $this->fila($p))->values();
 
-        $q = MetadatosPagina::query()->orderBy('created_at', 'asc');
-
-        if ($solo === 'activos') {
-            $q->where('activo', 'S');
-        } elseif ($solo === 'inactivos') {
-            $q->where('activo', 'N');
-        }
-
-        return response()->json([
-            'success' => true,
-            'data' => $q->get(),
-        ]);
+        return response()->json(['success' => true, 'data' => $data]);
     }
 
-    /**
-     * @OA\Post(
-     *     path="/metadatospagina/crear",
-     *     tags={"Sitio Web"},
-     *     summary="Crear metadatos para una nueva clave de página",
-     *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Creado", @OA\JsonContent(ref="#/components/schemas/SuccessResponse"))
-     * )
-     */
-    public function crear(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'nombre_pagina' => 'required|string|max:191|regex:/^[a-z0-9_]+$/i|unique:metadatos_paginas,nombre_pagina',
-            'titulo_pagina' => 'required|string|max:500',
-            'descripcion_pagina' => 'required|string|max:2000',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Error de validación',
-                'errors' => $validator->errors(),
-            ], 422);
-        }
-
-        $row = MetadatosPagina::create([
-            'nombre_pagina' => strtolower($request->nombre_pagina),
-            'titulo_pagina' => $request->titulo_pagina,
-            'descripcion_pagina' => $request->descripcion_pagina,
-            'activo' => 'S',
-        ]);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Metadatos creados correctamente',
-            'data' => $row,
-        ]);
-    }
-
-    /**
-     * @OA\Put(
-     *     path="/metadatospagina/actualizar",
-     *     tags={"Sitio Web"},
-     *     summary="Actualizar metadatos SEO de una página",
-     *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Metadatos actualizados", @OA\JsonContent(ref="#/components/schemas/SuccessResponse"))
-     * )
-     */
+    /** PUT /metadatospagina/actualizar */
     public function actualizar(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'id' => 'required|integer|exists:metadatos_paginas,id',
-            'titulo_pagina' => 'required|string',
-            'descripcion_pagina' => 'required|string',
+        $v = Validator::make($request->all(), [
+            'id' => 'required|integer',
+            'titulo_pagina' => 'required|string|min:10|max:75',
+            'descripcion_pagina' => 'required|string|min:50|max:180',
+        ], [
+            'titulo_pagina.max' => 'El título debe tener como máximo 75 caracteres para que Google lo muestre completo.',
+            'descripcion_pagina.max' => 'La descripción debe tener como máximo 180 caracteres para que Google la muestre completa.',
+            'descripcion_pagina.min' => 'La descripción debe tener al menos 50 caracteres.',
         ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Error de validación',
-                'errors' => $validator->errors(),
-            ], 422);
+        if ($v->fails()) {
+            return $this->error('Error de validación', $v->errors());
+        }
+        if (! $this->paginas()->where('id_pagina', (int) $request->id)->exists()) {
+            return $this->error('Página no encontrada', ['id' => ['La página no existe.']]);
         }
 
-        try {
-            $metadatosPagina = MetadatosPagina::find($request->id);
-            $metadatosPagina->titulo_pagina = $request->titulo_pagina;
-            $metadatosPagina->descripcion_pagina = $request->descripcion_pagina;
-            $metadatosPagina->save();
+        DB::table('web_pagina')->where('id_pagina', (int) $request->id)->update([
+            'titulo_seo' => trim(strip_tags($request->titulo_pagina)),
+            'descripcion_seo' => trim(strip_tags($request->descripcion_pagina)),
+            'updated_at' => now(),
+        ]);
+        ElioCms::limpiarCache();
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Metadatos de la página actualizados correctamente',
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Error al actualizar los metadatos de la página',
-                'error' => $e->getMessage(),
-            ], 500);
-        }
+        return response()->json(['success' => true, 'message' => 'Metadatos actualizados. Ya se ven en el sitio web.']);
     }
 
-    /**
-     * “Eliminar” lógico: deja de usarse en la web (activo = N).
-     *
-     * @OA\Put(
-     *     path="/metadatospagina/desactivar",
-     *     tags={"Sitio Web"},
-     *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Desactivado", @OA\JsonContent(ref="#/components/schemas/SuccessResponse"))
-     * )
-     */
-    public function desactivar(Request $request)
+    public function crear()
     {
-        $validator = Validator::make($request->all(), [
-            'id' => 'required|integer|exists:metadatos_paginas,id',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Error de validación',
-                'errors' => $validator->errors(),
-            ], 422);
-        }
-
-        $meta = MetadatosPagina::find($request->id);
-        $meta->activo = 'N';
-        $meta->save();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Página desactivada (ya no se usa en el sitio web). Puedes restaurarla desde la pestaña Inactivas.',
-        ]);
+        return $this->error('Las páginas del sitio son fijas (Inicio, Nosotros, Servicios, Contacto). Edite sus metadatos desde la lista.');
     }
 
-    /**
-     * @OA\Put(
-     *     path="/metadatospagina/restaurar",
-     *     tags={"Sitio Web"},
-     *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Restaurado", @OA\JsonContent(ref="#/components/schemas/SuccessResponse"))
-     * )
-     */
-    public function restaurar(Request $request)
+    public function desactivar()
     {
-        $validator = Validator::make($request->all(), [
-            'id' => 'required|integer|exists:metadatos_paginas,id',
-        ]);
+        return $this->error('Las páginas del sitio no se desactivan desde este módulo.');
+    }
 
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Error de validación',
-                'errors' => $validator->errors(),
-            ], 422);
-        }
-
-        $meta = MetadatosPagina::find($request->id);
-        $meta->activo = 'S';
-        $meta->save();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Registro restaurado y activo en el sitio web.',
-        ]);
+    public function restaurar()
+    {
+        return $this->error('No hay páginas inactivas para restaurar.');
     }
 }

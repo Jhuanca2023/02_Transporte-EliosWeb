@@ -1,2 +1,0 @@
-<?php echo $__env->make('email.shared.message', ['emailType' => 'verificacion'], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
-<?php /**PATH D:\JOSE\PROYECTOS\02_Transporte-EliosWeb\transportes-elio\transporte-backend\resources\views/email/emailVerificationEmail.blade.php ENDPATH**/ ?>

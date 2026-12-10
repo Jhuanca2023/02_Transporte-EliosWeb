@@ -202,7 +202,11 @@
     if (m.list != null && m.item != null) { item = itemEl(secEl, m.list, m.item); if (!item) return; root = item; }
     scopeElements(root, item).forEach(function (el) {
       if (el.getAttribute('data-cms-' + m.role) !== m.key) return;
-      if (m.role === 't') (el.getAttribute('data-cms-k') === 'title' ? setTitle : setText)(el, m.value);
+      if (m.role === 't') {
+        (el.getAttribute('data-cms-k') === 'title' ? setTitle : setText)(el, m.value);
+        if (!el.textContent.trim() && !el.querySelector('img, svg')) el.setAttribute('data-cms-vacio', '');
+        else el.removeAttribute('data-cms-vacio');
+      }
       else if (m.role === 'href') el.setAttribute('href', m.value);
       else if (m.role === 'img') {
         var v = m.value || {};

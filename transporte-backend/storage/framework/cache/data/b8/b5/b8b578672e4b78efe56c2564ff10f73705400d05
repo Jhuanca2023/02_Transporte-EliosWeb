@@ -1,0 +1,505 @@
+1797030188s:42352:"<!DOCTYPE html>
+<html lang="es"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transportes Elio S.A.C. | Transporte de combustibles y carga en el Perú</title>
+  <meta name="description" content="Transportes Elio S.A.C.: transporte terrestre de combustibles líquidos, carga en general y servicio de camioneta de escolta a nivel nacional, desde Lima y Arequipa.">
+  <meta name="theme-color" content="#0062a0">
+  <meta property="og:title" content="Transportes Elio S.A.C. | Transporte de combustibles y carga en el Perú">
+  <meta property="og:description" content="Transportes Elio S.A.C.: transporte terrestre de combustibles líquidos, carga en general y servicio de camioneta de escolta a nivel nacional, desde Lima y Arequipa.">
+  <meta property="og:image" content="http://localhost:8000/assets/images/fleet/cisternas-volvo-elio.webp">
+  <link rel="icon" type="image/png" href="assets/images/brand/favicon.png">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/webp" href="assets/images/fleet/cisternas-volvo-elio.webp" imagesrcset="assets/images/fleet/cisternas-volvo-elio-sm.webp 900w, assets/images/fleet/cisternas-volvo-elio.webp 1500w" imagesizes="(min-width: 1024px) 50vw, 100vw">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim');</script>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Transportes Elio S.A.C. | Transporte de combustibles y carga en el Perú"><meta name="twitter:description" content="Transportes Elio S.A.C.: transporte terrestre de combustibles líquidos, carga en general y servicio de camioneta de escolta a nivel nacional, desde Lima y Arequipa."><meta name="twitter:image" content="http://localhost:8000/assets/images/fleet/cisternas-volvo-elio.webp"><link rel="canonical" href="http://localhost:8000/"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta property="og:url" content="http://localhost:8000/"><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="Transportes Elio S.A.C."><meta property="og:image:alt" content="Transportes Elio S.A.C. | Transporte de combustibles y carga en el Perú"><meta name="twitter:image:alt" content="Transportes Elio S.A.C. | Transporte de combustibles y carga en el Perú"><meta property="og:image:width" content="1500"><meta property="og:image:height" content="1001"><meta property="og:image:type" content="image/webp"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"http://localhost:8000/#website","url":"http://localhost:8000/","name":"Transportes Elio S.A.C.","inLanguage":"es-PE","publisher":{"@id":"http://localhost:8000/#organization"}},{"@type":"Organization","@id":"http://localhost:8000/#organization","name":"Transportes Elio S.A.C.","url":"http://localhost:8000/","logo":{"@type":"ImageObject","url":"http://localhost:8000/assets/images/brand/elio-logo-oficial-color.png","width":1200,"height":488}},{"@type":"WebPage","@id":"http://localhost:8000/#webpage","url":"http://localhost:8000/","name":"Transportes Elio S.A.C. | Transporte de combustibles y carga en el Perú","description":"Transportes Elio S.A.C.: transporte terrestre de combustibles líquidos, carga en general y servicio de camioneta de escolta a nivel nacional, desde Lima y Arequipa.","inLanguage":"es-PE","isPartOf":{"@id":"http://localhost:8000/#website"},"about":{"@id":"http://localhost:8000/#organization"},"breadcrumb":{"@id":"http://localhost:8000/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"http://localhost:8000/assets/images/fleet/cisternas-volvo-elio.webp"}},{"@type":"BreadcrumbList","@id":"http://localhost:8000/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"http://localhost:8000/"}]},{"@type":"Service","name":"Transporte de combustibles líquidos","serviceType":"Transporte de combustibles líquidos","url":"http://localhost:8000/servicios#combustibles","provider":{"@id":"http://localhost:8000/#organization"},"areaServed":{"@type":"Country","name":"Perú"}},{"@type":"Service","name":"Transporte de carga en general","serviceType":"Transporte de carga en general","url":"http://localhost:8000/servicios#carga-general","provider":{"@id":"http://localhost:8000/#organization"},"areaServed":{"@type":"Country","name":"Perú"}},{"@type":"Service","name":"Camioneta de escolta","serviceType":"Camioneta de escolta","url":"http://localhost:8000/servicios#escolta","provider":{"@id":"http://localhost:8000/#organization"},"areaServed":{"@type":"Country","name":"Perú"}}]}</script></head>
+<body data-page="inicio">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="page-curtain" aria-hidden="true"><img src="assets/images/brand/elio-logo-oficial-blanco.png" alt width="499" height="219"></div>
+
+  <header class="site-header on-blue" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="/"><img class="brand__logo" src="assets/images/brand/elio-logo-oficial-blanco.png" alt="Transportes Elio S.A.C." width="499" height="219"></a>
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav__list" role="list">
+          <li><a class="nav__link" href="/" aria-current="page"><span data-text="Inicio">Inicio</span></a></li>
+          <li><a class="nav__link" href="/nosotros"><span data-text="Nosotros">Nosotros</span></a></li>
+          <li><a class="nav__link" href="/servicios"><span data-text="Servicios">Servicios</span></a></li>
+          <li><a class="nav__link" href="/contacto"><span data-text="Contacto">Contacto</span></a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--light btn--sm header-cta" href="/contacto#cotizar">Cotizar <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu on-blue" id="mobile-menu" aria-label="Menú" role="dialog" aria-modal="true">
+    <ul class="mobile-menu__list" role="list">
+      <li><a class="mobile-menu__link" href="/" aria-current="page"><small>01</small>Inicio</a></li>
+      <li><a class="mobile-menu__link" href="/nosotros"><small>02</small>Nosotros</a></li>
+      <li><a class="mobile-menu__link" href="/servicios"><small>03</small>Servicios</a></li>
+      <li><a class="mobile-menu__link" href="/contacto"><small>04</small>Contacto</a></li>
+    </ul>
+    <div class="mobile-menu__foot">
+      <p>Sede principal: Lima, Perú<br>Planta: Variante de Uchumayo km 3.5, Sachaca — Arequipa</p>
+      <div class="mobile-menu__actions">
+        <a class="btn btn--light" href="/contacto#cotizar">Solicitar cotización <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <ul class="social" role="list">
+            <li><a href="https://www.facebook.com/TransportesElioSac" target="_blank" rel="noopener" aria-label="Facebook de Transportes Elio (se abre en una pestaña nueva)"><i data-lucide="facebook" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.youtube.com/watch?v=7KI2UTv_Dk4" target="_blank" rel="noopener" aria-label="Video de Transportes Elio en YouTube (se abre en una pestaña nueva)"><i data-lucide="youtube" aria-hidden="true"></i></a></li>
+          </ul>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ BANNER GRANDE ============ -->
+    
+
+    <!-- ============ ACCESOS RÁPIDOS (asoman bajo el banner) ============ -->
+    
+
+    <!-- ============ CIFRAS CON FOTOGRAFÍA ============ -->
+    
+
+    <!-- ============ SERVICIOS (tarjetas con foto) ============ -->
+    
+
+    <!-- ============ LA OPERACIÓN (mosaico de fotos grandes) ============ -->
+    
+
+    <!-- ============ EL CONJUNTO (mosaico editorial) ============ -->
+    
+
+    <!-- ============ NUESTRA PLANTA (foto + texto numerado) ============ -->
+    
+
+    <!-- ============ POLÍTICAS (banda partida a ancho completo) ============ -->
+    
+
+    <!-- ============ COBERTURA ============ -->
+    
+
+    <!-- ============ CLIENTES ============ -->
+    
+
+    <!-- ============ LLAMADA A LA ACCIÓN ============ -->
+    
+  <section class="hero-full hero-full--quick on-blue" aria-labelledby="page-title">
+      <div class="hero-slider" id="home-slider" data-hero-slider data-interval="6500" data-tilt-strength="6" aria-label="Fotografías de la flota y las rutas de Transportes Elio">
+            <div class="hero-slider__stage"><div class="hero-slider__track">
+              <figure class="hero-slide" data-caption="Cisternas Volvo · Combustibles líquidos"><img srcset="assets/images/fleet/cisternas-volvo-elio-sm.webp 900w, assets/images/fleet/cisternas-volvo-elio.webp 1500w" sizes="(min-width: 1024px) 50vw, 100vw" src="assets/images/fleet/cisternas-volvo-elio.webp" alt="Cisternas de combustible Volvo de Transportes Elio estacionadas en fila bajo cielo despejado" width="1500" height="1001" fetchpriority="high" decoding="async"></figure>
+              <figure class="hero-slide" data-caption="Flota Mercedes-Benz Actros · Planta Arequipa"><img srcset="assets/images/hero/flota-mercedes-actros-elio-sm.webp 900w, assets/images/hero/flota-mercedes-actros-elio.webp 1500w" sizes="(min-width: 1024px) 50vw, 100vw" src="assets/images/hero/flota-mercedes-actros-elio.webp" alt="Flota de tractos Mercedes-Benz Actros de Transportes Elio alineada en el patio de la planta" width="1500" height="1000" loading="lazy" decoding="async"></figure>
+              <figure class="hero-slide" data-caption="Panamericana Sur · Rutas a nivel nacional"><img srcset="assets/images/services/panamericana-sur-peru-sm.webp 900w, assets/images/services/panamericana-sur-peru.webp 2000w" sizes="(min-width: 1024px) 50vw, 100vw" src="assets/images/services/panamericana-sur-peru.webp" alt="Tramo de la carretera Panamericana Sur atravesando el desierto peruano a plena luz del día" width="2000" height="1500" loading="lazy" decoding="async"></figure>
+            </div></div>
+            <div class="hero-slider__ui hero-slider__ui--min">
+              <ol class="hero-slider__dots" role="list"></ol>
+              <div class="hero-slider__btns">
+                <button class="hero-slider__btn" type="button" data-slider-toggle aria-pressed="false" aria-label="Pausar carrusel"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" /></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L19 12z" /></svg></button>
+              </div>
+            </div>
+          </div>
+      <div class="hero-full__veil" aria-hidden="true"></div>
+      <div class="container hero-full__inner">
+        <div class="hero-full__text">
+          <div class="hero-full__head">
+            <span class="hero-full__bracket" aria-hidden="true"></span><span class="hero-full__kicker mono" data-hero-fade>Transporte terrestre · Perú</span>
+          <h1 class="hero-full__title" id="page-title" data-split><span class="line"><span>Combustible y carga</span></span><span class="line"><span>que llegan <span class="text-accent">seguros</span></span></span></h1>
+          </div>
+          <p class="hero-full__lead" data-hero-fade>Hidrocarburos, carga en general y camioneta de escolta, desde Lima y nuestra planta en Arequipa.</p>
+          <div class="hero-full__actions" data-hero-fade>
+            <a class="btn btn--primary" href="/servicios">Ver servicios <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            <a class="hero-pill" href="/contacto#cotizar">
+              <span class="hero-pill__icon"><i data-lucide="message-square-text" aria-hidden="true"></i></span>
+              <span><small>¿Necesita un servicio?</small>Solicite su cotización</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section><nav class="hero-quick" aria-label="Accesos rápidos">
+      <div class="container">
+        <ul class="hero-quick__list" role="list">
+          <li><a href="/contacto#cotizar"><span class="icon-box"><i data-lucide="file-text" aria-hidden="true"></i></span><span><strong>Solicitar cotización</strong><small>Cuéntenos origen, destino y tipo de carga</small></span><i class="arrow" data-lucide="arrow-up-right" aria-hidden="true"></i></a></li>
+          <li><a href="/servicios#unidades"><span class="icon-box"><i data-lucide="container" aria-hidden="true"></i></span><span><strong>Nuestras unidades</strong><small>Tractos y cisternas para hidrocarburos</small></span><i class="arrow" data-lucide="arrow-up-right" aria-hidden="true"></i></a></li>
+          <li><a href="/nosotros#sgi"><span class="icon-box"><i data-lucide="shield-check" aria-hidden="true"></i></span><span><strong>Gestión integrada</strong><small>Calidad, ambiente y seguridad en un solo sistema</small></span><i class="arrow" data-lucide="arrow-up-right" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </nav><section class="section stats" aria-labelledby="stats-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow" data-reveal="up">La operación en cifras</span>
+            <h2 id="stats-title" data-split><span class="line"><span>Capacidad</span></span><span class="line"><span>que se mide</span></span></h2>
+          </div>
+          <p class="lead" data-reveal="up">Movemos combustibles líquidos y carga por las carreteras del Perú con unidades modernas, planta propia y procesos bajo un Sistema de Gestión Integrado. <a class="link-arrow" href="/nosotros">Conozca nuestra historia <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
+        </div>
+        <ul class="stat-cards" role="list" data-stagger data-3d>
+          <li class="stat-card" data-tilt="5">
+            <figure class="stat-card__media"><img src="assets/images/fleet/patio-cisternas.webp" alt="Cisternas de la flota estacionadas en el patio de la planta" loading="lazy" decoding="async"></figure>
+            <div class="stat-card__body">
+              <span class="icon-box"><i data-lucide="calendar-check" aria-hidden="true"></i></span>
+              <span class="stat__value">≤<span data-count="6">6</span><sup>años</sup></span>
+              <span class="stat__label">Antigüedad máxima de nuestras unidades*</span>
+            </div>
+          </li>
+          <li class="stat-card" data-tilt="5">
+            <figure class="stat-card__media"><img src="assets/images/about/grifo-planta.webp" alt="Grifo consumidor directo dentro de la planta de Arequipa" width="1000" height="562" loading="lazy" decoding="async"></figure>
+            <div class="stat-card__body">
+              <span class="icon-box"><i data-lucide="warehouse" aria-hidden="true"></i></span>
+              <span class="stat__value"><span data-count="7800" data-format="thousands">7,800</span><sup>m²</sup></span>
+              <span class="stat__label">Planta propia en Sachaca, Arequipa</span>
+            </div>
+          </li>
+          <li class="stat-card" data-tilt="5">
+            <figure class="stat-card__media stat-card__media--doc"><img src="assets/images/certifications/sgs-iso-9001-2015.webp" alt="Certificado SGS de la norma ISO 9001:2015" width="900" height="1273" loading="lazy" decoding="async"></figure>
+            <div class="stat-card__body">
+              <span class="icon-box"><i data-lucide="badge-check" aria-hidden="true"></i></span>
+              <span class="stat__value"><span data-count="3">3</span><sup>ISO</sup></span>
+              <span class="stat__label">Normas integradas en el SGI: 9001, 14001 y 45001</span>
+            </div>
+          </li>
+          <li class="stat-card" data-tilt="5">
+            <figure class="stat-card__media"><img src="assets/images/fleet/equipo-respuesta-emergencias.webp" alt="Cisterna con su kit de respuesta a emergencias desplegado" width="589" height="442" loading="lazy" decoding="async"></figure>
+            <div class="stat-card__body">
+              <span class="icon-box"><i data-lucide="umbrella" aria-hidden="true"></i></span>
+              <span class="stat__value"><span class="stat__prefix">USD</span><span data-count="1">1</span><sup>M</sup></span>
+              <span class="stat__label">Póliza de responsabilidad civil</span>
+            </div>
+          </li>
+        </ul>
+        <p class="stats__note mono">* Datos publicados por Transportes Elio S.A.C.</p>
+      </div>
+    </section><section class="section section--soft services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow" data-reveal="up">Servicios</span>
+            <h2 id="services-title" data-split><span class="line"><span>Tres servicios,</span></span><span class="line"><span>un solo estándar</span></span></h2>
+          </div>
+          <div class="services__aside" data-reveal="up">
+            <p class="lead">La misma disciplina operativa en cada traslado: unidades preparadas, rutas planificadas y monitoreo durante todo el recorrido.</p>
+            <a class="btn btn--primary" href="/servicios">Ver todos los servicios <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <ul class="svc-tiles" role="list" data-stagger="flip" data-3d>
+          <li>
+            <article class="svc-tile">
+              <a class="svc-tile__link" href="/servicios#combustibles" aria-label="Combustibles líquidos: ver servicio"></a>
+              <figure class="svc-tile__media"><img src="assets/images/fleet/cisterna-combustible-volvo.webp" alt="Tracto Volvo con cisterna de combustible líquido" width="1000" height="564" loading="lazy" decoding="async"></figure>
+              <div class="svc-tile__body">
+                <span class="svc-tile__icon"><i data-lucide="fuel" aria-hidden="true"></i></span>
+                <span class="svc-tile__num mono">01</span>
+                <h3>Combustibles líquidos</h3>
+                <p>Nuestro servicio principal: hidrocarburos trasladados con unidades preparadas para materiales peligrosos.</p>
+                <span class="svc-tile__go" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="svc-tile">
+              <a class="svc-tile__link" href="/servicios#carga-general" aria-label="Carga en general: ver servicio"></a>
+              <figure class="svc-tile__media"><img src="assets/images/services/camion-carga-panamericana-peru-sm.webp" alt="Camión de carga circulando por la Carretera Panamericana en el desierto peruano" width="900" height="494" loading="lazy" decoding="async"></figure>
+              <div class="svc-tile__body">
+                <span class="svc-tile__icon"><i data-lucide="package" aria-hidden="true"></i></span>
+                <span class="svc-tile__num mono">02</span>
+                <h3>Carga en general</h3>
+                <p>La misma disciplina operativa del combustible, aplicada al traslado de carga por carretera.</p>
+                <span class="svc-tile__go" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="svc-tile">
+              <a class="svc-tile__link" href="/servicios#escolta" aria-label="Camioneta de escolta: ver servicio"></a>
+              <figure class="svc-tile__media"><img src="assets/images/services/conductor-vista-carretera-sm.webp" alt="Vista desde la cabina de un vehículo que avanza por carretera" width="900" height="676" loading="lazy" decoding="async"></figure>
+              <div class="svc-tile__body">
+                <span class="svc-tile__icon"><i data-lucide="car" aria-hidden="true"></i></span>
+                <span class="svc-tile__num mono">03</span>
+                <h3>Camioneta de escolta</h3>
+                <p>Acompañamiento de unidades en carretera como apoyo a la operación en convoy.</p>
+                <span class="svc-tile__go" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section><section class="section ops" aria-labelledby="ops-title">
+      <div class="container">
+        <div class="ops__head">
+          <h2 id="ops-title" class="ops__title" data-split><span class="line"><span>Cada kilómetro,</span></span><span class="line"><span class="text-blue">bajo control.</span></span></h2>
+          <p class="ops__lead" data-reveal="up">Una mirada a lo que ocurre entre el origen y el destino de cada servicio.</p>
+        </div>
+        <ul class="ops__grid" role="list">
+          <li class="ops-card">
+            <figure class="ops-card__media zoom-hover">
+              <img src="assets/images/services/descarga-combustible-cisterna.webp" alt="Camión cisterna descargando combustible en una estación de servicio con sus mangueras conectadas" width="2000" height="1323" loading="lazy" decoding="async" data-zoom>
+              <span class="ops-card__num" aria-hidden="true">01</span>
+              <span class="img-ref mono">Imagen referencial</span>
+            </figure>
+            <div class="ops-card__meta">
+              <span class="ops-card__tag mono">Entrega en destino</span>
+              <h3>Descarga segura.</h3>
+              <p>Unidades preparadas para materiales peligrosos y personal capacitado en el manejo de hidrocarburos.</p>
+            </div>
+          </li>
+          <li class="ops-card">
+            <figure class="ops-card__media zoom-hover">
+              <img src="assets/images/services/cisterna-ruta-andina.webp" alt="Cisterna de Transportes Elio circulando por una carretera andina" width="900" height="600" loading="lazy" decoding="async" data-zoom>
+              <span class="ops-card__num" aria-hidden="true">02</span>
+            </figure>
+            <div class="ops-card__meta">
+              <span class="ops-card__tag mono">En ruta</span>
+              <h3>Costa y sierra.</h3>
+              <p>Seguimiento GPS durante todo el recorrido y hojas de ruta con control de descansos y velocidades.</p>
+            </div>
+          </li>
+          <li class="ops-card">
+            <figure class="ops-card__media zoom-hover">
+              <img src="assets/images/hero/flota-mercedes-actros-elio.webp" alt="Tractos Mercedes-Benz Actros nuevos alineados en el patio" width="1500" height="1000" loading="lazy" decoding="async" data-zoom>
+              <span class="ops-card__num" aria-hidden="true">03</span>
+            </figure>
+            <div class="ops-card__meta">
+              <span class="ops-card__tag mono">Flota</span>
+              <h3>Unidades renovadas.</h3>
+              <p>Más de 70 unidades nuevas y modernas, con una antigüedad de hasta 6 años.*</p>
+            </div>
+          </li>
+          <li class="ops-card">
+            <figure class="ops-card__media zoom-hover">
+              <img src="assets/images/fleet/cisternas-volvo-elio.webp" alt="Tractos Volvo con cisternas de Transportes Elio" width="1500" height="1001" loading="lazy" decoding="async" data-zoom>
+              <span class="ops-card__num" aria-hidden="true">04</span>
+            </figure>
+            <div class="ops-card__meta">
+              <span class="ops-card__tag mono">Mantenimiento</span>
+              <h3>Cada unidad, revisada.</h3>
+              <p>Mantenimiento preventivo en talleres autorizados Volvo y Freightliner.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section><section class="section section--soft mosaic" aria-labelledby="mosaic-title">
+      <div class="container">
+        <span class="eyebrow" data-reveal="up">Por qué elegirnos</span>
+        <h2 id="mosaic-title" class="mosaic__title" data-split><span class="line"><span>Entendemos la ruta.</span></span><span class="line"><span class="text-blue">Cuidamos el conjunto.</span></span></h2>
+        <p class="mosaic__intro" data-reveal="up">Un traslado seguro depende de muchas piezas: la unidad, el conductor, la planificación y la respuesta ante lo imprevisto. Nuestra operación las integra en un solo sistema.</p>
+        <div class="mosaic__grid" data-3d>
+          <figure class="mosaic__big zoom-hover" data-reveal="mask">
+            <img src="assets/images/about/equipo-elio-flota-arequipa.webp" alt="Equipo de Transportes Elio junto a la flota de cisternas en la planta de Arequipa" width="1435" height="800" loading="lazy" decoding="async" data-zoom>
+            <figcaption class="mono">Del patio a la carretera</figcaption>
+          </figure>
+          <figure class="mosaic__small zoom-hover" data-reveal="mask-right">
+            <img src="assets/images/fleet/equipo-respuesta-emergencias.webp" alt="Cisterna con su kit de respuesta a emergencias desplegado" width="589" height="442" loading="lazy" decoding="async">
+            <figcaption class="mono">Preparados para responder</figcaption>
+          </figure>
+          <a class="mosaic__accent on-blue" href="/servicios#unidades" data-reveal="up">
+            <i class="mosaic__arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
+            <strong>La seguridad,<br>en cada unidad.</strong>
+            <span>Kit de primera respuesta, monitoreo GPS y mantenimiento preventivo. Conozca nuestras unidades.</span>
+          </a>
+        </div>
+        <ol class="mosaic__cols" role="list" data-stagger>
+          <li><span class="mono">01 / Planificación</span><h3>Cada ruta<br>tiene su plan.</h3><p>Controles definidos según el IPERC de cada trayecto antes de salir.</p></li>
+          <li><span class="mono">02 / Conductores</span><h3>Personas que<br>conocen el camino.</h3><p>Capacitación Hazmat nivel 1 y 2 y manejo defensivo dentro del plan anual.</p></li>
+          <li><span class="mono">03 / Respuesta</span><h3>Preparados ante<br>lo imprevisto.</h3><p>Kit de primera respuesta en cada unidad y simulacros con el personal.</p></li>
+        </ol>
+      </div>
+    </section><section class="section plant" aria-labelledby="plant-title">
+      <div class="container plant__grid">
+        <figure class="plant__media zoom-hover" data-reveal="mask-left">
+          <img src="assets/images/fleet/patio-unidades-planta.webp" alt="Plataforma de unidades de la planta con tractos y cisternas estacionados" width="1000" height="563" loading="lazy" decoding="async" data-zoom>
+          <figcaption class="mono">Variante de Uchumayo km 3.5 · Sachaca, Arequipa</figcaption>
+        </figure>
+        <div class="plant__text">
+          <span class="plant__kicker mono" data-reveal="up">Nuestra planta</span>
+          <h2 id="plant-title" data-split><span class="line"><span>Una planta propia.</span></span><span class="line"><span>Todo en un lugar.</span></span></h2>
+          <p data-reveal="up">En Arequipa reunimos lo que la operación necesita para salir a ruta: oficinas, taller automotriz, almacén de repuestos y lubricantes, grifo consumidor directo y plataforma de unidades.</p>
+          <a class="link-line" href="/servicios#instalaciones" data-reveal="up">Conozca nuestras instalaciones <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          <ol class="plant__points" role="list" data-stagger>
+            <li><span class="mono">01</span><strong>Taller automotriz</strong></li>
+            <li><span class="mono">02</span><strong>Grifo consumidor directo</strong></li>
+            <li><span class="mono">03</span><strong>Plataforma de unidades</strong></li>
+          </ol>
+        </div>
+      </div>
+    </section><section class="band" aria-labelledby="band-title">
+      <figure class="band__media">
+        <img src="assets/images/services/terminal-almacenamiento-combustible.webp" alt="Tanques de almacenamiento de combustible en un terminal rodeado de colinas" width="2000" height="1333" loading="lazy" decoding="async" data-zoom>
+        <span class="img-ref mono">Imagen referencial</span>
+      </figure>
+      <div class="band__panel on-blue">
+        <span class="chevrons" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="band__kicker mono" data-reveal="up">Sistema de Gestión Integrado</span>
+        <h2 id="band-title" class="band__title" data-split><span class="line"><span>Políticas que</span></span><span class="line"><span>se cumplen en ruta.</span></span></h2>
+        <p data-reveal="up">Calidad, ambiente y seguridad y salud en el trabajo guían cada decisión de la operación. Revise las políticas que rigen nuestro trabajo.</p>
+        <div data-reveal="up"><a class="btn btn--primary" href="/nosotros#politicas">Ver las políticas <i data-lucide="arrow-down-right" aria-hidden="true"></i></a></div>
+        <small class="band__meta mono" data-reveal="up">Políticas 2026 · Documentos PDF</small>
+      </div>
+    </section><section class="section section--soft coverage" aria-labelledby="coverage-title">
+      <div class="container coverage__grid">
+        <div class="coverage__text">
+          <span class="eyebrow" data-reveal="up">Cobertura y rutas</span>
+          <h2 id="coverage-title" data-split><span class="line"><span>Rutas a</span></span><span class="line"><span>nivel nacional</span></span></h2>
+          <p class="lead" data-reveal="up">Operamos desde Lima y desde nuestra planta en Arequipa hacia los destinos que requiere la cadena de suministro de hidrocarburos.</p>
+          <dl class="coverage__list" data-stagger="right">
+            <div><dt class="mono">Sede principal</dt><dd>Lima, Perú</dd></div>
+            <div><dt class="mono">Planta operativa</dt><dd>Variante de Uchumayo km 3.5, Sachaca — Arequipa</dd></div>
+            <div><dt class="mono">Alcance</dt><dd>Rutas de costa y sierra a nivel nacional</dd></div>
+            <div><dt class="mono">Internacional</dt><dd>Brasil, Bolivia y Chile <span class="pending"></span></dd></div>
+          </dl>
+        </div>
+        <figure class="coverage__map" aria-label="Esquema referencial de rutas, no a escala" data-3d>
+          <svg viewBox="0 0 420 540" role="img" aria-labelledby="map-desc" data-route-map>
+            <desc id="map-desc">Esquema de rutas: de norte a sur del Perú pasando por Lima y Arequipa, con proyección hacia Bolivia, Brasil y Chile.</desc>
+            <defs>
+              <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" fill="none" stroke="rgba(0,98,160,.1)" /></pattern>
+            </defs>
+            <rect width="420" height="540" rx="24" fill="url(#grid)" />
+            <path class="route route--ghost" d="M70 30 C 90 90, 110 120, 130 175 S 180 300, 250 360 S 320 440, 330 520" />
+            <path class="route" data-route d="M70 30 C 90 90, 110 120, 130 175 S 180 300, 250 360 S 320 440, 330 520" />
+            <path class="route route--alt" data-route d="M250 360 C 300 340, 350 330, 405 300" />
+            <path class="route route--alt" data-route d="M250 360 C 300 300, 340 230, 400 170" />
+            <g class="node" transform="translate(130 175)"><circle class="pulse" r="10" /><circle r="6" /><text x="16" y="-10">LIMA</text><text class="sub" x="16" y="6">Sede principal</text></g>
+            <g class="node node--plant" transform="translate(250 360)"><circle class="pulse" r="12" /><circle r="7" /><text x="-14" y="-16" text-anchor="end">AREQUIPA</text><text class="sub" x="-14" y="0" text-anchor="end">Planta operativa</text></g>
+            <g class="tag" transform="translate(405 300)"><text x="-6" y="22" text-anchor="end">BOLIVIA →</text></g>
+            <g class="tag" transform="translate(400 170)"><text x="-6" y="-10" text-anchor="end">BRASIL ↗</text></g>
+            <g class="tag" transform="translate(330 520)"><text x="-10" y="-4" text-anchor="end">CHILE ↓</text></g>
+            <text class="tag" x="74" y="22">NORTE</text>
+          </svg>
+          <figcaption class="mono">Esquema referencial · no a escala</figcaption>
+        </figure>
+      </div>
+    </section><section class="section section--tight clients" aria-labelledby="clients-title">
+      <div class="container clients__head">
+        <span class="eyebrow" data-reveal="up">Principales clientes</span>
+        <h2 id="clients-title" class="clients__title" data-reveal="up">Empresas del sector energético confían en nuestra operación</h2>
+      </div>
+      <div class="marquee clients__marquee">
+        <div class="marquee__track">
+          <ul class="marquee__group" role="list">
+            <li><img src="assets/images/clients/primax.png" alt="Primax" width="138" height="160" loading="lazy"></li>
+            <li><img src="assets/images/clients/repsol.png" alt="Repsol" width="109" height="79" loading="lazy"></li>
+            <li><img src="assets/images/clients/petroperu.png" alt="Petroperú" width="188" height="109" loading="lazy"></li>
+            <li><img src="assets/images/clients/primax.png" alt width="138" height="160" loading="lazy"></li>
+            <li><img src="assets/images/clients/repsol.png" alt width="109" height="79" loading="lazy"></li>
+            <li><img src="assets/images/clients/petroperu.png" alt width="188" height="109" loading="lazy"></li>
+          </ul>
+          <ul class="marquee__group" role="list" aria-hidden="true"><li><img src="assets/images/clients/primax.png" alt width="138" height="160" loading="lazy"></li><li><img src="assets/images/clients/repsol.png" alt width="109" height="79" loading="lazy"></li><li><img src="assets/images/clients/petroperu.png" alt width="188" height="109" loading="lazy"></li><li><img src="assets/images/clients/primax.png" alt width="138" height="160" loading="lazy"></li><li><img src="assets/images/clients/repsol.png" alt width="109" height="79" loading="lazy"></li><li><img src="assets/images/clients/petroperu.png" alt width="188" height="109" loading="lazy"></li></ul>
+        </div>
+      </div>
+    </section><section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__card on-blue" data-3d>
+          <span class="chevrons" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="cta__text">
+            <span class="eyebrow">Cotizaciones</span>
+            <h2 class="cta__title" id="cta-title" data-split><span class="line"><span>Planifiquemos su</span></span><span class="line"><span>próxima <em>ruta</em></span></span></h2>
+            <p>Cuéntenos qué necesita transportar, el origen y el destino. Nuestro equipo comercial le responderá con una propuesta.</p>
+            <span class="magnetic"><a class="btn btn--primary btn--lg" href="/contacto#cotizar">Solicitar cotización <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></span>
+          </div>
+          <div class="cta__route" aria-hidden="true" data-cta-route>
+            <span class="cta__route-label mono">Nuestro eje operativo</span>
+            <svg viewBox="0 0 320 120" class="cta__route-svg">
+              <path class="cta__route-ghost" d="M20 90 C 80 90, 90 30, 160 40 S 250 95, 300 30" />
+              <path class="cta__route-line" d="M20 90 C 80 90, 90 30, 160 40 S 250 95, 300 30" data-cta-path />
+              <circle class="cta__route-node" cx="20" cy="90" r="7" />
+              <circle class="cta__route-node cta__route-node--end" cx="300" cy="30" r="7" />
+            </svg>
+            <span class="cta__route-truck" data-cta-truck><i data-lucide="truck"></i></span>
+            <span class="cta__route-a mono">Lima</span>
+            <span class="cta__route-b mono">Arequipa</span>
+          </div>
+          <figure class="cta__media" aria-hidden="true"><img src="assets/images/hero/carretera-desierto-aerea.webp" alt width="900" height="675" loading="lazy" data-parallax="0.12"></figure>
+        </div>
+      </div>
+    </section></main>
+
+  <footer class="site-footer on-blue">
+    <div class="footer-road" aria-hidden="true"><span class="footer-road__truck"><i data-lucide="truck"></i></span></div>
+    <div class="container footer-top">
+      <p class="footer-top__title">Llevamos su carga <span>con seguridad.</span></p>
+      <div class="footer-top__actions">
+        <a class="btn btn--primary" href="/contacto#cotizar">Solicitar cotización <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        
+      </div>
+    </div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img class="brand__logo" src="assets/images/brand/elio-logo-oficial-blanco.png" alt="Transportes Elio S.A.C." loading="lazy" width="499" height="219"></a>
+        <p>Transporte terrestre de combustibles líquidos y carga en general a nivel nacional, con un Sistema de Gestión Integrado de calidad, seguridad y medio ambiente.</p>
+        <ul class="social" role="list">
+            <li><a href="https://www.facebook.com/TransportesElioSac" target="_blank" rel="noopener" aria-label="Facebook de Transportes Elio (se abre en una pestaña nueva)"><i data-lucide="facebook" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.youtube.com/watch?v=7KI2UTv_Dk4" target="_blank" rel="noopener" aria-label="Video de Transportes Elio en YouTube (se abre en una pestaña nueva)"><i data-lucide="youtube" aria-hidden="true"></i></a></li>
+          </ul>
+      </div>
+      <nav class="footer-col" aria-label="Navegación del pie de página">
+        <h3>Navegación</h3>
+        <ul role="list">
+          
+          
+          
+          
+          
+        <li><a href="/" aria-current="page">Inicio</a></li><li><a href="/nosotros">Nosotros</a></li><li><a href="/servicios">Servicios</a></li><li><a href="/contacto">Contacto</a></li></ul>
+      </nav>
+      <div class="footer-col">
+        <h3>Servicios</h3>
+        <ul role="list">
+          <li><a href="/servicios#combustibles">Transporte de combustibles</a></li>
+          <li><a href="/servicios#carga-general">Transporte de carga</a></li>
+          <li><a href="/servicios#escolta">Camioneta de escolta</a></li>
+          <li><a href="/servicios#instalaciones">Instalaciones y unidades</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contacto</h3>
+        <ul class="footer-contact" role="list">
+          <li><i data-lucide="map-pin" aria-hidden="true"></i><span>Sede principal: Lima, Perú<br>Planta: Variante de Uchumayo km 3.5, Sachaca — Arequipa</span></li>
+          <li><i data-lucide="mail" aria-hidden="true"></i><span>Correo <span class="pending">ventas@ejemplo.com</span></span></li>
+          <li><i data-lucide="phone" aria-hidden="true"></i><span>Teléfono <span class="pending">(01) 000 0000</span></span></li>
+          <li><i data-lucide="send" aria-hidden="true"></i><a href="/contacto#cotizar">Formulario de contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span><span>© <span data-year>2026</span></span> Transportes Elio S.A.C. Todos los derechos reservados.</span>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Volver al inicio de la página" data-to-top>
+    <svg class="to-top__ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="to-top__track" cx="30" cy="30" r="27" /><circle class="to-top__bar" cx="30" cy="30" r="27" data-to-top-bar /></svg>
+    <svg class="to-top__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    <span class="to-top__pct" aria-hidden="true" data-to-top-pct>0%</span>
+  </button>
+
+  <div class="wa" data-wa>
+    <div class="wa__bubble" role="status" data-wa-bubble hidden>
+      <button class="wa__close" type="button" aria-label="Cerrar mensaje" data-wa-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      <p><strong>¿Necesita transportar su carga?</strong>Escríbanos y coordinamos su servicio.</p>
+    </div>
+    <a class="wa__btn" href="/contacto#cotizar" aria-label="Escríbanos por WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.66-1.74A12.95 12.95 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-1.96 0-3.88-.53-5.56-1.52l-.4-.24-3.95 1.03 1.05-3.85-.26-.4A10.6 10.6 0 0 1 5.4 16c0-5.86 4.77-10.63 10.64-10.63 5.86 0 10.62 4.77 10.62 10.63 0 5.86-4.76 10.62-10.62 10.62Zm5.83-7.96c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58a9.63 9.63 0 0 1-1.78-2.21c-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z" /></svg>
+    </a>
+  </div>
+
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/vendor/lucide.min.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/scroll.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script src="assets/js/hero-slider.js" defer></script>
+  <script src="assets/js/carousel.js" defer></script>
+  <script src="assets/js/counters.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/social-icons.js" defer></script>
+</body>
+
+</html>
+";

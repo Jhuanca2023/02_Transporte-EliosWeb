@@ -1,14 +1,22 @@
 @php
+ /* Plantilla de correo — Transportes Elio
+    Cabecera azul con logo, banner opcional, tarjeta destacada, dos datos clave,
+    botón y pie oscuro. Tablas e estilos en línea para Gmail, Outlook y móviles. */
  $cfg=$emailConfig??\App\Support\EmailTemplate::config();
  $kind=$emailType??'contacto';$d=$datos??[];
  $vars=['nombre'=>$nombre??$txt_nombre??'','asunto'=>$txt_asunto??$txt_puesto??'','puesto'=>$txt_puesto??'','codigo'=>'','estado'=>'','contenido'=>''];
- $copy=$cfg['templates'][$kind]??\App\Support\EmailTemplate::catalog()[$kind];
+ $copy=$cfg['templates'][$kind]??\App\Support\EmailTemplate::todas()[$kind];
  $heading=\App\Support\EmailTemplate::text($copy['titulo'],$vars);$intro=\App\Support\EmailTemplate::text($copy['intro']??'',$vars);
- $preview=(bool)($emailPreview??false);$logo=\App\Support\EmailTemplate::image($cfg['logo_path'],$message??null,$preview);$banner=$cfg['banner_activo']?\App\Support\EmailTemplate::image($cfg['banner_path'],$message??null,$preview):null;
+ $preview=(bool)($emailPreview??false);
+ $logoPath=\App\Support\EmailTemplate::logoParaCabecera($cfg);
+ $logo=\App\Support\EmailTemplate::image($logoPath,$message??null,$preview);
+ $banner=!empty($cfg['banner_activo'])?\App\Support\EmailTemplate::image($cfg['banner_path'],$message??null,$preview):null;
+ $acento=$cfg['acento'];$verde=$cfg['detalle']??'#4fae1f';$suave='#eef5fb';$borde='#d9e4ee';$gris='#5d7183';
+ $fecha=now('America/Lima')->format('d/m/Y H:i');
  $action=null;$fallback=false;
  if($kind==='verificacion'){$action=\Illuminate\Support\Facades\Route::has('user.verify')?route('user.verify',$token??''):null;$fallback=(bool)$action;}
  elseif($kind==='recuperacion'){$action=\Illuminate\Support\Facades\Route::has('reset.password.get')?route('reset.password.get',$token??''):null;$fallback=(bool)$action;}
-elseif($kind==='contacto'){
+ elseif($kind==='contacto'){
    $phone=preg_replace('/\D/','',(string)($txt_telefono??''));
    if(strlen($phone)===9)$phone='51'.$phone;
    $action=filter_var($txt_email??'',FILTER_VALIDATE_EMAIL)?'mailto:'.$txt_email.'?subject='.rawurlencode('Re: '.($txt_asunto??'')):($phone?'https://wa.me/'.$phone:url('/admin/contacto-mensajes/index'));
@@ -17,26 +25,100 @@ elseif($kind==='contacto'){
  elseif($kind==='postulacion'){$action=url('/admin/bolsa/postulaciones');}
  else $action=$d['url']??null;
  $baja=$d['baja']??$unsubscribeLink??null;
+ /* Tarjeta destacada y datos clave según el tipo de correo */
+ $destacado=match($kind){
+   'contacto'=>['Asunto',$txt_asunto??''],
+   'postulacion'=>['Puesto',$txt_puesto??''],
+   'recuperacion'=>['Cuenta',$email??''],
+   'verificacion'=>['Cuenta',$email??($nombre??'')],
+   default=>[null,null],
+ };
+ $tipo=$copy['nombre']??ucfirst($kind);
+ $filas=match($kind){
+   'contacto'=>[['Nombre',$txt_nombre??''],['Empresa',$txt_empresa??''],['Servicio',$txt_servicio??''],['Correo',$txt_email??''],['Teléfono',$txt_telefono??'']],
+   'postulacion'=>[['Nombre',$txt_nombre??''],['DNI',$txt_dni??''],['Correo',$txt_email??''],['Teléfono',$txt_telefono??''],['Ciudad',$txt_ciudad??''],['Licencia',$txt_licencia??''],['Experiencia',$txt_experiencia??''],['CV adjunto',$txt_cv??'']],
+   default=>[],
+ };
+ $filas=array_values(array_filter($filas,fn($f)=>trim((string)$f[1])!==''));
+ $enlaces=[['Servicios','/servicios'],['Nosotros','/nosotros'],['Contacto','/contacto']];
+ if(config('elio.bolsa_activa'))$enlaces[]=['Trabaja con nosotros','/bolsa-trabajo'];
+ $font='Arial,Helvetica,sans-serif';
 @endphp
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ $heading }}</title><style>body{margin:0;padding:0}table{border-collapse:collapse}img{border:0;outline:none;text-decoration:none}a{color:{{ $cfg['acento'] }}}@media(max-width:600px){.email-pad{padding:24px 20px!important}.email-heading{font-size:26px!important}.email-table td,.email-table th{padding:10px 8px!important}.email-footer{padding:26px 20px!important}}</style></head>
-<body style="margin:0;background:{{ $cfg['fondo'] }};font-family:Arial,Helvetica,sans-serif;color:{{ $cfg['texto'] }}">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
-<table role="presentation" width="{{ $cfg['ancho'] }}" cellpadding="0" cellspacing="0" style="width:100%;max-width:{{ $cfg['ancho'] }}px;background:#ffffff;border-radius:{{ $cfg['radio'] }}px;overflow:hidden">
-<tr><td align="{{ $cfg['alineacion'] }}" style="padding:24px;background:{{ $cfg['cabecera'] }};border-top:4px solid {{ $cfg['acento'] }}">@if($logo)<img data-email-logo src="{{ $logo }}" alt="{{ $cfg['empresa'] }}" width="{{ $cfg['logo_width'] }}" style="display:block;width:{{ $cfg['logo_width'] }}px;max-width:100%;height:auto">@else<strong style="font-size:22px;color:{{ $cfg['acento'] }}">{{ $cfg['empresa'] }}</strong>@endif</td></tr>
-@if($cfg['banner_activo'])<tr><td data-email-banner style="background:{{ $cfg['cabecera'] }}">@if($banner)<img src="{{ $banner }}" width="{{ $cfg['ancho'] }}" alt="{{ $cfg['banner_titulo'] }}" style="display:block;width:100%;height:auto">@else<table role="presentation" width="100%"><tr><td class="email-pad" style="padding:24px 36px 30px;border-top:1px solid #e0e4df"><p style="margin:0;font-family:Georgia,serif;font-size:30px;line-height:1.15;color:{{ $cfg['acento'] }}">{{ $cfg['banner_titulo'] }}</p><p style="margin:10px 0 0;font-size:14px;line-height:1.6;color:{{ $cfg['texto'] }}">{{ $cfg['banner_texto'] }}</p></td></tr></table>@endif</td></tr>@endif
-<tr><td class="email-pad" style="padding:36px">
-<h1 class="email-heading" style="margin:0 0 16px;font-size:29px;line-height:1.2;letter-spacing:-.5px;color:{{ $cfg['texto'] }}">{{ $heading }}</h1>
-<p style="margin:0 0 24px;font-size:15px;line-height:1.75;white-space:pre-line">{{ $intro }}</p>
-@if($kind==='contacto')<table role="presentation" width="100%" style="background:#fafafa;font-size:14px;line-height:1.8"><tr><td style="padding:20px"><strong>{{ $txt_nombre??'' }}</strong><br>{{ $txt_email??'' }}<br>{{ $txt_telefono??'' }}<br>Asunto: {{ $txt_asunto??'' }}</td></tr></table><p style="margin:24px 0;white-space:pre-line;line-height:1.8">{{ $txt_mensaje??'' }}</p>
-@elseif($kind==='postulacion')<table role="presentation" width="100%" style="background:#fafafa;font-size:14px;line-height:1.8"><tr><td style="padding:20px"><strong>{{ $txt_nombre??'' }}</strong><br>DNI: {{ $txt_dni??'' }}<br>Correo: {{ $txt_email??'' }}<br>Teléfono: {{ $txt_telefono??'' }}<br>Ciudad: {{ $txt_ciudad??'' }}<br>Puesto: {{ $txt_puesto??'' }}<br>Licencia: {{ $txt_licencia??'—' }}<br>Experiencia: {{ $txt_experiencia??'' }}<br>CV recibido: {{ $txt_cv??'' }}</td></tr></table>@if(!empty($txt_mensaje))<p style="margin:24px 0;white-space:pre-line;line-height:1.8">{{ $txt_mensaje }}</p>@endif
-@elseif($kind==='recuperacion')<p style="padding:16px;background:{{ $cfg['cabecera'] }};font-size:14px">Cuenta: {{ $email??'' }}</p><p style="font-size:13px;line-height:1.7">Si no solicitaste este cambio, puedes ignorar este mensaje. Tu contraseña permanecerá igual.</p>
-@endif
-@if($action)<table role="presentation" style="margin:30px auto"><tr><td align="center" style="background:{{ $cfg['boton'] }};border-radius:6px"><a href="{{ $action }}" style="display:inline-block;padding:15px 26px;font-size:14px;font-weight:bold;color:{{ $cfg['texto_boton'] }};text-decoration:none">{{ $copy['boton'] }}</a></td></tr></table>@endif
-@if($fallback)<p style="font-size:12px;line-height:1.7">Si el botón no abre, copia este enlace en tu navegador:<br><a href="{{ $action }}" style="word-break:break-all;color:{{ $cfg['acento'] }}">{{ $action }}</a></p>@endif
-<p style="margin:24px 0 0;font-size:14px;line-height:1.6">{{ $cfg['despedida'] }}</p>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light only"><title>{{ $heading }}</title>
+<style>body{margin:0;padding:0;-webkit-text-size-adjust:100%}table{border-collapse:collapse}img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic}a{color:{{ $acento }}}
+@media(max-width:600px){.e-pad{padding:28px 22px!important}.e-head{padding:20px 22px!important}.e-h1{font-size:24px!important}.e-tile{display:block!important;width:100%!important;padding:0 0 10px!important}.e-foot{padding:28px 22px!important}.e-col{display:block!important;width:100%!important;padding:0 0 10px!important}.e-btn a{display:block!important}}</style></head>
+<body style="margin:0;padding:0;background:{{ $cfg['fondo'] }};font-family:{{ $font }};color:{{ $cfg['texto'] }}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">{{ $intro }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ $cfg['fondo'] }}"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="{{ $cfg['ancho'] }}" cellpadding="0" cellspacing="0" style="width:100%;max-width:{{ $cfg['ancho'] }}px;background:#ffffff;border-radius:{{ $cfg['radio'] }}px;overflow:hidden;border:1px solid {{ $borde }}">
+
+{{-- Cabecera con el logo --}}
+<tr><td class="e-head" style="padding:22px 36px;background:{{ $cfg['cabecera'] }};border-bottom:4px solid {{ $verde }}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td align="{{ $cfg['alineacion']==='center'?'center':'left' }}" valign="middle">@if($logo)<img data-email-logo src="{{ $logo }}" alt="{{ $cfg['empresa'] }}" width="{{ $cfg['logo_width'] }}" style="display:block;width:{{ $cfg['logo_width'] }}px;max-width:100%;height:auto;{{ $cfg['alineacion']==='center'?'margin:0 auto':'' }}">@else<strong style="font-size:22px;color:#ffffff;font-family:{{ $font }}">{{ $cfg['empresa'] }}</strong>@endif</td>
+@if($cfg['alineacion']!=='center')<td align="right" valign="middle" style="font-family:{{ $font }};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:{{ \App\Support\EmailTemplate::esClaro($cfg['cabecera'])?$gris:'#d6e6f3' }};font-weight:bold">{{ $tipo }}</td>@endif
+</tr></table></td></tr>
+
+{{-- Banner opcional --}}
+@if(!empty($cfg['banner_activo']) && ($banner || trim((string)$cfg['banner_titulo'])!==''))
+<tr><td data-email-banner style="padding:0;background:#ffffff">
+@if($banner)<img src="{{ $banner }}" width="{{ $cfg['ancho'] }}" alt="{{ $cfg['banner_titulo'] ?: $cfg['empresa'] }}" style="display:block;width:100%;max-width:{{ $cfg['ancho'] }}px;height:auto">@endif
+@if(trim((string)$cfg['banner_titulo'])!=='')<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="e-pad" style="padding:22px 36px;background:{{ $suave }};border-bottom:1px solid {{ $borde }}"><p style="margin:0;font-family:{{ $font }};font-size:20px;line-height:1.25;font-weight:bold;color:{{ $acento }}">{{ $cfg['banner_titulo'] }}</p>@if(trim((string)$cfg['banner_texto'])!=='')<p style="margin:6px 0 0;font-size:14px;line-height:1.6;color:{{ $gris }}">{{ $cfg['banner_texto'] }}</p>@endif</td></tr></table>@endif
 </td></tr>
-<tr><td class="email-footer" style="padding:30px 36px;background:{{ $cfg['pie'] }};color:{{ $cfg['texto_pie'] }}">
-<table role="presentation" width="100%" style="font-size:12px"><tr><td width="33%"><a href="{{ url('/servicios') }}" style="color:{{ $cfg['texto_pie'] }};text-decoration:none;font-weight:bold">Servicios</a></td><td width="33%"><a href="{{ url('/nosotros') }}" style="color:{{ $cfg['texto_pie'] }};text-decoration:none;font-weight:bold">Nosotros</a></td><td><a href="{{ url('/contacto') }}" style="color:{{ $cfg['texto_pie'] }};text-decoration:none;font-weight:bold">Contáctanos</a></td></tr></table>
-<p style="margin:24px 0 6px;font-size:16px;font-weight:bold">{{ $cfg['empresa'] }}</p><p style="font-size:12px;line-height:1.8;margin:0">{{ $cfg['direccion'] }}<br>{{ $cfg['correo'] }} {{ $cfg['telefono']? ' · '.$cfg['telefono']:'' }}</p>
-<p style="border-top:1px solid {{ $cfg['texto_pie'] }};padding-top:16px;margin:22px 0 0;font-size:11px;line-height:1.9"><a href="{{ url('/') }}" style="color:{{ $cfg['texto_pie'] }}">{{ preg_replace('#^https?://#', '', url('/')) }}</a>@if($baja)<br><a href="{{ $baja }}" style="color:{{ $cfg['texto_pie'] }}">Cancelar suscripción</a>@endif</p><p style="font-size:10px;line-height:1.6;margin:14px 0 0">{{ $cfg['nota'] }}</p>
-</td></tr></table></td></tr></table></body></html>
+@endif
+
+{{-- Contenido --}}
+<tr><td class="e-pad" style="padding:34px 36px 10px">
+<p style="margin:0 0 10px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:bold;color:{{ $verde }}">{{ $tipo }}</p>
+<h1 class="e-h1" style="margin:0 0 14px;font-family:{{ $font }};font-size:27px;line-height:1.2;color:{{ $cfg['texto'] }}">{{ $heading }}</h1>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.7;color:{{ $cfg['texto'] }};white-space:pre-line">{{ $intro }}</p>
+
+@if($destacado[0] && trim((string)$destacado[1])!=='')
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr><td style="padding:18px 20px;background:{{ $suave }};border:1px solid {{ $borde }};border-left:4px solid {{ $acento }};border-radius:8px">
+<p style="margin:0 0 6px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:bold;color:{{ $gris }}">{{ $destacado[0] }}</p>
+<p style="margin:0;font-size:20px;line-height:1.35;font-weight:bold;color:{{ $acento }};word-break:break-word">{{ $destacado[1] }}</p>
+</td></tr></table>
+@endif
+
+{{-- Dos datos clave --}}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px"><tr>
+<td class="e-tile" width="50%" style="padding:0 6px 0 0" valign="top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:18px 14px;background:{{ $acento }};border-radius:8px">
+<p style="margin:0 0 6px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:bold;color:#cfe3f3">Tipo</p>
+<p style="margin:0;font-size:15px;font-weight:bold;color:#ffffff">{{ $tipo }}</p></td></tr></table></td>
+<td class="e-tile" width="50%" style="padding:0 0 0 6px" valign="top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:18px 14px;background:{{ $acento }};border-radius:8px">
+<p style="margin:0 0 6px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:bold;color:#cfe3f3">Fecha</p>
+<p style="margin:0;font-size:15px;font-weight:bold;color:#ffffff">{{ $fecha }}</p></td></tr></table></td>
+</tr></table>
+
+@if($filas)
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;border:1px solid {{ $borde }};border-radius:8px;font-size:14px">
+@foreach($filas as $i => $f)<tr><td width="36%" style="padding:11px 16px;color:{{ $gris }};font-weight:bold;{{ $i?'border-top:1px solid '.$borde.';':'' }}">{{ $f[0] }}</td><td style="padding:11px 16px;color:{{ $cfg['texto'] }};word-break:break-word;{{ $i?'border-top:1px solid '.$borde.';':'' }}">{{ $f[1] }}</td></tr>@endforeach
+</table>
+@endif
+
+@if(in_array($kind,['contacto','postulacion'],true) && !empty($txt_mensaje))
+<p style="margin:0 0 6px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:bold;color:{{ $gris }}">Mensaje</p>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.75;white-space:pre-line">{{ $txt_mensaje }}</p>
+@endif
+@if($kind==='recuperacion')<p style="margin:0 0 18px;font-size:13px;line-height:1.7;color:{{ $gris }}">Si no solicitaste este cambio, puedes ignorar este mensaje. Tu contraseña seguirá igual.</p>@endif
+
+@if($action)
+<table role="presentation" class="e-btn" cellpadding="0" cellspacing="0" style="margin:6px 0 24px"><tr><td align="center" style="background:{{ $cfg['boton'] }};border-radius:6px"><a href="{{ $action }}" style="display:inline-block;padding:15px 28px;font-family:{{ $font }};font-size:14px;font-weight:bold;letter-spacing:.3px;color:{{ $cfg['texto_boton'] }};text-decoration:none">{{ $copy['boton'] }} &rarr;</a></td></tr></table>
+@endif
+@if($fallback)<p style="margin:0 0 20px;font-size:12px;line-height:1.7;color:{{ $gris }}">Si el botón no abre, copia este enlace en tu navegador:<br><a href="{{ $action }}" style="word-break:break-all;color:{{ $acento }}">{{ $action }}</a></p>@endif
+<p style="margin:0 0 30px;font-size:14px;line-height:1.6">{{ $cfg['despedida'] }}</p>
+</td></tr>
+
+{{-- Pie --}}
+<tr><td class="e-foot" style="padding:30px 36px;background:{{ $cfg['pie'] }};color:{{ $cfg['texto_pie'] }}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px"><tr>
+@foreach($enlaces as $l)<td class="e-col" style="padding:0 12px 0 0" valign="top"><a href="{{ url($l[1]) }}" style="color:{{ $cfg['texto_pie'] }};text-decoration:none;font-weight:bold">{{ $l[0] }}</a></td>@endforeach
+</tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px"><tr><td style="border-top:3px solid {{ $verde }};width:36px;font-size:0;line-height:0">&nbsp;</td><td></td></tr></table>
+<p style="margin:14px 0 6px;font-size:16px;font-weight:bold;color:{{ $cfg['texto_pie'] }}">{{ $cfg['empresa'] }}</p>
+@if(trim((string)$cfg['direccion'].$cfg['correo'].$cfg['telefono'])!=='')<p style="margin:0;font-size:12px;line-height:1.8;color:{{ $cfg['texto_pie'] }};opacity:.85">@if($cfg['direccion']){{ $cfg['direccion'] }}<br>@endif{{ $cfg['correo'] }}{{ $cfg['correo'] && $cfg['telefono'] ? ' · ' : '' }}{{ $cfg['telefono'] }}</p>@endif
+<p style="margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:11px;line-height:1.9"><a href="{{ url('/') }}" style="color:{{ $cfg['texto_pie'] }};text-decoration:none">{{ preg_replace('#^https?://#', '', url('/')) }}</a>@if($baja) &nbsp;·&nbsp; <a href="{{ $baja }}" style="color:{{ $cfg['texto_pie'] }}">Cancelar suscripción</a>@endif</p>
+<p style="margin:10px 0 0;font-size:10px;line-height:1.6;color:{{ $cfg['texto_pie'] }};opacity:.7">{{ $cfg['nota'] }}</p>
+</td></tr>
+</table></td></tr></table></body></html>

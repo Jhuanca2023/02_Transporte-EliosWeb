@@ -76,15 +76,36 @@ Route::get('/cms-preview/{slug}', fn (string $slug) => response((new \App\Suppor
 ]))->middleware('signed')->where('slug', 'inicio|nosotros|servicios|contacto|bolsa-trabajo')->name('elio.preview');
 
 Route::get('/robots.txt', fn () => response(
-    "User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /cms-preview\nSitemap: ".url('/sitemap.xml')."\n",
-    200, ['Content-Type' => 'text/plain; charset=UTF-8']
+    "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /cms-preview\nDisallow: /storage/\n\n"
+    ."Sitemap: ".\App\Support\ElioCms::abs('/sitemap.xml')."\n",
+    200, ['Content-Type' => 'text/plain; charset=UTF-8', 'Cache-Control' => 'public, max-age=3600']
 ));
 
+// Sitemap: solo páginas públicas que responden 200 (la bolsa entra solo si está activa),
+// con la fecha real de la última publicación de cada página.
 Route::get('/sitemap.xml', function () use ($elioPaginas) {
+    $slugs = ['/' => 'inicio', '/nosotros' => 'nosotros', '/servicios' => 'servicios', '/contacto' => 'contacto', '/bolsa-trabajo' => 'bolsa-trabajo'];
+    $paginas = \Illuminate\Support\Facades\DB::table('web_pagina')->get()->keyBy('slug');
+    $fecha = function (?object $p) {
+        if (! $p) return null;
+        $sec = \Illuminate\Support\Facades\DB::table('web_seccion')->where('id_pagina', $p->id_pagina)->max('publicado_at');
+        $f = max(array_filter([(string) $p->updated_at, (string) $sec]) ?: ['']);
+        return $f ? \Illuminate\Support\Carbon::parse($f)->toAtomString() : null;
+    };
+    $comun = $fecha($paginas->get('comun'));
+    $prioridad = ['inicio' => '1.0', 'servicios' => '0.9', 'nosotros' => '0.8', 'contacto' => '0.8', 'bolsa-trabajo' => '0.6'];
     $urls = collect(array_keys($elioPaginas))
-        ->map(fn ($u) => '  <url><loc>'.e(url($u)).'</loc></url>')->implode("\n");
+        ->filter(fn ($u) => $u !== '/bolsa-trabajo' || config('elio.bolsa_activa'))
+        ->map(function ($u) use ($slugs, $paginas, $fecha, $comun, $prioridad) {
+            $slug = $slugs[$u] ?? ltrim($u, '/');
+            $lastmod = max(array_filter([$fecha($paginas->get($slug)), $comun]) ?: ['']);
+            return '  <url><loc>'.e(\App\Support\ElioCms::abs($u)).'</loc>'
+                .($lastmod ? '<lastmod>'.$lastmod.'</lastmod>' : '')
+                .'<changefreq>'.($slug === 'bolsa-trabajo' ? 'weekly' : 'monthly').'</changefreq>'
+                .'<priority>'.($prioridad[$slug] ?? '0.5').'</priority></url>';
+        })->implode("\n");
     return response("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{$urls}\n</urlset>\n",
-        200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+        200, ['Content-Type' => 'application/xml; charset=UTF-8', 'Cache-Control' => 'public, max-age=3600']);
 });
 
 // ========= Es una ruta para el compilador de admin ==========================

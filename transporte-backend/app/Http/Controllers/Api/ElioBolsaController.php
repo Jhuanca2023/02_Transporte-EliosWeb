@@ -5,7 +5,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Support\ElioCms;
 use Illuminate\Http\Request;
+use App\Mail\ContactMessageMail;
+use App\Models\WebContactoMensaje;
+use App\Support\EmailTemplate;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -170,7 +175,7 @@ class ElioBolsaController extends Controller
             'mensaje'  => 'required|string|min:15|max:1500',
             'acepto'   => 'accepted',
         ]);
-        DB::table('web_contacto_mensaje')->insert([
+        $id = DB::table('web_contacto_mensaje')->insertGetId([
             'nombre'            => strip_tags($d['nombre']),
             'email'             => $d['correo'],
             'empresa'           => isset($d['empresa']) ? strip_tags($d['empresa']) : null,
@@ -188,8 +193,29 @@ class ElioBolsaController extends Controller
             'created_at'        => now(),
             'updated_at'        => now(),
         ]);
+        $this->avisarPorCorreo($id);
 
         return $this->ok(null, 'Mensaje recibido');
+    }
+
+    /**
+     * Aviso por correo al equipo comercial (MAIL_CONTACT_TO o el correo del CMS).
+     * Si el correo falla, el mensaje igual queda guardado y visible en el panel.
+     */
+    private function avisarPorCorreo(int $id): void
+    {
+        $destino = EmailTemplate::correoContacto();
+        if ($destino === '') {
+            Log::warning('Contacto web: no hay correo de destino configurado (MAIL_CONTACT_TO).', ['id' => $id]);
+
+            return;
+        }
+        try {
+            Mail::to($destino)->send(new ContactMessageMail(WebContactoMensaje::findOrFail($id)));
+            DB::table('web_contacto_mensaje')->where('id', $id)->update(['email_enviado' => 'S']);
+        } catch (\Throwable $e) {
+            Log::error('Contacto web: no se pudo enviar el correo.', ['id' => $id, 'error' => $e->getMessage()]);
+        }
     }
 
     /** POST /api/web/postulacion — form#form-postulacion de bolsa-trabajo.html (multipart) */

@@ -96,3 +96,7 @@ html.cms-solo .site-header.cms-solo__bloque { background: #0062a0; }
 }
 .cms-lapiz:hover { transform: scale(1.1); }
 .cms-lapiz.is-activo { box-shadow: 0 0 0 4px rgba(242, 183, 5, .35), 0 6px 14px -4px rgba(13, 44, 71, .45); }
+
+/* Campo vacío: en la web no se muestra; aquí queda un hueco punteado para poder volver a escribir */
+html body [data-cms-vacio] { display: inline-block !important; min-width: 64px; min-height: 1.1em; outline: 1px dashed rgba(0, 98, 160, 0.45); outline-offset: 2px; border-radius: 4px; background: none !important; border-color: transparent !important; }
+html body [data-cms-vacio]::before { content: none !important; }

@@ -70,9 +70,39 @@ class ElioCms
     /** HTML público (con caché hasta publicar). */
     public static function publico(string $slug): string
     {
-        $key = 'elio_cms_html_' . $slug . '_' . self::version() . '_' . date('Ymd') . (config('elio.bolsa_activa') ? '_b' : '');
+        $key = 'elio_cms_html_' . $slug . '_' . self::version() . '_' . date('Ymd') . (config('elio.bolsa_activa') ? '_b' : '')
+            . '_' . substr(md5(self::urlSitio()), 0, 8);
 
         return Cache::remember($key, now()->addDay(), fn () => (new self())->render($slug, false));
+    }
+
+    /**
+     * Dirección pública del sitio (sin barra final). ELIO_SITE_URL la fija
+     * (p. ej. https://www.dominio.pe); si no está, se usa el dominio de la visita.
+     * Así el canonical, Open Graph y el sitemap nunca apuntan a otro dominio.
+     */
+    public static function urlSitio(): string
+    {
+        $fija = trim((string) config('elio.url_sitio'));
+        if ($fija !== '') {
+            return rtrim($fija, '/');
+        }
+        $req = app()->bound('request') ? request() : null;
+        if ($req && $req->getHost()) {
+            return rtrim($req->getSchemeAndHttpHost(), '/');
+        }
+
+        return rtrim((string) config('app.url'), '/');
+    }
+
+    /** URL absoluta dentro del sitio público. */
+    public static function abs(string $ruta): string
+    {
+        if (preg_match('#^https?://#i', $ruta)) {
+            return $ruta;
+        }
+
+        return self::urlSitio() . '/' . ltrim($ruta, '/');
     }
 
     /** Invalida la caché del sitio público (al publicar o al cambiar convocatorias). */
@@ -542,6 +572,12 @@ class ElioCms
         foreach ($this->elementosDelAmbito($raiz) as $el) {
             if (($k = $el->getAttribute('data-cms-t')) !== '' && array_key_exists($k, $f) && is_string($f[$k])) {
                 $el->getAttribute('data-cms-k') === 'title' ? $this->ponerTitulo($el, $f[$k]) : $this->ponerTexto($el, $f[$k]);
+                // Campo vaciado en el panel: el elemento no ocupa espacio (ni puntos ni franjas)
+                if (trim($el->textContent) === '' && ! $el->getElementsByTagName('img')->length && ! $el->getElementsByTagName('svg')->length) {
+                    $el->setAttribute('data-cms-vacio', '');
+                } else {
+                    $el->removeAttribute('data-cms-vacio');
+                }
             }
             if (($k = $el->getAttribute('data-cms-href')) !== '' && isset($f[$k]) && is_string($f[$k])) {
                 $el->setAttribute('href', $f[$k]);
@@ -759,7 +795,7 @@ class ElioCms
             $description = (string) ($xp->query("//meta[@name='description']")->item(0)?->getAttribute('content') ?? '');
             $image = (string) ($xp->query("//meta[@property='og:image']")->item(0)?->getAttribute('content') ?? '');
             if ($image !== '' && ! preg_match('#^https?://#i', $image)) {
-                $image = url(ltrim($image, '/'));
+                $image = self::abs($image);
                 $this->meta($xp, "//meta[@property='og:image']", $image);
             }
             $putMeta('name', 'twitter:card', 'summary_large_image');
@@ -767,7 +803,7 @@ class ElioCms
             $putMeta('name', 'twitter:description', $description);
             $putMeta('name', 'twitter:image', $image);
 
-            $canonical = $slug === 'inicio' ? url('/') : url('/' . $slug);
+            $canonical = self::abs($slug === 'inicio' ? '/' : '/' . $slug);
             $link = $xp->query("//link[@rel='canonical']")->item(0);
             if (! $link instanceof DOMElement) {
                 $link = $dom->createElement('link');
@@ -775,6 +811,10 @@ class ElioCms
                 $head->appendChild($link);
             }
             $link->setAttribute('href', $canonical);
+
+            if (! $preview) {
+                $this->seoCompleto($dom, $xp, $head, $putMeta, $slug, $pagina, $canonical, $title, $description, $image);
+            }
 
             // Datos estructurados solo cuando el cliente ya reemplazó los datos demo.
             if (! $preview && Schema::hasTable('web_empresa')) {
@@ -788,18 +828,18 @@ class ElioCms
                         ? DB::table('web_empresa_red')->where('Activo', 'S')->where('visible', 'S')->whereNotNull('url')->pluck('url')->filter()->values()->all()
                         : [];
                     $graph = [[
-                        '@type' => 'Organization', '@id' => url('/#organization'), 'name' => $nombre,
-                        'legalName' => $empresa->razon_social ?: $nombre, 'url' => url('/'),
+                        '@type' => 'Organization', '@id' => self::abs('/#organization'), 'name' => $nombre,
+                        'legalName' => $empresa->razon_social ?: $nombre, 'url' => self::abs('/'),
                         'taxID' => $empresa->ruc ?: null, 'logo' => $empresa->logo
-                            ? (preg_match('#^https?://#i', $empresa->logo) ? $empresa->logo : url(ltrim($empresa->logo, '/')))
+                            ? (preg_match('#^https?://#i', $empresa->logo) ? $empresa->logo : self::abs($empresa->logo))
                             : null,
                         'sameAs' => $sameAs ?: null,
                     ]];
                     foreach ($sedes as $sede) {
                         $graph[] = [
-                            '@type' => 'LocalBusiness', 'name' => $nombre, 'parentOrganization' => ['@id' => url('/#organization')],
+                            '@type' => 'LocalBusiness', 'name' => $nombre, 'parentOrganization' => ['@id' => self::abs('/#organization')],
                             'telephone' => $sede->telefono ?: ($empresa->telefono_principal ?: null),
-                            'email' => $sede->correo ?: null, 'url' => url('/contacto'),
+                            'email' => $sede->correo ?: null, 'url' => self::abs('/contacto'),
                             'address' => ['@type' => 'PostalAddress', 'streetAddress' => $sede->direccion ?: null,
                                 'addressLocality' => $sede->ciudad ?: null, 'addressCountry' => 'PE'],
                         ];
@@ -818,11 +858,11 @@ class ElioCms
         // Formularios reales
         $f = $xp->query("//form[@id='form-contacto']")->item(0);
         if ($f instanceof DOMElement) {
-            $f->setAttribute('data-endpoint', $preview ? '' : url('/api/web/cotizacion'));
+            $f->setAttribute('data-endpoint', $preview ? '' : '/api/web/cotizacion');
         }
         $f = $xp->query("//form[@id='form-postulacion']")->item(0);
         if ($f instanceof DOMElement) {
-            $f->setAttribute('data-endpoint', $preview ? '' : url('/api/web/postulacion'));
+            $f->setAttribute('data-endpoint', $preview ? '' : '/api/web/postulacion');
         }
 
         // Convocatorias desde la BD (reemplaza assets/data/puestos.js)
@@ -930,5 +970,141 @@ class ElioCms
                 'requisitos' => array_values(array_filter((array) json_decode($c->requisitos ?: '[]', true), 'is_string')),
                 'ejemplo'    => $c->es_ejemplo === 'S',
             ])->all();
+    }
+
+    /**
+     * Metadatos para buscadores y redes (solo web pública): Open Graph completo,
+     * robots, verificación de Search Console/Bing y datos estructurados
+     * (WebSite, Organization, WebPage, BreadcrumbList, Service, JobPosting).
+     * Solo usa datos que ya están visibles en el sitio; nada inventado.
+     */
+    private function seoCompleto(DOMDocument $dom, DOMXPath $xp, DOMElement $head, callable $putMeta, string $slug, ?object $pagina,
+        string $canonical, string $title, string $description, string $image): void
+    {
+        $sitio = 'Transportes Elio S.A.C.';
+        $base = self::urlSitio();
+
+        $putMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+        $putMeta('property', 'og:url', $canonical);
+        $putMeta('property', 'og:type', 'website');
+        $putMeta('property', 'og:locale', 'es_PE');
+        $putMeta('property', 'og:site_name', $sitio);
+        if ($image !== '') {
+            $putMeta('property', 'og:image:alt', $title);
+            $putMeta('name', 'twitter:image:alt', $title);
+            $ruta = public_path(ltrim((string) parse_url($image, PHP_URL_PATH), '/'));
+            if (is_file($ruta) && ($dim = @getimagesize($ruta))) {
+                $putMeta('property', 'og:image:width', (string) $dim[0]);
+                $putMeta('property', 'og:image:height', (string) $dim[1]);
+                $putMeta('property', 'og:image:type', (string) $dim['mime']);
+            }
+        }
+        $putMeta('name', 'google-site-verification', trim((string) config('elio.verificacion_google')));
+        $putMeta('name', 'msvalidate.01', trim((string) config('elio.verificacion_bing')));
+
+        // ¿Ya hay datos reales de la empresa? Entonces la Organization completa la emite el bloque de web_empresa.
+        $empresaReal = false;
+        if (Schema::hasTable('web_empresa')) {
+            $e = DB::table('web_empresa')->first();
+            $empresaReal = $e && ($e->es_demo ?? 'S') !== 'S' && trim((string) ($e->nombre_comercial ?? $e->razon_social ?? '')) !== '';
+        }
+
+        $org = ['@id' => $base . '/#organization'];
+        $graph = [[
+            '@type' => 'WebSite', '@id' => $base . '/#website', 'url' => $base . '/', 'name' => $sitio,
+            'inLanguage' => 'es-PE', 'publisher' => $org,
+        ]];
+        if (! $empresaReal) {
+            $logo = 'assets/images/brand/elio-logo-oficial-color.png';
+            $dimLogo = @getimagesize(public_path($logo)) ?: [null, null];
+            $graph[] = [
+                '@type' => 'Organization', '@id' => $base . '/#organization', 'name' => $sitio, 'url' => $base . '/',
+                'logo' => ['@type' => 'ImageObject', 'url' => self::abs($logo), 'width' => $dimLogo[0], 'height' => $dimLogo[1]],
+            ];
+        }
+
+        $nombrePagina = $pagina->nombre ?? ucfirst(str_replace('-', ' ', $slug));
+        $migas = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => $base . '/']];
+        if ($slug !== 'inicio') {
+            $migas[] = ['@type' => 'ListItem', 'position' => 2, 'name' => $nombrePagina, 'item' => $canonical];
+        }
+        $webPage = [
+            '@type' => $slug === 'contacto' ? 'ContactPage' : ($slug === 'nosotros' ? 'AboutPage' : 'WebPage'),
+            '@id' => $canonical . '#webpage', 'url' => $canonical, 'name' => $title, 'description' => $description ?: null,
+            'inLanguage' => 'es-PE', 'isPartOf' => ['@id' => $base . '/#website'], 'about' => $org,
+            'breadcrumb' => ['@id' => $canonical . '#breadcrumb'],
+        ];
+        if ($image !== '') {
+            $webPage['primaryImageOfPage'] = ['@type' => 'ImageObject', 'url' => $image];
+        }
+        $graph[] = $webPage;
+        $graph[] = ['@type' => 'BreadcrumbList', '@id' => $canonical . '#breadcrumb', 'itemListElement' => $migas];
+
+        // Servicios: los tres que muestra la página (nombre y ancla reales)
+        if ($slug === 'servicios' || $slug === 'inicio') {
+            foreach ([
+                ['Transporte de combustibles líquidos', 'combustibles'],
+                ['Transporte de carga en general', 'carga-general'],
+                ['Camioneta de escolta', 'escolta'],
+            ] as [$nombre, $ancla]) {
+                $graph[] = [
+                    '@type' => 'Service', 'name' => $nombre, 'serviceType' => $nombre,
+                    'url' => $base . '/servicios#' . $ancla, 'provider' => $org,
+                    'areaServed' => ['@type' => 'Country', 'name' => 'Perú'],
+                ];
+            }
+        }
+
+        // Ofertas de empleo reales (las de ejemplo no se marcan): aparecen en Google Empleos
+        if ($slug === 'bolsa-trabajo' && config('elio.bolsa_activa')) {
+            $tipos = ['tiempo completo' => 'FULL_TIME', 'medio tiempo' => 'PART_TIME', 'por proyecto' => 'CONTRACTOR', 'prácticas' => 'INTERN', 'practicas' => 'INTERN'];
+            foreach (self::convocatoriasPublicas() as $c) {
+                if ($c['ejemplo'] || $c['publicado'] === '') {
+                    continue;
+                }
+                $desc = '<p>' . e($c['resumen']) . '</p>';
+                if ($c['requisitos']) {
+                    $desc .= '<p>Requisitos:</p><ul>' . implode('', array_map(fn ($r) => '<li>' . e($r) . '</li>', $c['requisitos'])) . '</ul>';
+                }
+                $job = [
+                    '@type' => 'JobPosting', 'title' => $c['titulo'], 'description' => $desc,
+                    'datePosted' => $c['publicado'], 'directApply' => true,
+                    'url' => $canonical . '#convocatorias',
+                    'identifier' => ['@type' => 'PropertyValue', 'name' => $sitio, 'value' => $c['id']],
+                    'hiringOrganization' => ['@type' => 'Organization', 'name' => $sitio, 'sameAs' => $base . '/',
+                        'logo' => self::abs('assets/images/brand/elio-logo-oficial-color.png')],
+                    'jobLocation' => ['@type' => 'Place', 'address' => ['@type' => 'PostalAddress',
+                        'addressLocality' => $c['ciudad'] ?: null, 'addressRegion' => $c['ciudad'] ?: null, 'addressCountry' => 'PE']],
+                ];
+                if ($c['cierre'] !== '') {
+                    $job['validThrough'] = $c['cierre'] . 'T23:59:59-05:00';
+                }
+                $tipo = $tipos[mb_strtolower(trim($c['modalidad']))] ?? null;
+                if ($tipo) {
+                    $job['employmentType'] = $tipo;
+                }
+                if ($c['area']) {
+                    $job['occupationalCategory'] = $c['area'];
+                }
+                $graph[] = $job;
+            }
+        }
+
+        $limpio = function ($v) use (&$limpio) {
+            if (! is_array($v)) {
+                return $v;
+            }
+            $v = array_map($limpio, $v);
+
+            return array_filter($v, fn ($x) => $x !== null && $x !== [] && $x !== '');
+        };
+        $json = json_encode(['@context' => 'https://schema.org', '@graph' => $limpio($graph)],
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        if ($json) {
+            $script = $dom->createElement('script');
+            $script->setAttribute('type', 'application/ld+json');
+            $script->appendChild($dom->createTextNode($json));
+            $head->appendChild($script);
+        }
     }
 }

@@ -115,6 +115,11 @@ const MetadatosPaginaListPage = ({
       <Typography sx={{ fontSize: "0.74rem", fontWeight: 700, color: "#475569", fontFamily: "monospace" }}>
         {e.data.nombre_pagina}
       </Typography>
+      {e.data.nombre && (
+        <Typography sx={{ fontSize: "0.74rem", fontWeight: 600, color: "#0f172a", fontFamily: "inherit" }}>
+          {e.data.nombre}
+        </Typography>
+      )}
     </Box>
   );
 
@@ -159,12 +164,12 @@ const MetadatosPaginaListPage = ({
                   Metadatos de Página
                 </Typography>
                 <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.65)" }}>
-                  SEO · Títulos y descripciones para cada página del sitio web
+                  SEO · Título y descripción que muestra Google para cada página del sitio
                 </Typography>
               </Box>
             </Stack>
 
-            {props.accessButton?.crear && (
+            {false && props.accessButton?.crear && (
               <Tooltip title="Nueva página (metadatos)" placement="left">
                 <IconButton onClick={props.nuevoRegistro} sx={{
                   bgcolor: "rgba(255,255,255,0.15)",
@@ -264,13 +269,6 @@ const MetadatosPaginaListPage = ({
           color="#16a34a"
           onClick={onTabChange ? () => onTabChange(0) : undefined}
         />
-        <StatCard
-          icon={<VisibilityOffIcon />}
-          label="Inactivas"
-          value={stats.inactivos}
-          color="#dc2626"
-          onClick={onTabChange ? () => onTabChange(1) : undefined}
-        />
       </Stack>
 
       {/* ── DataGrid ── */}
@@ -322,7 +320,7 @@ const MetadatosPaginaListPage = ({
             )}
           />
 
-          <Column dataField="nombre_pagina" caption="Slug / Clave"        width={200} cellRender={cellSlug}   />
+          <Column dataField="nombre_pagina" caption="Página"        width={200} cellRender={cellSlug}   />
           <Column dataField="titulo_pagina" caption="Título y descripción"            cellRender={cellTitulo} />
           <Column dataField="activo"        caption="Estado" width={110}  alignment="center" cellRender={cellEstado} />
 
@@ -338,11 +336,6 @@ const MetadatosPaginaListPage = ({
 
           <Column type="buttons" caption="Acciones" width={90} alignment="center" fixedPosition="right">
             <ColumnButton icon="edit"  hint="Editar metadatos"             onClick={editarRegistro}  visible={props.accessButton?.editar}   />
-            {vista === "activos" ? (
-              <ColumnButton icon="close" hint="Desactivar (no se elimina)" onClick={desactivarClick} visible={props.accessButton?.eliminar} />
-            ) : (
-              <ColumnButton icon="undo"  hint="Restaurar registro"         onClick={restaurarClick}  visible={props.accessButton?.editar}   />
-            )}
           </Column>
         </DataGrid>
       </Paper>
