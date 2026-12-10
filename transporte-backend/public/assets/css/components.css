@@ -28,13 +28,11 @@
 }
 .chip svg { width: 16px; height: 16px; color: var(--accent); }
 
-.pending {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
-  padding: 3px 8px; border-radius: var(--radius-xs);
-  background: rgba(242, 183, 5, 0.14); color: var(--amber-700); border: 1px dashed rgba(242, 183, 5, 0.7);
-}
-.on-blue .pending { color: #ffe08a; background: rgba(242, 183, 5, 0.16); }
+/* Dato complementario editable (antes etiqueta amarilla "Por confirmar"): texto simple.
+   Si se deja vacío en el panel, no ocupa espacio. */
+.pending { display: inline; font: inherit; font-size: 0.92em; color: var(--text-muted); background: none; border: 0; padding: 0; letter-spacing: 0; text-transform: none; }
+.pending:empty { display: none; }
+.on-blue .pending { color: inherit; opacity: 0.85; }
 
 /* ---------- Botones ---------- */
 .btn {
@@ -493,9 +491,9 @@
 .cert__code small { display: block; font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500; color: var(--blue-500); letter-spacing: 0.08em; margin-top: 6px; }
 .cert__status {
   display: inline-flex; align-items: center; gap: 8px; padding: 0 var(--space-2) var(--space-2);
-  font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber-700);
+  font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);
 }
-.cert__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber-400); box-shadow: 0 0 0 4px rgba(242, 183, 5, 0.22); }
+.cert__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue-300, #7fb2d6); box-shadow: 0 0 0 4px rgba(0, 98, 160, 0.14); }
 .cert[data-status="vigente"] .cert__status { color: var(--green-600); }
 .cert[data-status="vigente"] .cert__status::before { background: var(--green-600); box-shadow: 0 0 0 4px rgba(46, 138, 18, 0.18); }
 @media (hover: hover) and (pointer: fine) {
@@ -631,7 +629,31 @@ html.js-anim .zoom-hover:has(img[data-zoom]) img { transition: none; }
 .field__hint [data-char-count] { font-variant-numeric: tabular-nums; }
 .check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--fs-sm); color: var(--text-muted); cursor: pointer; }
 .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--blue-500); flex: none; }
-.field--check.is-invalid .check input { outline: 2px solid var(--red-600); outline-offset: 2px; }
+/* Casilla de autorización: texto normal y casilla propia (sin bordes verdes de validación) */
+.field label.check {
+  font-family: var(--font-body, inherit); font-size: var(--fs-sm); letter-spacing: 0; text-transform: none;
+  line-height: 1.6; color: var(--text-muted); gap: 12px; align-items: flex-start; user-select: none;
+}
+.field .check input[type="checkbox"] {
+  position: relative; width: 22px; height: 22px; min-width: 22px; padding: 0; margin: 1px 0 0;
+  background: var(--white); border: 1.5px solid #9fb3c4; border-radius: 6px; box-shadow: none; cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+}
+.field .check input[type="checkbox"]::after {
+  content: ""; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 15px no-repeat;
+  opacity: 0; transform: scale(0.6); transition: opacity 160ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.field .check input[type="checkbox"]:hover { border-color: var(--blue-500); background: var(--white); }
+.field .check input[type="checkbox"]:active { transform: scale(0.94); }
+.field .check input[type="checkbox"]:focus { outline: none; box-shadow: none; background: var(--white); }
+.field .check input[type="checkbox"]:focus-visible { box-shadow: 0 0 0 4px rgba(0, 98, 160, 0.18); border-color: var(--blue-500); }
+.field .check input[type="checkbox"]:checked { background: var(--blue-500); border-color: var(--blue-500); }
+.field .check input[type="checkbox"]:checked::after { opacity: 1; transform: scale(1); }
+.field.is-valid .check input[type="checkbox"] { border-color: var(--blue-500); }
+.field.is-valid .check input[type="checkbox"]:not(:checked) { border-color: #9fb3c4; }
+.field--check.is-invalid .check input[type="checkbox"] { outline: none; border-color: var(--red-600); box-shadow: 0 0 0 4px rgba(201, 41, 42, 0.1); background: var(--white); }
+.field .check:hover input[type="checkbox"]:not(:checked) { border-color: var(--blue-500); }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); margin-top: var(--space-2); }
@@ -794,3 +816,18 @@ html.js-anim .zoom-hover:has(img[data-zoom]) img { transition: none; }
   .hero-pill small { display: none; }
   .hero-pill__icon { width: 36px; height: 36px; }
 }
+
+/* "Ver más" en listas largas (certificaciones) */
+.cert-grid:not(.is-abierta) > .is-extra { display: none; }
+.ver-mas { display: flex; justify-content: center; margin-top: var(--space-6); }
+.ver-mas__btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px;
+  font: 600 var(--fs-sm)/1 var(--font-body); color: var(--blue-500); background: var(--white);
+  border: 1.5px solid var(--blue-500); cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 140ms ease;
+}
+.ver-mas__btn::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 200ms ease; }
+.ver-mas__btn[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.ver-mas__btn:hover { background: var(--blue-500); color: var(--white); }
+.ver-mas__btn:active { transform: scale(0.97); }
+.ver-mas__btn:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(0, 98, 160, 0.2); }

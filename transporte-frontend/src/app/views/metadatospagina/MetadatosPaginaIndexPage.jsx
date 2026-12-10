@@ -225,7 +225,6 @@ const MetadatosPaginaIndexPage = ({ setLoading, ...props }) => {
           metadatos={metadatos}
           vista={vistaLista}
           tabValue={tabLista}
-          onTabChange={handleTabChange}
           countsMap={countsMap}
           editarRegistro={editarRegistro}
           nuevoRegistro={nuevoRegistro}

@@ -13,7 +13,24 @@ use Illuminate\Support\Facades\Schema;
  */
 class EmailTemplate
 {
+    /**
+     * Plantillas que se editan en el panel: solo las que el sitio usa hoy.
+     * Postulación aparece cuando la bolsa de trabajo está activa.
+     * Recuperar contraseña y verificación siguen funcionando con su texto
+     * por defecto (ver todas()), pero no se muestran en el editor.
+     */
     public static function catalog(): array
+    {
+        $editables = ['contacto'];
+        if (config('elio.bolsa_activa')) {
+            $editables[] = 'postulacion';
+        }
+
+        return array_intersect_key(self::todas(), array_flip($editables));
+    }
+
+    /** Todas las plantillas que el sistema puede enviar. */
+    public static function todas(): array
     {
         return [
             'contacto' => ['nombre' => 'Mensaje de contacto', 'titulo' => 'Nueva solicitud desde la web', 'intro' => '{{nombre}} escribió desde la web sobre: {{asunto}}.', 'boton' => 'Responder por correo'],
@@ -27,21 +44,22 @@ class EmailTemplate
     {
         return [
             'empresa' => 'Transportes Elio',
-            'logo_path' => 'assets/images/brand/elio-logo-oficial-color.png',
-            'banner_path' => null,
-            'logo_width' => 170,
+            'logo_path' => 'assets/images/brand/elio-logo-oficial-blanco.png',
+            'banner_path' => 'assets/images/email/banner-cisternas-elio.jpg',
+            'logo_width' => 150,
             'alineacion' => 'left',
             'ancho' => 640,
             'radio' => 10,
-            'fondo' => '#f2f5f8',
-            'cabecera' => '#ffffff',
-            'pie' => '#0b3b5c',
+            'fondo' => '#eef2f6',
+            'cabecera' => '#0062a0',
+            'pie' => '#0d2c47',
+            'detalle' => '#4fae1f',
             'acento' => '#0062a0',
             'texto' => '#1d2a36',
             'texto_pie' => '#ffffff',
             'boton' => '#0062a0',
             'texto_boton' => '#ffffff',
-            'banner_activo' => false,
+            'banner_activo' => true,
             'banner_titulo' => '',
             'banner_texto' => '',
             'direccion' => '',
@@ -86,6 +104,41 @@ class EmailTemplate
         }
 
         return $config;
+    }
+
+    /** ¿Color claro? (para elegir el texto o el logo que contrasta) */
+    public static function esClaro(?string $hex): bool
+    {
+        $h = ltrim((string) $hex, '#');
+        if (strlen($h) === 3) {
+            $h = $h[0] . $h[0] . $h[1] . $h[1] . $h[2] . $h[2];
+        }
+        if (! preg_match('/^[0-9a-f]{6}$/i', $h)) {
+            return true;
+        }
+        [$r, $g, $b] = array_map('hexdec', str_split($h, 2));
+
+        return (0.299 * $r + 0.587 * $g + 0.114 * $b) > 160;
+    }
+
+    /**
+     * Logo que se ve sobre el color de cabecera: con el logo oficial blanco y una
+     * cabecera clara se usa la versión a color (y al revés).
+     */
+    public static function logoParaCabecera(array $cfg): ?string
+    {
+        $logo = $cfg['logo_path'] ?? null;
+        $blanco = 'assets/images/brand/elio-logo-oficial-blanco.png';
+        $color = 'assets/images/brand/elio-logo-oficial-color.png';
+        $claro = self::esClaro($cfg['cabecera'] ?? '#ffffff');
+        if ($logo === $blanco && $claro) {
+            return $color;
+        }
+        if ($logo === $color && ! $claro) {
+            return $blanco;
+        }
+
+        return $logo;
     }
 
     /** Correo comercial: primero web_empresa (CMS), luego MAIL_CONTACT_TO del servidor. */

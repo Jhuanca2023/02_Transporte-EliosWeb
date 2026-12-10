@@ -32,7 +32,7 @@ const PageWrap = styled(Box)(() => ({
 }));
 
 const HeaderCard = styled(Box)(() => ({
-  background: "linear-gradient(135deg, #121a36 0%, #1f2a52 100%)",
+  background: "linear-gradient(135deg, #0d2c47 0%, #0062a0 100%)",
   borderRadius: "16px",
   padding: "20px 28px",
   marginBottom: "24px",
@@ -47,7 +47,7 @@ const HeaderCard = styled(Box)(() => ({
 const TableWrap = styled(Paper)(() => ({
   borderRadius: "16px",
   overflow: "hidden",
-  border: "1px solid rgba(231,182,105,0.15)",
+  border: "1px solid rgba(0,98,160,0.15)",
   boxShadow: "0 4px 24px rgba(18,26,54,0.08)",
 }));
 
@@ -55,7 +55,7 @@ const THead = styled(Box)(() => ({
   display: "grid",
   gridTemplateColumns: "160px 1fr 140px 1fr 120px 96px",
   background: "linear-gradient(135deg, #f8fafc, #eef1f7)",
-  borderBottom: "2px solid rgba(231,182,105,0.2)",
+  borderBottom: "2px solid rgba(0,98,160,0.16)",
   padding: "0 12px",
 }));
 
@@ -63,7 +63,7 @@ const THeadCell = styled(Typography)(() => ({
   padding: "14px 12px",
   fontSize: "0.67rem",
   fontWeight: 800,
-  color: "#1f2a52",
+  color: "#0062a0",
   textTransform: "uppercase",
   letterSpacing: "0.8px",
 }));
@@ -72,12 +72,12 @@ const TRow = styled(Box)(({ selected }) => ({
   display: "grid",
   gridTemplateColumns: "160px 1fr 140px 1fr 120px 96px",
   padding: "0 12px",
-  borderBottom: "1px solid rgba(231,182,105,0.1)",
+  borderBottom: "1px solid rgba(0,98,160,0.08)",
   transition: "background-color 0.15s",
-  backgroundColor: selected ? "rgba(231,182,105,0.06)" : "#fff",
+  backgroundColor: selected ? "rgba(0,98,160,0.06)" : "#fff",
   cursor: "pointer",
   "&:hover": {
-    backgroundColor: "rgba(231,182,105,0.07)",
+    backgroundColor: "rgba(0,98,160,0.07)",
   },
   "&:last-child": { borderBottom: "none" },
 }));
@@ -90,11 +90,14 @@ const TCell = styled(Box)(() => ({
 }));
 
 // ─── Iniciales del avatar ─────────────────────────────────────────────────────
-const initials = (nombre = "", apellido = "") =>
-  `${nombre.charAt(0)}${apellido.charAt(0)}`.toUpperCase() || "??";
+const initials = (nombre, apellido) => {
+  const partes = `${nombre ?? ""} ${apellido ?? ""}`.trim().split(/\s+/).filter(Boolean);
+  return partes.slice(0, 2).map((p) => p.charAt(0)).join("").toUpperCase() || "?";
+};
 
-const avatarColor = (str = "") => {
-  const colors = ["#121a36", "#b8893f", "#1f2a52", "#9a7132", "#34406b", "#7a5a2a"];
+const avatarColor = (valor) => {
+  const str = String(valor ?? "");
+  const colors = ["#0062a0", "#0d2c47", "#3d8a1a", "#00507f", "#5d7183", "#1d4f75"];
   let h = 0;
   for (let i = 0; i < str.length; i++) h = str.charCodeAt(i) + ((h << 5) - h);
   return colors[Math.abs(h) % colors.length];
@@ -110,7 +113,7 @@ const fmtFecha = (str) => {
 const SkeletonRows = () =>
   Array.from({ length: 5 }).map((_, i) => (
     <Box key={i} sx={{ display: "grid", gridTemplateColumns: "160px 1fr 140px 1fr 120px 96px",
-      px: 1.5, py: 1.2, borderBottom: "1px solid rgba(231,182,105,0.1)" }}>
+      px: 1.5, py: 1.2, borderBottom: "1px solid rgba(0,98,160,0.08)" }}>
       {[120, 160, 100, 140, 80, 56].map((w, j) => (
         <Box key={j} sx={{ px: 1, display: "flex", alignItems: "center" }}>
           <Skeleton variant="rounded" width={w} height={j === 1 ? 32 : 20} sx={{ borderRadius: "6px" }} />
@@ -145,7 +148,7 @@ function DetailPanel({ open, panelLeft, detail, onClose }) {
         background: "linear-gradient(135deg,rgba(18,26,54,0.95),rgba(31,42,82,0.95))",
         display: "flex", alignItems: "flex-start", gap: 1.5,
         position: "sticky", top: 0, zIndex: 10,
-        borderBottom: "1px solid rgba(231,182,105,0.2)",
+        borderBottom: "1px solid rgba(0,98,160,0.16)",
       }}>
         <Avatar sx={{ bgcolor: bg, width: 42, height: 42, fontSize: "0.95rem", fontWeight: 700, flexShrink: 0 }}>
           {initials(detail.nombre, detail.apellido)}
@@ -158,7 +161,7 @@ function DetailPanel({ open, panelLeft, detail, onClose }) {
             Mensaje recibido
           </Typography>
         </Box>
-        <IconButton size="small" onClick={onClose} sx={{ color: "#94a3b8", "&:hover": { color: "#b8893f" } }}>
+        <IconButton size="small" onClick={onClose} sx={{ color: "#94a3b8", "&:hover": { color: "#0062a0" } }}>
           <CloseIcon fontSize="small" />
         </IconButton>
       </Box>
@@ -168,11 +171,11 @@ function DetailPanel({ open, panelLeft, detail, onClose }) {
 
         {/* Info cards */}
         {[
-          { icon: <EmailIcon sx={{ fontSize: 14 }} />, label: "Email", value: detail.email, color: "#b8893f" },
-          { icon: <PhoneIcon sx={{ fontSize: 14 }} />, label: "Teléfono", value: detail.telefono, color: "#b8893f" },
-          { icon: <CategoryIcon sx={{ fontSize: 14 }} />, label: "Producto de interés", value: detail.producto_interes || detail.asunto, color: "#9a7132" },
-          { icon: <CalendarTodayIcon sx={{ fontSize: 14 }} />, label: "Mensaje recibido", value: fmtFecha(detail.created_at), color: "#1f2a52" },
-          { icon: <CalendarTodayIcon sx={{ fontSize: 14 }} />, label: "Fecha de entrega solicitada", value: detail.fecha_mensaje ? new Date(`${detail.fecha_mensaje.slice(0, 10)}T12:00:00`).toLocaleDateString("es-PE") : null, color: "#1f2a52" },
+          { icon: <EmailIcon sx={{ fontSize: 14 }} />, label: "Email", value: detail.email, color: "#0062a0" },
+          { icon: <PhoneIcon sx={{ fontSize: 14 }} />, label: "Teléfono", value: detail.telefono, color: "#0062a0" },
+          { icon: <CategoryIcon sx={{ fontSize: 14 }} />, label: "Asunto", value: detail.asunto || detail.producto_interes, color: "#00507f" },
+          { icon: <CalendarTodayIcon sx={{ fontSize: 14 }} />, label: "Mensaje recibido", value: fmtFecha(detail.created_at), color: "#0062a0" },
+          { icon: <CalendarTodayIcon sx={{ fontSize: 14 }} />, label: "Fecha de entrega solicitada", value: detail.fecha_mensaje ? new Date(`${detail.fecha_mensaje.slice(0, 10)}T12:00:00`).toLocaleDateString("es-PE") : null, color: "#0062a0" },
         ].map((item, i) => (
           item.value ? (
             <Box key={i} sx={{
@@ -207,7 +210,7 @@ function DetailPanel({ open, panelLeft, detail, onClose }) {
         {detail.mensaje && (
           <>
             <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", my: 2 }} />
-            <Typography sx={{ fontSize: "0.6rem", fontWeight: 800, color: "#b8893f",
+            <Typography sx={{ fontSize: "0.6rem", fontWeight: 800, color: "#0062a0",
               textTransform: "uppercase", letterSpacing: 1, mb: 1 }}>
               Mensaje
             </Typography>
@@ -348,9 +351,9 @@ export default function ContactoMensajesIndexPage() {
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             <Box sx={{
               width: 46, height: 46, borderRadius: "12px",
-              background: "linear-gradient(135deg,#7ccf3a,#b8893f)",
+              background: "linear-gradient(135deg,#4fae1f,#0062a0)",
               display: "flex", alignItems: "center", justifyContent: "center",
-              boxShadow: "0 4px 14px rgba(231,182,105,0.4)",
+              boxShadow: "0 4px 14px rgba(0,98,160,0.4)",
             }}>
               <MessageIcon sx={{ color: "#fff", fontSize: 22 }} />
             </Box>
@@ -371,8 +374,8 @@ export default function ContactoMensajesIndexPage() {
             <Chip
               label={`${rows.length} mensaje${rows.length !== 1 ? "s" : ""}`}
               size="small"
-              sx={{ bgcolor: "rgba(231,182,105,0.25)", color: "#f3d9a8",
-                fontWeight: 700, fontSize: "0.72rem", border: "1px solid rgba(231,182,105,0.35)" }}
+              sx={{ bgcolor: "rgba(0,98,160,0.25)", color: "#ffffff",
+                fontWeight: 700, fontSize: "0.72rem", border: "1px solid rgba(0,98,160,0.35)" }}
             />
           </Box>
         </HeaderCard>
@@ -424,7 +427,7 @@ export default function ContactoMensajesIndexPage() {
                   {/* Fecha */}
                   <TCell>
                     <Box sx={{ display: "flex", flexDirection: "column", gap: 0.2 }}>
-                      <Typography sx={{ fontSize: "0.78rem", fontWeight: 600, color: "#121a36", lineHeight: 1.2 }}>
+                      <Typography sx={{ fontSize: "0.78rem", fontWeight: 600, color: "#0d2c47", lineHeight: 1.2 }}>
                         {r.created_at ? new Date(r.created_at).toLocaleDateString("es-PE", { day: "2-digit", month: "short" }) : "—"}
                       </Typography>
                       <Typography sx={{ fontSize: "0.66rem", color: "#94a3b8" }}>
@@ -440,7 +443,7 @@ export default function ContactoMensajesIndexPage() {
                       {initials(r.nombre, r.apellido)}
                     </Avatar>
                     <Box minWidth={0}>
-                      <Typography sx={{ fontSize: "0.82rem", fontWeight: 700, color: "#121a36",
+                      <Typography sx={{ fontSize: "0.82rem", fontWeight: 700, color: "#0d2c47",
                         whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {r.nombre} {r.apellido}
                       </Typography>
@@ -481,10 +484,10 @@ export default function ContactoMensajesIndexPage() {
                         size="small"
                         sx={{
                           maxWidth: 200,
-                          bgcolor: "rgba(231,182,105,0.1)", color: "#9a7132",
-                          border: "1px solid rgba(231,182,105,0.25)",
+                          bgcolor: "rgba(0,98,160,0.08)", color: "#00507f",
+                          border: "1px solid rgba(0,98,160,0.25)",
                           fontWeight: 600, fontSize: "0.7rem",
-                          "& .MuiChip-icon": { color: "#b8893f" },
+                          "& .MuiChip-icon": { color: "#0062a0" },
                           "& .MuiChip-label": { overflow: "hidden", textOverflow: "ellipsis" },
                         }}
                       />
@@ -522,10 +525,10 @@ export default function ContactoMensajesIndexPage() {
                         onClick={(e) => { e.stopPropagation(); openDetail(r); }}
                         sx={{
                           width: 32, height: 32,
-                          bgcolor: isSelected ? "rgba(231,182,105,0.15)" : "rgba(231,182,105,0.08)",
-                          border: "1px solid rgba(231,182,105,0.2)",
-                          color: "#b8893f",
-                          "&:hover": { bgcolor: "rgba(231,182,105,0.2)", borderColor: "#b8893f" },
+                          bgcolor: isSelected ? "rgba(0,98,160,0.15)" : "rgba(0,98,160,0.08)",
+                          border: "1px solid rgba(0,98,160,0.16)",
+                          color: "#0062a0",
+                          "&:hover": { bgcolor: "rgba(0,98,160,0.16)", borderColor: "#0062a0" },
                         }}
                       >
                         <VisibilityIcon sx={{ fontSize: 15 }} />
