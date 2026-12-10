@@ -1,1 +1,0 @@
-import{z as o,n as t}from"./index-Ax0cx9eX.js";const s=o([t.jsx("path",{d:"m12 2-5.5 9h11z"},"0"),t.jsx("circle",{cx:"17.5",cy:"17.5",r:"4.5"},"1"),t.jsx("path",{d:"M3 13.5h8v8H3z"},"2")],"Category");export{s as C};

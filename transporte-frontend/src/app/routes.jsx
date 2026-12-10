@@ -8,7 +8,6 @@ import sessionRoutes from "./views/sessions/session-routes";
 import materialRoutes from "app/views/material-kit/MaterialRoutes";
 
 // Admin de Transportes Elio — solo el núcleo (seguridad, menú, correo, mensajes).
-// Las pantallas de la tienda anterior se archivaron en _archivo_motor/2026-12-09_rossety_tienda.
 const Analytics = Loadable(lazy(() => import("app/views/dashboard/Analytics")));
 const AppEchart = Loadable(lazy(() => import("app/views/charts/echarts/AppEchart")));
 const UsuarioIndexPage = Loadable(lazy(() => import("app/views/usuarios/UsuarioIndexPage")));

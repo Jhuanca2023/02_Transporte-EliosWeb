@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Validator;
  * Lee y guarda en web_pagina (titulo_seo / descripcion_seo), que es lo que usa
  * ElioCms para el <title>, la meta description, Open Graph y los datos estructurados.
  * Las páginas no se crean ni desactivan aquí: existen por el sitio (Inicio, Nosotros…).
- * La tabla anterior metadatos_paginas (tienda) ya no se usa.
  */
 class MetadatosPaginaController extends Controller
 {

@@ -31,24 +31,14 @@ use App\Http\Controllers\Controller;
  *
  * @OA\Tag(name="Auth", description="Autenticación y sesión")
  * @OA\Tag(name="Backup", description="Respaldos de base de datos")
- * @OA\Tag(name="Balance", description="Balance de ventas y reportes")
- * @OA\Tag(name="Clientes", description="Gestión de clientes")
- * @OA\Tag(name="Configuración Envíos", description="Costos y tarifas de envío")
- * @OA\Tag(name="Empleados", description="Gestión de empleados")
  * @OA\Tag(name="File Management", description="Gestión de archivos del servidor")
  * @OA\Tag(name="Menú", description="Gestión del menú del sistema")
  * @OA\Tag(name="Módulos", description="Gestión de módulos del sistema")
  * @OA\Tag(name="Objetos", description="Objetos del sistema (permisos granulares)")
- * @OA\Tag(name="Pasarelas de Pago", description="Configuración de Culqi, Yape, PayPal, etc.")
- * @OA\Tag(name="Pedidos", description="Gestión de pedidos")
  * @OA\Tag(name="Perfiles", description="Perfiles de seguridad")
- * @OA\Tag(name="Productos", description="Gestión de productos y categorías")
- * @OA\Tag(name="Programación", description="Programación de tareas o eventos")
  * @OA\Tag(name="Roles", description="Roles y permisos")
- * @OA\Tag(name="Sitio Web", description="Gestión de contenido del sitio web (Banners, Sliders, Footer, Ofertas, etc.)")
- * @OA\Tag(name="Ubigeo", description="Ubicaciones geográficas (Perú)")
+ * @OA\Tag(name="Sitio Web", description="Gestión de contenido del sitio web (páginas, secciones, SEO, contacto y bolsa de trabajo)")
  * @OA\Tag(name="Usuarios", description="Gestión de usuarios del sistema")
- * @OA\Tag(name="Vendedor", description="Gestión de vendedores")
  *
  * ===================== SCHEMAS =====================
  *
@@ -73,51 +63,6 @@ use App\Http\Controllers\Controller;
  *     @OA\Property(property="Activo", type="string", enum={"S","N"}, example="S"),
  *     @OA\Property(property="avatar", type="string", nullable=true),
  *     @OA\Property(property="created_at", type="string", format="date-time")
- * )
- *
- * @OA\Schema(
- *     schema="Producto",
- *     @OA\Property(property="id_producto", type="integer", example=1),
- *     @OA\Property(property="codigo_producto", type="string", example="P-ABC123"),
- *     @OA\Property(property="nombre", type="string", example="Maleta de Viaje"),
- *     @OA\Property(property="descripcion", type="string", nullable=true),
- *     @OA\Property(property="precio", type="number", format="float", example=99.90),
- *     @OA\Property(property="precio_old", type="number", format="float", nullable=true, example=129.90),
- *     @OA\Property(property="stock", type="integer", example=50),
- *     @OA\Property(property="url_imagen", type="string", nullable=true),
- *     @OA\Property(property="Activo", type="string", enum={"S","N"}, example="S"),
- *     @OA\Property(property="id_producto_categoria", type="integer", example=1),
- *     @OA\Property(property="id_producto_categoria_sub", type="integer", nullable=true),
- *     @OA\Property(property="peso_kilogramo", type="number", nullable=true),
- *     @OA\Property(property="precio_mayorista", type="number", nullable=true),
- *     @OA\Property(property="precio_yape", type="number", nullable=true),
- *     @OA\Property(property="numero_estrellas", type="integer", nullable=true),
- *     @OA\Property(property="ratings_enabled", type="integer", enum={0,1}, example=0)
- * )
- *
- * @OA\Schema(
- *     schema="Pedido",
- *     @OA\Property(property="id_pedido", type="integer", example=100),
- *     @OA\Property(property="codigo_pedido", type="string", example="PED-2024-001"),
- *     @OA\Property(property="estado", type="integer", enum={1,2,3,4,5,6,7}, example=1,
- *         description="1=Recibido, 2=Confirmado, 3=Preparando, 4=Listo, 5=En camino, 6=Entregado, 7=Cancelado"),
- *     @OA\Property(property="total", type="number", example=199.90),
- *     @OA\Property(property="devolucion", type="string", nullable=true),
- *     @OA\Property(property="id_usuario", type="integer", nullable=true)
- * )
- *
- * @OA\Schema(
- *     schema="OfertaDelDia",
- *     @OA\Property(property="id_oferta_dia", type="integer", example=1),
- *     @OA\Property(property="id_producto", type="integer", example=5),
- *     @OA\Property(property="nombre_oferta", type="string", example="Oferta de la semana"),
- *     @OA\Property(property="precio_oferta", type="number", example=79.90),
- *     @OA\Property(property="precio_original", type="number", example=99.90),
- *     @OA\Property(property="start_time", type="string", format="date-time"),
- *     @OA\Property(property="end_time", type="string", format="date-time"),
- *     @OA\Property(property="cantidad_disponible", type="integer", example=100),
- *     @OA\Property(property="cantidad_vendida", type="integer", example=0),
- *     @OA\Property(property="Activo", type="string", enum={"S","N"}, example="S")
  * )
  *
  * @OA\Schema(

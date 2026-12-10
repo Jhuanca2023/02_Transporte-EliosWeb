@@ -211,7 +211,7 @@ class AuthController extends Controller
                     }
                 }
             }
-            // URLs de módulos (Productos, Categoria con link directo)
+            // URLs de módulos con enlace directo
             if (!empty($modulosPermitidos) && Schema::hasColumn('sistema_modulo', 'url')) {
                 $modulosConUrl = DB::table('sistema_modulo')
                     ->whereIn('id_modulo', $modulosPermitidos)

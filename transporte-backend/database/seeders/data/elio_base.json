@@ -1,0 +1,3327 @@
+{
+    "sistema_modulo": [
+        {
+            "id_modulo": 5,
+            "nombre": "Accesos",
+            "url": null,
+            "Activo": "N",
+            "Icon": "security",
+            "Nivel": null,
+            "Orden": "70",
+            "orden_sidebar": 11,
+            "expanded": null,
+            "updated_at": "2026-06-06 02:48:08",
+            "created_at": "2025-01-16 05:56:25"
+        },
+        {
+            "id_modulo": 39,
+            "nombre": "Ordernar Admin",
+            "url": "/menu/orden",
+            "Activo": "N",
+            "Icon": "compare_arrows",
+            "Nivel": null,
+            "Orden": "3",
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-06-06 02:49:22",
+            "created_at": "2026-05-21 18:18:00"
+        },
+        {
+            "id_modulo": 52,
+            "nombre": "Mensajes de Contactos",
+            "url": "/contacto-mensajes/index",
+            "Activo": "N",
+            "Icon": "mark_email_unread",
+            "Nivel": null,
+            "Orden": "60",
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-06-06 02:49:22",
+            "created_at": "2026-06-06 00:39:06"
+        },
+        {
+            "id_modulo": 53,
+            "nombre": "Contactos",
+            "url": "/pagina-contacto/index",
+            "Activo": "N",
+            "Icon": "connect_without_contact",
+            "Nivel": null,
+            "Orden": "31",
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-06-06 02:49:22",
+            "created_at": "2026-06-06 00:40:59"
+        },
+        {
+            "id_modulo": 66,
+            "nombre": "Contacto",
+            "url": null,
+            "Activo": "S",
+            "Icon": "connect_without_contact",
+            "Nivel": "1",
+            "Orden": "70",
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-06-06 09:50:22",
+            "created_at": "2026-06-06 01:54:21"
+        },
+        {
+            "id_modulo": 69,
+            "nombre": "Administración",
+            "url": null,
+            "Activo": "S",
+            "Icon": "settings",
+            "Nivel": "1",
+            "Orden": "100",
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-06-06 09:50:06",
+            "created_at": "2026-06-06 01:54:21"
+        },
+        {
+            "id_modulo": 71,
+            "nombre": "? Sitio Web",
+            "url": null,
+            "Activo": "N",
+            "Icon": "language",
+            "Nivel": null,
+            "Orden": "1",
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-06-06 02:49:22",
+            "created_at": "2026-06-06 01:54:26"
+        },
+        {
+            "id_modulo": 74,
+            "nombre": "Metadatos",
+            "url": "/metadatospagina/index",
+            "Activo": "N",
+            "Icon": null,
+            "Nivel": null,
+            "Orden": null,
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-06-06 02:45:58",
+            "created_at": "2026-06-06 02:36:42"
+        },
+        {
+            "id_modulo": 78,
+            "nombre": "Accesos & Seguridad",
+            "url": null,
+            "Activo": "S",
+            "Icon": "security",
+            "Nivel": "1",
+            "Orden": "110",
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-06-06 09:49:56",
+            "created_at": "2026-06-06 02:47:40"
+        },
+        {
+            "id_modulo": 79,
+            "nombre": "Administracion",
+            "url": null,
+            "Activo": "N",
+            "Icon": "manage_accounts",
+            "Nivel": null,
+            "Orden": "1",
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-06-06 02:48:08",
+            "created_at": "2026-06-06 02:47:49"
+        },
+        {
+            "id_modulo": 85,
+            "nombre": "Orden del sidebar",
+            "url": "/menu/orden",
+            "Activo": "S",
+            "Icon": "dataset",
+            "Nivel": null,
+            "Orden": null,
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-06-06 09:52:40",
+            "created_at": "2026-06-06 09:52:40"
+        },
+        {
+            "id_modulo": 96,
+            "nombre": "SEO & Metadatos",
+            "url": "/metadatospagina/index",
+            "Activo": "S",
+            "Icon": "manage_search",
+            "Nivel": null,
+            "Orden": null,
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-09-27 12:29:58",
+            "created_at": "2026-09-27 12:29:58"
+        },
+        {
+            "id_modulo": 97,
+            "nombre": "Sitio web",
+            "url": null,
+            "Activo": "S",
+            "Icon": "language",
+            "Nivel": "1",
+            "Orden": "5",
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-12-09 16:33:13",
+            "created_at": "2026-12-09 16:33:13"
+        },
+        {
+            "id_modulo": 98,
+            "nombre": "Bolsa de trabajo",
+            "url": null,
+            "Activo": "N",
+            "Icon": "work",
+            "Nivel": "1",
+            "Orden": "6",
+            "orden_sidebar": null,
+            "expanded": null,
+            "updated_at": "2026-12-10 16:50:21",
+            "created_at": "2026-12-09 16:33:13"
+        }
+    ],
+    "sistema_menu": [
+        {
+            "id_menu": 20,
+            "id_modulo": 5,
+            "id_menu_padre": null,
+            "nombre": "Usuarios",
+            "url": "/usuarios/index",
+            "created_at": "2025-01-28 05:58:31",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "N",
+            "orden": 1,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 21,
+            "id_modulo": 5,
+            "id_menu_padre": null,
+            "nombre": "Perfil",
+            "url": "/perfiles/index",
+            "created_at": "2025-01-28 05:58:31",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "N",
+            "orden": 2,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 22,
+            "id_modulo": 5,
+            "id_menu_padre": null,
+            "nombre": "Roles",
+            "url": "/roles/index",
+            "created_at": "2025-01-28 05:58:31",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "N",
+            "orden": 3,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 142,
+            "id_modulo": 71,
+            "id_menu_padre": null,
+            "nombre": "✉️ Mensajes Recibidos",
+            "url": "/contacto-mensajes/index",
+            "created_at": "2026-06-06 01:54:18",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "S",
+            "orden": 14,
+            "orden_sidebar": 1,
+            "Icon": "mark_email_unread"
+        },
+        {
+            "id_menu": 152,
+            "id_modulo": 66,
+            "id_menu_padre": null,
+            "nombre": "Mensajes recibidos",
+            "url": "/contacto-mensajes/index",
+            "created_at": "2026-06-06 01:54:21",
+            "updated_at": "2026-10-12 05:11:46",
+            "Activo": "S",
+            "orden": 1,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 158,
+            "id_modulo": 69,
+            "id_menu_padre": null,
+            "nombre": "Menú",
+            "url": "/menu/index",
+            "created_at": "2026-06-06 01:54:21",
+            "updated_at": "2026-10-12 05:11:45",
+            "Activo": "S",
+            "orden": 0,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 159,
+            "id_modulo": 69,
+            "id_menu_padre": null,
+            "nombre": "Objetos / Permisos",
+            "url": "/objetos/index",
+            "created_at": "2026-06-06 01:54:21",
+            "updated_at": "2026-10-12 05:11:46",
+            "Activo": "S",
+            "orden": 1,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 160,
+            "id_modulo": 69,
+            "id_menu_padre": null,
+            "nombre": "Etiquetas de menú",
+            "url": "/administracion-etiquetas/index",
+            "created_at": "2026-06-06 01:54:21",
+            "updated_at": "2026-10-12 05:11:46",
+            "Activo": "N",
+            "orden": 2,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 161,
+            "id_modulo": 69,
+            "id_menu_padre": null,
+            "nombre": "Backup DB",
+            "url": "/backup/index",
+            "created_at": "2026-06-06 01:54:21",
+            "updated_at": "2026-12-09 17:17:04",
+            "Activo": "N",
+            "orden": 3,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 162,
+            "id_modulo": 69,
+            "id_menu_padre": null,
+            "nombre": "Acceso Google",
+            "url": "/configuracion/auth-proveedor",
+            "created_at": "2026-06-06 01:54:21",
+            "updated_at": "2026-10-12 05:11:46",
+            "Activo": "S",
+            "orden": 4,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 185,
+            "id_modulo": 53,
+            "id_menu_padre": null,
+            "nombre": "Mensajes Recibidos",
+            "url": "/contacto-mensajes/index",
+            "created_at": "2026-06-06 01:55:32",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "S",
+            "orden": 2,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 189,
+            "id_modulo": 52,
+            "id_menu_padre": null,
+            "nombre": "Mensajes",
+            "url": "/contacto-mensajes/index",
+            "created_at": "2026-06-06 01:55:32",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "S",
+            "orden": 1,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 198,
+            "id_modulo": 78,
+            "id_menu_padre": null,
+            "nombre": "Usuarios",
+            "url": "/usuarios/index",
+            "created_at": "2026-06-06 02:47:40",
+            "updated_at": "2026-10-12 05:11:46",
+            "Activo": "S",
+            "orden": 0,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 199,
+            "id_modulo": 78,
+            "id_menu_padre": null,
+            "nombre": "Roles",
+            "url": "/roles/index",
+            "created_at": "2026-06-06 02:47:40",
+            "updated_at": "2026-10-12 05:11:46",
+            "Activo": "S",
+            "orden": 2,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 200,
+            "id_modulo": 78,
+            "id_menu_padre": null,
+            "nombre": "Perfiles",
+            "url": "/perfiles/index",
+            "created_at": "2026-06-06 02:47:41",
+            "updated_at": "2026-10-12 05:11:46",
+            "Activo": "S",
+            "orden": 1,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 201,
+            "id_modulo": 79,
+            "id_menu_padre": null,
+            "nombre": "Usuarios",
+            "url": "/usuarios/index",
+            "created_at": "2026-06-06 02:47:49",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "N",
+            "orden": 1,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 202,
+            "id_modulo": 79,
+            "id_menu_padre": null,
+            "nombre": "Roles",
+            "url": "/roles/index",
+            "created_at": "2026-06-06 02:47:49",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "N",
+            "orden": 2,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 203,
+            "id_modulo": 79,
+            "id_menu_padre": null,
+            "nombre": "Perfil",
+            "url": "/perfiles/index",
+            "created_at": "2026-06-06 02:47:49",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "N",
+            "orden": 3,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 204,
+            "id_modulo": 79,
+            "id_menu_padre": null,
+            "nombre": "Menú Admin",
+            "url": "/menu/index",
+            "created_at": "2026-06-06 02:47:50",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "N",
+            "orden": 4,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 205,
+            "id_modulo": 79,
+            "id_menu_padre": null,
+            "nombre": "Ordenar Admin",
+            "url": "/menu/orden",
+            "created_at": "2026-06-06 02:47:50",
+            "updated_at": "2026-06-06 02:56:38",
+            "Activo": "N",
+            "orden": 5,
+            "orden_sidebar": null,
+            "Icon": null
+        },
+        {
+            "id_menu": 250,
+            "id_modulo": 69,
+            "id_menu_padre": null,
+            "nombre": "Plantillas de correo",
+            "url": "/plantillas-correo/index",
+            "created_at": "2026-10-12 17:04:55",
+            "updated_at": "2026-12-09 16:33:13",
+            "Activo": "S",
+            "orden": 100,
+            "orden_sidebar": null,
+            "Icon": "mark_email_read"
+        },
+        {
+            "id_menu": 252,
+            "id_modulo": 97,
+            "id_menu_padre": null,
+            "nombre": "Inicio",
+            "url": "/sitio-web/inicio",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13",
+            "Activo": "S",
+            "orden": 0,
+            "orden_sidebar": null,
+            "Icon": "home"
+        },
+        {
+            "id_menu": 253,
+            "id_modulo": 97,
+            "id_menu_padre": null,
+            "nombre": "Nosotros",
+            "url": "/sitio-web/nosotros",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13",
+            "Activo": "S",
+            "orden": 1,
+            "orden_sidebar": null,
+            "Icon": "groups"
+        },
+        {
+            "id_menu": 254,
+            "id_modulo": 97,
+            "id_menu_padre": null,
+            "nombre": "Servicios",
+            "url": "/sitio-web/servicios",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13",
+            "Activo": "S",
+            "orden": 2,
+            "orden_sidebar": null,
+            "Icon": "local_shipping"
+        },
+        {
+            "id_menu": 255,
+            "id_modulo": 97,
+            "id_menu_padre": null,
+            "nombre": "Contacto",
+            "url": "/sitio-web/contacto",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13",
+            "Activo": "S",
+            "orden": 3,
+            "orden_sidebar": null,
+            "Icon": "call"
+        },
+        {
+            "id_menu": 256,
+            "id_modulo": 97,
+            "id_menu_padre": null,
+            "nombre": "Bolsa de trabajo (página)",
+            "url": "/sitio-web/bolsa-trabajo",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-10 16:50:21",
+            "Activo": "N",
+            "orden": 4,
+            "orden_sidebar": null,
+            "Icon": "badge"
+        },
+        {
+            "id_menu": 257,
+            "id_modulo": 98,
+            "id_menu_padre": null,
+            "nombre": "Convocatorias",
+            "url": "/bolsa/convocatorias",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-10 16:50:21",
+            "Activo": "N",
+            "orden": 0,
+            "orden_sidebar": null,
+            "Icon": "campaign"
+        },
+        {
+            "id_menu": 258,
+            "id_modulo": 98,
+            "id_menu_padre": null,
+            "nombre": "Postulaciones",
+            "url": "/bolsa/postulaciones",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-10 16:50:21",
+            "Activo": "N",
+            "orden": 1,
+            "orden_sidebar": null,
+            "Icon": "assignment_ind"
+        },
+        {
+            "id_menu": 259,
+            "id_modulo": 97,
+            "id_menu_padre": null,
+            "nombre": "Encabezado",
+            "url": "/sitio-web/encabezado",
+            "created_at": "2026-12-10 16:50:22",
+            "updated_at": "2026-12-10 16:50:22",
+            "Activo": "S",
+            "orden": 5,
+            "orden_sidebar": null,
+            "Icon": "web_asset"
+        },
+        {
+            "id_menu": 260,
+            "id_modulo": 97,
+            "id_menu_padre": null,
+            "nombre": "Pie de página",
+            "url": "/sitio-web/pie",
+            "created_at": "2026-12-10 16:50:22",
+            "updated_at": "2026-12-10 16:50:22",
+            "Activo": "S",
+            "orden": 6,
+            "orden_sidebar": null,
+            "Icon": "vertical_align_bottom"
+        }
+    ],
+    "sistema_objetos": [
+        {
+            "id_objetos": 23,
+            "nombre": "EDITAR",
+            "created_at": "2025-01-13 21:04:53",
+            "updated_at": "2025-01-13 21:04:53"
+        },
+        {
+            "id_objetos": 24,
+            "nombre": "ELIMINAR",
+            "created_at": "2025-01-13 21:04:53",
+            "updated_at": "2025-01-13 21:04:53"
+        },
+        {
+            "id_objetos": 25,
+            "nombre": "BUSCAR",
+            "created_at": "2025-01-13 21:04:53",
+            "updated_at": "2025-01-13 21:04:53"
+        },
+        {
+            "id_objetos": 26,
+            "nombre": "EXPORTAR",
+            "created_at": "2025-01-13 21:04:53",
+            "updated_at": "2025-01-13 21:04:53"
+        },
+        {
+            "id_objetos": 27,
+            "nombre": "ACTUALIZAR",
+            "created_at": "2025-01-13 21:04:53",
+            "updated_at": "2025-01-13 21:04:53"
+        },
+        {
+            "id_objetos": 28,
+            "nombre": "CREAR",
+            "created_at": "2025-01-13 21:04:53",
+            "updated_at": "2025-01-13 21:04:53"
+        },
+        {
+            "id_objetos": 30,
+            "nombre": "AGREGAR PERFIL",
+            "created_at": "2025-01-13 21:04:53",
+            "updated_at": "2025-01-13 21:04:53"
+        },
+        {
+            "id_objetos": 31,
+            "nombre": "AGREGAR ROL",
+            "created_at": "2025-01-13 21:04:53",
+            "updated_at": "2025-01-13 21:04:53"
+        },
+        {
+            "id_objetos": 32,
+            "nombre": "AGREGAR PERMISO",
+            "created_at": "2025-01-13 21:04:53",
+            "updated_at": "2025-01-13 21:04:53"
+        },
+        {
+            "id_objetos": 34,
+            "nombre": "VER",
+            "created_at": "2026-03-30 23:49:07",
+            "updated_at": "2026-03-30 23:49:07"
+        },
+        {
+            "id_objetos": 35,
+            "nombre": "PEDIDO_DETALLE",
+            "created_at": "2026-03-31 00:02:15",
+            "updated_at": "2026-03-31 00:02:15"
+        },
+        {
+            "id_objetos": 36,
+            "nombre": "PEDIDO_ASIGNAR",
+            "created_at": "2026-03-31 03:03:29",
+            "updated_at": "2026-03-31 03:03:29"
+        },
+        {
+            "id_objetos": 37,
+            "nombre": "PEDIDO_LISTAR_TODOS",
+            "created_at": "2026-03-31 11:41:41",
+            "updated_at": "2026-03-31 11:41:41"
+        }
+    ],
+    "sistema_menu_objetos": [
+        {
+            "id_menu_objetos": 100,
+            "id_menu": 21,
+            "id_objetos": 23,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 101,
+            "id_menu": 21,
+            "id_objetos": 24,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 102,
+            "id_menu": 21,
+            "id_objetos": 25,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 103,
+            "id_menu": 21,
+            "id_objetos": 26,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 104,
+            "id_menu": 21,
+            "id_objetos": 27,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 105,
+            "id_menu": 21,
+            "id_objetos": 28,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 108,
+            "id_menu": 21,
+            "id_objetos": 31,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 111,
+            "id_menu": 22,
+            "id_objetos": 23,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 112,
+            "id_menu": 22,
+            "id_objetos": 24,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 113,
+            "id_menu": 22,
+            "id_objetos": 25,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 115,
+            "id_menu": 22,
+            "id_objetos": 27,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 116,
+            "id_menu": 22,
+            "id_objetos": 28,
+            "selected": null,
+            "orden": null,
+            "estado": null,
+            "created_at": null,
+            "updated_at": null,
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 201,
+            "id_menu": 20,
+            "id_objetos": 23,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-02-12 10:06:40",
+            "updated_at": "2026-02-12 10:06:40",
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 202,
+            "id_menu": 20,
+            "id_objetos": 24,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-02-12 10:06:42",
+            "updated_at": "2026-02-12 10:06:42",
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 203,
+            "id_menu": 20,
+            "id_objetos": 25,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-02-12 10:06:45",
+            "updated_at": "2026-02-12 10:06:45",
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 204,
+            "id_menu": 20,
+            "id_objetos": 26,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-02-12 10:06:46",
+            "updated_at": "2026-02-12 10:06:46",
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 205,
+            "id_menu": 20,
+            "id_objetos": 27,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-02-12 10:06:48",
+            "updated_at": "2026-02-12 10:06:48",
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 206,
+            "id_menu": 20,
+            "id_objetos": 28,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-02-12 10:06:50",
+            "updated_at": "2026-02-12 10:06:50",
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 207,
+            "id_menu": 20,
+            "id_objetos": 30,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-02-12 10:06:52",
+            "updated_at": "2026-02-12 10:06:52",
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 261,
+            "id_menu": 22,
+            "id_objetos": 32,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-05-20 17:34:55",
+            "updated_at": "2026-05-20 17:34:55",
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 262,
+            "id_menu": 22,
+            "id_objetos": 34,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-05-20 17:34:56",
+            "updated_at": "2026-05-20 17:34:56",
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 264,
+            "id_menu": 22,
+            "id_objetos": 30,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-05-20 17:35:24",
+            "updated_at": "2026-05-20 17:35:24",
+            "Activo": "S"
+        },
+        {
+            "id_menu_objetos": 265,
+            "id_menu": 22,
+            "id_objetos": 31,
+            "selected": null,
+            "orden": 0,
+            "estado": null,
+            "created_at": "2026-05-20 17:35:25",
+            "updated_at": "2026-05-20 17:35:25",
+            "Activo": "S"
+        }
+    ],
+    "sistema_modulo_objetos": [],
+    "seguridad_roles": [
+        {
+            "id_roles": 1,
+            "nombre": "ACCESO GENERAL",
+            "created_at": "2025-01-15 16:51:11",
+            "updated_at": "2025-02-21 19:09:03",
+            "Activo": "S",
+            "requiere_2fa": 0
+        }
+    ],
+    "seguridad_perfil": [
+        {
+            "id_perfil": 1,
+            "nombre": "ADMINISTRADOR",
+            "created_at": "2025-01-16 11:31:29",
+            "updated_at": "2025-02-21 19:11:47",
+            "Activo": "S"
+        }
+    ],
+    "seguridad_roles_perfil": [
+        {
+            "id_roles_perfil": 1,
+            "id_perfil": 1,
+            "id_roles": 1,
+            "created_at": "2026-05-20 17:06:57"
+        },
+        {
+            "id_roles_perfil": 11,
+            "id_perfil": 16,
+            "id_roles": 6,
+            "created_at": "2026-02-13 03:42:11"
+        },
+        {
+            "id_roles_perfil": 12,
+            "id_perfil": 18,
+            "id_roles": 17,
+            "created_at": "2026-03-06 15:31:17"
+        },
+        {
+            "id_roles_perfil": 14,
+            "id_perfil": 20,
+            "id_roles": 19,
+            "created_at": "2026-03-19 11:45:58"
+        },
+        {
+            "id_roles_perfil": 16,
+            "id_perfil": 19,
+            "id_roles": 19,
+            "created_at": "2026-03-31 09:51:02"
+        },
+        {
+            "id_roles_perfil": 17,
+            "id_perfil": 21,
+            "id_roles": 21,
+            "created_at": "2026-04-13 13:45:13"
+        },
+        {
+            "id_roles_perfil": 18,
+            "id_perfil": 2,
+            "id_roles": 16,
+            "created_at": "2026-04-13 14:04:41"
+        },
+        {
+            "id_roles_perfil": 20,
+            "id_perfil": 23,
+            "id_roles": 23,
+            "created_at": "2026-05-28 17:05:34"
+        },
+        {
+            "id_roles_perfil": 21,
+            "id_perfil": 22,
+            "id_roles": 22,
+            "created_at": "2026-06-06 01:09:40"
+        },
+        {
+            "id_roles_perfil": 22,
+            "id_perfil": 24,
+            "id_roles": 24,
+            "created_at": "2026-10-14 23:13:15"
+        }
+    ],
+    "seguridad_roles_menu": [
+        {
+            "id_roles": 7,
+            "id_menu": 86
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 87
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 88
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 89
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 90
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 91
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 93
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 94
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 95
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 96
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 97
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 98
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 99
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 102
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 103
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 104
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 105
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 106
+        },
+        {
+            "id_roles": 23,
+            "id_menu": 106
+        },
+        {
+            "id_roles": 7,
+            "id_menu": 107
+        },
+        {
+            "id_roles": 23,
+            "id_menu": 107
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 152
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 194
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 157
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 156
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 209
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 210
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 211
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 212
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 213
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 214
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 215
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 216
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 217
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 218
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 219
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 220
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 221
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 222
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 223
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 66
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 200
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 199
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 198
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 162
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 161
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 160
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 158
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 159
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 152
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 250
+        },
+        {
+            "id_roles": 22,
+            "id_menu": 250
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 162
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 161
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 160
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 158
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 159
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 252
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 253
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 254
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 255
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 256
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 257
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 258
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 252
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 253
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 254
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 255
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 256
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 257
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 258
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 259
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 259
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 260
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 260
+        }
+    ],
+    "seguridad_roles_modulo": [
+        {
+            "id_roles": 23,
+            "id_modulo": 46,
+            "created_at": "2026-05-28 17:04:13",
+            "updated_at": "2026-05-28 17:04:13"
+        },
+        {
+            "id_roles": 22,
+            "id_modulo": 66,
+            "created_at": "2026-06-06 12:00:05",
+            "updated_at": "2026-06-06 12:00:05"
+        },
+        {
+            "id_roles": 22,
+            "id_modulo": 76,
+            "created_at": "2026-06-06 12:00:05",
+            "updated_at": "2026-06-06 12:00:05"
+        },
+        {
+            "id_roles": 22,
+            "id_modulo": 85,
+            "created_at": "2026-06-06 12:00:05",
+            "updated_at": "2026-06-06 12:00:05"
+        },
+        {
+            "id_roles": 22,
+            "id_modulo": 81,
+            "created_at": "2026-06-06 12:00:05",
+            "updated_at": "2026-06-06 12:00:05"
+        },
+        {
+            "id_roles": 22,
+            "id_modulo": 84,
+            "created_at": "2026-06-06 12:00:05",
+            "updated_at": "2026-06-06 12:00:05"
+        },
+        {
+            "id_roles": 22,
+            "id_modulo": 68,
+            "created_at": "2026-06-06 12:00:05",
+            "updated_at": "2026-06-06 12:00:05"
+        },
+        {
+            "id_roles": 1,
+            "id_modulo": 78,
+            "created_at": "2026-10-12 02:22:54",
+            "updated_at": "2026-10-12 02:22:54"
+        },
+        {
+            "id_roles": 1,
+            "id_modulo": 69,
+            "created_at": "2026-10-12 02:22:54",
+            "updated_at": "2026-10-12 02:22:54"
+        },
+        {
+            "id_roles": 1,
+            "id_modulo": 66,
+            "created_at": "2026-10-12 02:22:54",
+            "updated_at": "2026-10-12 02:22:54"
+        },
+        {
+            "id_roles": 1,
+            "id_modulo": 85,
+            "created_at": "2026-10-12 02:22:54",
+            "updated_at": "2026-10-12 02:22:54"
+        },
+        {
+            "id_roles": 1,
+            "id_modulo": 96,
+            "created_at": "2026-10-12 02:22:54",
+            "updated_at": "2026-10-12 02:22:54"
+        },
+        {
+            "id_roles": 24,
+            "id_modulo": 69,
+            "created_at": "2026-10-14 23:15:08",
+            "updated_at": "2026-10-14 23:15:08"
+        },
+        {
+            "id_roles": 1,
+            "id_modulo": 97,
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13"
+        },
+        {
+            "id_roles": 1,
+            "id_modulo": 98,
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13"
+        },
+        {
+            "id_roles": 24,
+            "id_modulo": 97,
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13"
+        },
+        {
+            "id_roles": 24,
+            "id_modulo": 98,
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13"
+        }
+    ],
+    "seguridad_roles_modulo_inactivo": [
+        {
+            "id": 17,
+            "id_roles": 1,
+            "id_modulo": 44,
+            "created_at": "2026-06-05 19:55:44",
+            "updated_at": "2026-06-05 19:55:44"
+        },
+        {
+            "id": 18,
+            "id_roles": 1,
+            "id_modulo": 81,
+            "created_at": "2026-06-14 18:20:48",
+            "updated_at": "2026-06-14 18:20:48"
+        },
+        {
+            "id": 19,
+            "id_roles": 1,
+            "id_modulo": 84,
+            "created_at": "2026-06-14 18:50:00",
+            "updated_at": "2026-06-14 18:50:00"
+        }
+    ],
+    "seguridad_menu_objetos_roles": [
+        {
+            "id_roles": 22,
+            "id_menu_objetos": 255
+        },
+        {
+            "id_roles": 22,
+            "id_menu_objetos": 257
+        },
+        {
+            "id_roles": 22,
+            "id_menu_objetos": 259
+        }
+    ],
+    "seguridad_modulo_objetos_roles": [],
+    "seguridad_roles_sidebar_orden": [
+        {
+            "id_seguridad_roles_sidebar_orden": 565,
+            "id_roles": 22,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 68,
+            "orden": 0,
+            "nombre_sidebar": "SEO & Metadatos",
+            "icon_sidebar": "manage_search",
+            "created_at": "2026-06-06 10:20:24",
+            "updated_at": "2026-06-06 10:20:24"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 566,
+            "id_roles": 22,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 85,
+            "orden": 1,
+            "nombre_sidebar": "Orden del sidebar",
+            "icon_sidebar": "dataset",
+            "created_at": "2026-06-06 10:20:24",
+            "updated_at": "2026-06-06 10:20:24"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 568,
+            "id_roles": 22,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 76,
+            "orden": 3,
+            "nombre_sidebar": "Masajes & Servicios",
+            "icon_sidebar": "spa",
+            "created_at": "2026-06-06 10:20:24",
+            "updated_at": "2026-06-06 10:20:24"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 571,
+            "id_roles": 22,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 81,
+            "orden": 6,
+            "nombre_sidebar": "Planes & Precios",
+            "icon_sidebar": "price_check",
+            "created_at": "2026-06-06 10:20:24",
+            "updated_at": "2026-06-06 10:20:24"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 572,
+            "id_roles": 22,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 66,
+            "orden": 7,
+            "nombre_sidebar": "Contacto",
+            "icon_sidebar": "connect_without_contact",
+            "created_at": "2026-06-06 10:20:24",
+            "updated_at": "2026-06-06 10:20:24"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 573,
+            "id_roles": 22,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 84,
+            "orden": 8,
+            "nombre_sidebar": "Publicaciones / Blog",
+            "icon_sidebar": "article",
+            "created_at": "2026-06-06 10:20:24",
+            "updated_at": "2026-06-06 10:20:24"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 638,
+            "id_roles": 1,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 68,
+            "orden": 12,
+            "nombre_sidebar": "SEO & Metadatos",
+            "icon_sidebar": "manage_search",
+            "created_at": "2026-07-11 03:34:56",
+            "updated_at": "2026-07-11 03:34:56"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 659,
+            "id_roles": 1,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 69,
+            "orden": 0,
+            "nombre_sidebar": "Administración",
+            "icon_sidebar": "settings",
+            "created_at": "2026-10-12 05:11:46",
+            "updated_at": "2026-10-12 05:11:46"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 660,
+            "id_roles": 1,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 78,
+            "orden": 1,
+            "nombre_sidebar": "Accesos & Seguridad",
+            "icon_sidebar": "security",
+            "created_at": "2026-10-12 05:11:46",
+            "updated_at": "2026-10-12 05:11:46"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 661,
+            "id_roles": 1,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 85,
+            "orden": 2,
+            "nombre_sidebar": "Orden del sidebar",
+            "icon_sidebar": "dataset",
+            "created_at": "2026-10-12 05:11:46",
+            "updated_at": "2026-10-12 05:11:46"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 664,
+            "id_roles": 1,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 66,
+            "orden": 5,
+            "nombre_sidebar": "Contacto",
+            "icon_sidebar": "connect_without_contact",
+            "created_at": "2026-10-12 05:11:46",
+            "updated_at": "2026-10-12 05:11:46"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 668,
+            "id_roles": 1,
+            "tipo": "modulo",
+            "id_menu": null,
+            "id_modulo": 96,
+            "orden": 9,
+            "nombre_sidebar": "SEO & Metadatos",
+            "icon_sidebar": "manage_search",
+            "created_at": "2026-10-12 05:11:46",
+            "updated_at": "2026-10-12 05:11:46"
+        },
+        {
+            "id_seguridad_roles_sidebar_orden": 669,
+            "id_roles": 1,
+            "tipo": "menu",
+            "id_menu": 161,
+            "id_modulo": null,
+            "orden": 13,
+            "nombre_sidebar": "Backup DB",
+            "icon_sidebar": null,
+            "created_at": "2026-12-09 17:16:56",
+            "updated_at": "2026-12-09 17:17:04"
+        }
+    ],
+    "seguridad_auth_proveedor": [
+        {
+            "id_seguridad_auth_proveedor": 1,
+            "codigo": "local",
+            "nombre": "Autenticación local",
+            "descripcion": "Correo y contraseña con JWT (Laravel). Método predeterminado.",
+            "logo_url": null,
+            "is_habilitado": 1,
+            "is_predeterminado": 1,
+            "orden": 0,
+            "created_at": "2026-05-20 05:24:42",
+            "updated_at": "2026-05-20 11:09:28"
+        },
+        {
+            "id_seguridad_auth_proveedor": 2,
+            "codigo": "microsoft",
+            "nombre": "Microsoft (Entra ID)",
+            "descripcion": "Inicio de sesión con cuenta Microsoft / Azure AD.",
+            "logo_url": null,
+            "is_habilitado": 0,
+            "is_predeterminado": 0,
+            "orden": 1,
+            "created_at": "2026-05-20 05:24:42",
+            "updated_at": "2026-05-20 11:09:28"
+        },
+        {
+            "id_seguridad_auth_proveedor": 3,
+            "codigo": "google",
+            "nombre": "Google",
+            "descripcion": "Inicio de sesión con cuenta Google (OAuth 2.0).",
+            "logo_url": null,
+            "is_habilitado": 0,
+            "is_predeterminado": 0,
+            "orden": 2,
+            "created_at": "2026-05-20 05:24:42",
+            "updated_at": "2026-05-20 11:09:28"
+        }
+    ],
+    "seguridad_auth_proveedor_config": [
+        {
+            "id_seguridad_auth_proveedor_config": 1,
+            "id_seguridad_auth_proveedor": 2,
+            "clave": "CLIENT_ID",
+            "valor": null,
+            "etiqueta": "Application (client) ID",
+            "es_secreto": 0,
+            "created_at": "2026-05-20 05:24:42",
+            "updated_at": "2026-05-20 05:24:42"
+        },
+        {
+            "id_seguridad_auth_proveedor_config": 2,
+            "id_seguridad_auth_proveedor": 2,
+            "clave": "CLIENT_SECRET",
+            "valor": null,
+            "etiqueta": "Client secret",
+            "es_secreto": 1,
+            "created_at": "2026-05-20 05:24:42",
+            "updated_at": "2026-05-20 05:24:42"
+        },
+        {
+            "id_seguridad_auth_proveedor_config": 3,
+            "id_seguridad_auth_proveedor": 2,
+            "clave": "TENANT_ID",
+            "valor": null,
+            "etiqueta": "Tenant ID (common = multi-tenant)",
+            "es_secreto": 0,
+            "created_at": "2026-05-20 05:24:42",
+            "updated_at": "2026-05-20 05:24:42"
+        },
+        {
+            "id_seguridad_auth_proveedor_config": 4,
+            "id_seguridad_auth_proveedor": 2,
+            "clave": "REDIRECT_URI",
+            "valor": null,
+            "etiqueta": "Redirect URI (API callback)",
+            "es_secreto": 0,
+            "created_at": "2026-05-20 05:24:42",
+            "updated_at": "2026-05-20 13:48:45"
+        },
+        {
+            "id_seguridad_auth_proveedor_config": 5,
+            "id_seguridad_auth_proveedor": 3,
+            "clave": "CLIENT_ID",
+            "valor": null,
+            "etiqueta": "Client ID",
+            "es_secreto": 0,
+            "created_at": "2026-05-20 05:24:42",
+            "updated_at": "2026-05-20 13:48:26"
+        },
+        {
+            "id_seguridad_auth_proveedor_config": 6,
+            "id_seguridad_auth_proveedor": 3,
+            "clave": "CLIENT_SECRET",
+            "valor": null,
+            "etiqueta": "Client secret",
+            "es_secreto": 1,
+            "created_at": "2026-05-20 05:24:42",
+            "updated_at": "2026-05-20 13:48:45"
+        },
+        {
+            "id_seguridad_auth_proveedor_config": 7,
+            "id_seguridad_auth_proveedor": 3,
+            "clave": "REDIRECT_URI",
+            "valor": null,
+            "etiqueta": "Redirect URI (API callback)",
+            "es_secreto": 0,
+            "created_at": "2026-05-20 05:24:42",
+            "updated_at": "2026-05-20 13:48:45"
+        }
+    ],
+    "administracion_etiquetas": [
+        {
+            "id_etiqueta": 1,
+            "nombre": "Página web",
+            "slug": "pagina-web",
+            "color": "#2563eb",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 5,
+            "nombre": "Cotizador",
+            "slug": "cotizador",
+            "color": "#f15a24",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 6,
+            "nombre": "CMS",
+            "slug": "cms",
+            "color": "#0891b2",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 7,
+            "nombre": "SEO",
+            "slug": "seo",
+            "color": "#059669",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 9,
+            "nombre": "Servicios",
+            "slug": "servicios",
+            "color": "#0d9488",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 12,
+            "nombre": "Contacto",
+            "slug": "contacto",
+            "color": "#0284c7",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 13,
+            "nombre": "Nosotros",
+            "slug": "nosotros",
+            "color": "#4338ca",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 14,
+            "nombre": "Clientes",
+            "slug": "clientes",
+            "color": "#16a34a",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 15,
+            "nombre": "Administración",
+            "slug": "administracion",
+            "color": "#1e40af",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 16,
+            "nombre": "Seguridad",
+            "slug": "seguridad",
+            "color": "#b91c1c",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 17,
+            "nombre": "Menús",
+            "slug": "menus",
+            "color": "#6d28d9",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 18,
+            "nombre": "Roles",
+            "slug": "roles",
+            "color": "#7e22ce",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 19,
+            "nombre": "Reportes",
+            "slug": "reportes",
+            "color": "#0369a1",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 20,
+            "nombre": "Estadísticas",
+            "slug": "estadisticas",
+            "color": "#0f766e",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 29,
+            "nombre": "Formularios",
+            "slug": "formularios",
+            "color": "#64748b",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 40,
+            "nombre": "Contenido",
+            "slug": "contenido",
+            "color": "#78716c",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 43,
+            "nombre": "Navegación",
+            "slug": "navegacion",
+            "color": "#3b82f6",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 45,
+            "nombre": "Sitio público",
+            "slug": "sitio-publico",
+            "color": "#10b981",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 47,
+            "nombre": "Configuración",
+            "slug": "configuracion",
+            "color": "#57534e",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 49,
+            "nombre": "Activo",
+            "slug": "activo",
+            "color": "#15803d",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 50,
+            "nombre": "Inactivo",
+            "slug": "inactivo",
+            "color": "#94a3b8",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 52,
+            "nombre": "WhatsApp",
+            "slug": "whatsapp",
+            "color": "#25d366",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-05-22 17:46:29",
+            "updated_at": "2026-05-22 17:46:29"
+        },
+        {
+            "id_etiqueta": 53,
+            "nombre": "Sitio web",
+            "slug": "sitio-web",
+            "color": "#0062a0",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-12-10 17:21:58",
+            "updated_at": "2026-12-10 17:21:58"
+        },
+        {
+            "id_etiqueta": 54,
+            "nombre": "Bolsa de trabajo",
+            "slug": "bolsa-trabajo",
+            "color": "#4fae1f",
+            "id_roles": null,
+            "es_recomendada": "S",
+            "Activo": "S",
+            "created_at": "2026-12-10 17:21:58",
+            "updated_at": "2026-12-10 17:21:58"
+        }
+    ],
+    "administracion_entidad_etiqueta": [
+        {
+            "id": 3,
+            "id_etiqueta": 1,
+            "id_menu": 15,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 7,
+            "id_etiqueta": 16,
+            "id_menu": 21,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 11,
+            "id_etiqueta": 7,
+            "id_menu": 22,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 12,
+            "id_etiqueta": 9,
+            "id_menu": 56,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 13,
+            "id_etiqueta": 20,
+            "id_menu": 56,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 15,
+            "id_etiqueta": 18,
+            "id_menu": 57,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 16,
+            "id_etiqueta": 7,
+            "id_menu": 59,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 17,
+            "id_etiqueta": 1,
+            "id_menu": 60,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 18,
+            "id_etiqueta": 16,
+            "id_menu": 60,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 19,
+            "id_etiqueta": 7,
+            "id_menu": 60,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 20,
+            "id_etiqueta": 47,
+            "id_menu": 66,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 26,
+            "id_etiqueta": 1,
+            "id_menu": 70,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 28,
+            "id_etiqueta": 18,
+            "id_menu": 70,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 29,
+            "id_etiqueta": 1,
+            "id_menu": 71,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 38,
+            "id_etiqueta": 29,
+            "id_menu": 80,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 39,
+            "id_etiqueta": 5,
+            "id_menu": 80,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 48,
+            "id_etiqueta": 7,
+            "id_menu": 89,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 49,
+            "id_etiqueta": 9,
+            "id_menu": 89,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 51,
+            "id_etiqueta": 15,
+            "id_menu": 90,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 53,
+            "id_etiqueta": 18,
+            "id_menu": 92,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 54,
+            "id_etiqueta": 15,
+            "id_menu": 92,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 56,
+            "id_etiqueta": 14,
+            "id_menu": 93,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 58,
+            "id_etiqueta": 12,
+            "id_menu": 94,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 63,
+            "id_etiqueta": 52,
+            "id_menu": 96,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 65,
+            "id_etiqueta": 13,
+            "id_menu": 97,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 66,
+            "id_etiqueta": 43,
+            "id_menu": 97,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 67,
+            "id_etiqueta": 40,
+            "id_menu": 98,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 71,
+            "id_etiqueta": 52,
+            "id_menu": 99,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 74,
+            "id_etiqueta": 6,
+            "id_menu": 100,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 75,
+            "id_etiqueta": 20,
+            "id_menu": 101,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 77,
+            "id_etiqueta": 7,
+            "id_menu": 101,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 81,
+            "id_etiqueta": 5,
+            "id_menu": 103,
+            "id_modulo": null,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 85,
+            "id_etiqueta": 18,
+            "id_menu": null,
+            "id_modulo": 5,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 86,
+            "id_etiqueta": 12,
+            "id_menu": null,
+            "id_modulo": 5,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 95,
+            "id_etiqueta": 43,
+            "id_menu": null,
+            "id_modulo": 17,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 125,
+            "id_etiqueta": 47,
+            "id_menu": null,
+            "id_modulo": 37,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 135,
+            "id_etiqueta": 9,
+            "id_menu": null,
+            "id_modulo": 42,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 137,
+            "id_etiqueta": 13,
+            "id_menu": null,
+            "id_modulo": 42,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 139,
+            "id_etiqueta": 20,
+            "id_menu": null,
+            "id_modulo": 44,
+            "id_roles": 1,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 143,
+            "id_etiqueta": 29,
+            "id_menu": 15,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 146,
+            "id_etiqueta": 1,
+            "id_menu": 20,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 147,
+            "id_etiqueta": 20,
+            "id_menu": 21,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 148,
+            "id_etiqueta": 47,
+            "id_menu": 21,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 150,
+            "id_etiqueta": 12,
+            "id_menu": 22,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 151,
+            "id_etiqueta": 52,
+            "id_menu": 22,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 155,
+            "id_etiqueta": 17,
+            "id_menu": 57,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 156,
+            "id_etiqueta": 9,
+            "id_menu": 57,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 159,
+            "id_etiqueta": 7,
+            "id_menu": 60,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 160,
+            "id_etiqueta": 5,
+            "id_menu": 66,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 161,
+            "id_etiqueta": 29,
+            "id_menu": 66,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 163,
+            "id_etiqueta": 19,
+            "id_menu": 68,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 164,
+            "id_etiqueta": 13,
+            "id_menu": 68,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 170,
+            "id_etiqueta": 1,
+            "id_menu": 71,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 171,
+            "id_etiqueta": 20,
+            "id_menu": 71,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 176,
+            "id_etiqueta": 19,
+            "id_menu": 77,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 187,
+            "id_etiqueta": 29,
+            "id_menu": 87,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 194,
+            "id_etiqueta": 15,
+            "id_menu": 92,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 198,
+            "id_etiqueta": 9,
+            "id_menu": 95,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 200,
+            "id_etiqueta": 43,
+            "id_menu": 96,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 201,
+            "id_etiqueta": 15,
+            "id_menu": 96,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 202,
+            "id_etiqueta": 13,
+            "id_menu": 96,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 203,
+            "id_etiqueta": 6,
+            "id_menu": 97,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 204,
+            "id_etiqueta": 5,
+            "id_menu": 98,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 205,
+            "id_etiqueta": 19,
+            "id_menu": 99,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 206,
+            "id_etiqueta": 43,
+            "id_menu": 99,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 207,
+            "id_etiqueta": 19,
+            "id_menu": 100,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 208,
+            "id_etiqueta": 49,
+            "id_menu": 100,
+            "id_modulo": null,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 216,
+            "id_etiqueta": 50,
+            "id_menu": null,
+            "id_modulo": 4,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 217,
+            "id_etiqueta": 18,
+            "id_menu": null,
+            "id_modulo": 4,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 223,
+            "id_etiqueta": 50,
+            "id_menu": null,
+            "id_modulo": 9,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 229,
+            "id_etiqueta": 52,
+            "id_menu": null,
+            "id_modulo": 17,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 266,
+            "id_etiqueta": 15,
+            "id_menu": null,
+            "id_modulo": 39,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 268,
+            "id_etiqueta": 50,
+            "id_menu": null,
+            "id_modulo": 39,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 272,
+            "id_etiqueta": 9,
+            "id_menu": null,
+            "id_modulo": 41,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 276,
+            "id_etiqueta": 47,
+            "id_menu": null,
+            "id_modulo": 44,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 279,
+            "id_etiqueta": 29,
+            "id_menu": null,
+            "id_modulo": 45,
+            "id_roles": 7,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 281,
+            "id_etiqueta": 16,
+            "id_menu": 15,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 282,
+            "id_etiqueta": 29,
+            "id_menu": 15,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 286,
+            "id_etiqueta": 20,
+            "id_menu": 21,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 291,
+            "id_etiqueta": 14,
+            "id_menu": 57,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 292,
+            "id_etiqueta": 13,
+            "id_menu": 59,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 293,
+            "id_etiqueta": 47,
+            "id_menu": 59,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 294,
+            "id_etiqueta": 13,
+            "id_menu": 60,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 295,
+            "id_etiqueta": 5,
+            "id_menu": 60,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 297,
+            "id_etiqueta": 13,
+            "id_menu": 66,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 298,
+            "id_etiqueta": 17,
+            "id_menu": 68,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 299,
+            "id_etiqueta": 40,
+            "id_menu": 69,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 300,
+            "id_etiqueta": 7,
+            "id_menu": 69,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 301,
+            "id_etiqueta": 29,
+            "id_menu": 69,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 302,
+            "id_etiqueta": 49,
+            "id_menu": 70,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 306,
+            "id_etiqueta": 7,
+            "id_menu": 77,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 308,
+            "id_etiqueta": 7,
+            "id_menu": 78,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 309,
+            "id_etiqueta": 49,
+            "id_menu": 78,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 310,
+            "id_etiqueta": 52,
+            "id_menu": 79,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 312,
+            "id_etiqueta": 5,
+            "id_menu": 79,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 313,
+            "id_etiqueta": 13,
+            "id_menu": 80,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 316,
+            "id_etiqueta": 15,
+            "id_menu": 87,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 318,
+            "id_etiqueta": 13,
+            "id_menu": 87,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 323,
+            "id_etiqueta": 16,
+            "id_menu": 90,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 324,
+            "id_etiqueta": 40,
+            "id_menu": 91,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 325,
+            "id_etiqueta": 29,
+            "id_menu": 91,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 334,
+            "id_etiqueta": 6,
+            "id_menu": 96,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 339,
+            "id_etiqueta": 7,
+            "id_menu": 99,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 340,
+            "id_etiqueta": 40,
+            "id_menu": 99,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 342,
+            "id_etiqueta": 6,
+            "id_menu": 100,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 343,
+            "id_etiqueta": 20,
+            "id_menu": 101,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 345,
+            "id_etiqueta": 17,
+            "id_menu": 101,
+            "id_modulo": null,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 352,
+            "id_etiqueta": 13,
+            "id_menu": null,
+            "id_modulo": 5,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 385,
+            "id_etiqueta": 40,
+            "id_menu": null,
+            "id_modulo": 36,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 386,
+            "id_etiqueta": 6,
+            "id_menu": null,
+            "id_modulo": 37,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 392,
+            "id_etiqueta": 16,
+            "id_menu": null,
+            "id_modulo": 39,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 393,
+            "id_etiqueta": 7,
+            "id_menu": null,
+            "id_modulo": 39,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 398,
+            "id_etiqueta": 18,
+            "id_menu": null,
+            "id_modulo": 41,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 400,
+            "id_etiqueta": 49,
+            "id_menu": null,
+            "id_modulo": 41,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 401,
+            "id_etiqueta": 15,
+            "id_menu": null,
+            "id_modulo": 42,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 409,
+            "id_etiqueta": 18,
+            "id_menu": null,
+            "id_modulo": 45,
+            "id_roles": 22,
+            "created_at": "2026-05-22 17:46:30",
+            "updated_at": "2026-05-22 17:46:30"
+        },
+        {
+            "id": 412,
+            "id_etiqueta": 14,
+            "id_menu": null,
+            "id_modulo": 46,
+            "id_roles": 1,
+            "created_at": "2026-05-31 10:49:51",
+            "updated_at": "2026-05-31 10:49:51"
+        },
+        {
+            "id": 413,
+            "id_etiqueta": 6,
+            "id_menu": null,
+            "id_modulo": 87,
+            "id_roles": 1,
+            "created_at": "2026-06-09 02:21:01",
+            "updated_at": "2026-06-09 02:21:01"
+        }
+    ],
+    "rs_email_templates": [
+        {
+            "id": 1,
+            "config": "{\"empresa\":\"Transportes Elio\",\"logo_width\":150,\"alineacion\":\"left\",\"ancho\":640,\"radio\":10,\"banner_activo\":true,\"banner_titulo\":\"\",\"banner_texto\":\"\",\"direccion\":\"\",\"telefono\":\"\",\"correo\":\"\",\"despedida\":\"Atentamente, el equipo de Transportes Elio.\",\"nota\":\"Este correo fue generado por el sitio web de Transportes Elio.\",\"fondo\":\"#eef2f6\",\"cabecera\":\"#0062a0\",\"pie\":\"#0d2c47\",\"acento\":\"#0062a0\",\"texto\":\"#1d2a36\",\"texto_pie\":\"#ffffff\",\"boton\":\"#0062a0\",\"texto_boton\":\"#ffffff\",\"templates\":{\"pedido\":{\"titulo\":\"¡Gracias por tu compra!\",\"intro\":\"Hola {{nombre}}, recibimos tu pedido y estamos preparando todos sus detalles.\",\"boton\":\"Ver mi pedido\"},\"pedido_admin\":{\"titulo\":\"Nuevo pedido recibido\",\"intro\":\"{{nombre}} realizó el pedido {{codigo}}. Revisa sus productos y datos de entrega.\",\"boton\":\"Revisar pedido\"},\"estado_pedido\":{\"titulo\":\"Novedades de tu pedido\",\"intro\":\"Hola {{nombre}}, tu pedido {{codigo}} ahora está en este estado: {{estado}}.\",\"boton\":\"Seguir mi pedido\"},\"verificacion\":{\"titulo\":\"¡Bienvenido a Transportes Elio!\",\"intro\":\"Hola {{nombre}}, verifica tu correo para completar tu registro y empezar a descubrir nuestros detalles.\",\"boton\":\"Verificar mi correo\"},\"recuperacion\":{\"titulo\":\"Recupera el acceso a tu cuenta\",\"intro\":\"Recibimos una solicitud para cambiar la contraseña de tu cuenta. Usa el botón para crear una nueva.\",\"boton\":\"Crear nueva contraseña\"},\"reclamo\":{\"titulo\":\"Recibimos tu solicitud\",\"intro\":\"Hola {{nombre}}, registramos tu solicitud con el número {{codigo}}. Estos son sus detalles.\",\"boton\":\"Seguir mi solicitud\"},\"nuevo_reclamo\":{\"titulo\":\"Nueva solicitud registrada\",\"intro\":\"Se registró una solicitud de {{nombre}} con el número {{codigo}}.\",\"boton\":\"Revisar solicitudes\"},\"estado_reclamo\":{\"titulo\":\"Actualización de tu solicitud\",\"intro\":\"Hola {{nombre}}, el estado de tu solicitud {{codigo}} se ha actualizado.\",\"boton\":\"Seguir mi solicitud\"},\"contacto\":{\"titulo\":\"Nuevo mensaje de contacto\",\"intro\":\"{{nombre}} escribió desde la web sobre: {{asunto}}.\",\"boton\":\"Responder por correo\"},\"suscripcion\":{\"titulo\":\"¡Gracias por suscribirte!\",\"intro\":\"Ahora recibirás nuestras promociones, novedades y beneficios en tu correo.\",\"boton\":\"Explorar la tienda\"},\"admin_suscripcion\":{\"titulo\":\"Una nueva persona se unió a Transportes Elio\",\"intro\":\"Se registró una nueva suscripción en la web.\",\"boton\":\"Ver suscriptores\"},\"campana\":{\"titulo\":\"{{asunto}}\",\"intro\":\"{{contenido}}\",\"boton\":\"Ver en Transportes Elio\"}},\"logo_path\":\"assets/images/brand/elio-logo-oficial-blanco.png\",\"banner_path\":\"assets/images/email/banner-cisternas-elio.jpg\",\"detalle\":\"#4fae1f\"}",
+            "created_at": "2026-10-12 17:04:55",
+            "updated_at": "2026-12-10 17:21:58"
+        }
+    ],
+    "web_empresa": [],
+    "web_empresa_red": [],
+    "web_empresa_sede": [],
+    "web_pagina": [
+        {
+            "id_pagina": 1,
+            "slug": "inicio",
+            "nombre": "Inicio",
+            "ruta": "/",
+            "en_menu": 1,
+            "orden_menu": 1,
+            "titulo_seo": "Transportes Elio S.A.C. | Transporte de combustibles y carga en el Perú",
+            "descripcion_seo": "Transportes Elio S.A.C.: transporte terrestre de combustibles líquidos, carga en general y servicio de camioneta de escolta a nivel nacional, desde Lima y Arequipa.",
+            "og_imagen": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 15:16:56",
+            "updated_at": "2026-12-09 15:16:56"
+        },
+        {
+            "id_pagina": 2,
+            "slug": "nosotros",
+            "nombre": "Nosotros",
+            "ruta": "/nosotros",
+            "en_menu": 1,
+            "orden_menu": 2,
+            "titulo_seo": "Nosotros | Transportes Elio S.A.C.",
+            "descripcion_seo": "Conozca la historia, misión, visión, valores y el Sistema de Gestión Integrado de Transportes Elio S.A.C.",
+            "og_imagen": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 15:16:56",
+            "updated_at": "2026-12-09 15:16:56"
+        },
+        {
+            "id_pagina": 3,
+            "slug": "servicios",
+            "nombre": "Servicios",
+            "ruta": "/servicios",
+            "en_menu": 1,
+            "orden_menu": 3,
+            "titulo_seo": "Servicios | Transportes Elio S.A.C.",
+            "descripcion_seo": "Transporte de combustibles líquidos, carga en general y camioneta de escolta. Instalaciones, unidades, personal y capacitación de Transportes Elio S.A.C.",
+            "og_imagen": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 15:16:56",
+            "updated_at": "2026-12-09 15:16:56"
+        },
+        {
+            "id_pagina": 4,
+            "slug": "contacto",
+            "nombre": "Contacto",
+            "ruta": "/contacto",
+            "en_menu": 1,
+            "orden_menu": 4,
+            "titulo_seo": "Contacto | Transportes Elio S.A.C.",
+            "descripcion_seo": "Solicite una cotización de transporte de combustibles, carga en general o camioneta de escolta. Sede principal en Lima y planta en Arequipa.",
+            "og_imagen": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 15:16:56",
+            "updated_at": "2026-12-09 15:16:56"
+        },
+        {
+            "id_pagina": 5,
+            "slug": "bolsa-trabajo",
+            "nombre": "Bolsa de trabajo",
+            "ruta": "/bolsa-trabajo",
+            "en_menu": 0,
+            "orden_menu": 0,
+            "titulo_seo": "Bolsa de trabajo | Transportes Elio S.A.C.",
+            "descripcion_seo": "Convocatorias laborales de Transportes Elio S.A.C. Revise los puestos disponibles y envíe su CV a través del formulario de postulación.",
+            "og_imagen": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 15:16:56",
+            "updated_at": "2026-12-09 15:16:56"
+        },
+        {
+            "id_pagina": 6,
+            "slug": "comun",
+            "nombre": "Encabezado y pie",
+            "ruta": "",
+            "en_menu": 0,
+            "orden_menu": 99,
+            "titulo_seo": null,
+            "descripcion_seo": null,
+            "og_imagen": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13"
+        }
+    ],
+    "web_seccion": [
+        {
+            "id_seccion": 1,
+            "id_pagina": 1,
+            "tipo": "services",
+            "ancla": null,
+            "nombre_admin": "Servicios",
+            "orden": 0,
+            "visible": "S",
+            "contenido": null,
+            "contenido_borrador": null,
+            "publicado_at": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 16:44:22",
+            "updated_at": "2026-12-10 17:15:49"
+        },
+        {
+            "id_seccion": 2,
+            "id_pagina": 1,
+            "tipo": "clients",
+            "ancla": null,
+            "nombre_admin": "clients",
+            "orden": 0,
+            "visible": "N",
+            "contenido": null,
+            "contenido_borrador": null,
+            "publicado_at": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 16:44:22",
+            "updated_at": "2026-12-10 17:15:49"
+        },
+        {
+            "id_seccion": 3,
+            "id_pagina": 1,
+            "tipo": "page",
+            "ancla": null,
+            "nombre_admin": "Banner grande",
+            "orden": 0,
+            "visible": "S",
+            "contenido": null,
+            "contenido_borrador": null,
+            "publicado_at": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 17:19:20",
+            "updated_at": "2026-12-10 17:15:49"
+        },
+        {
+            "id_seccion": 4,
+            "id_pagina": 6,
+            "tipo": "whatsapp",
+            "ancla": null,
+            "nombre_admin": "Botón de WhatsApp",
+            "orden": 0,
+            "visible": "N",
+            "contenido": null,
+            "contenido_borrador": null,
+            "publicado_at": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 17:33:39",
+            "updated_at": "2026-12-10 17:56:19"
+        },
+        {
+            "id_seccion": 5,
+            "id_pagina": 2,
+            "tipo": "mv",
+            "ancla": null,
+            "nombre_admin": "Misión y visión",
+            "orden": 0,
+            "visible": "S",
+            "contenido": null,
+            "contenido_borrador": null,
+            "publicado_at": null,
+            "Activo": "S",
+            "created_at": "2026-12-09 17:34:04",
+            "updated_at": "2026-12-09 17:35:37"
+        },
+        {
+            "id_seccion": 6,
+            "id_pagina": 3,
+            "tipo": "units",
+            "ancla": null,
+            "nombre_admin": "Unidades",
+            "orden": 0,
+            "visible": "S",
+            "contenido": "{\"lists\": {\"lista2\": [{\"tpl\": 0, \"fields\": {}, \"visible\": true}, {\"tpl\": 1, \"fields\": {}, \"visible\": true}, {\"tpl\": 2, \"fields\": {}, \"visible\": true}, {\"tpl\": 3, \"fields\": {}, \"visible\": true}, {\"tpl\": 4, \"fields\": {}, \"visible\": true}]}}",
+            "contenido_borrador": "{\"lists\": {\"lista2\": [{\"tpl\": 0, \"fields\": {}, \"visible\": true}, {\"tpl\": 1, \"fields\": {}, \"visible\": true}, {\"tpl\": 2, \"fields\": {}, \"visible\": true}, {\"tpl\": 3, \"fields\": {}, \"visible\": true}, {\"tpl\": 4, \"fields\": {}, \"visible\": true}]}}",
+            "publicado_at": "2026-12-10 17:54:48",
+            "Activo": "S",
+            "created_at": "2026-12-09 17:46:27",
+            "updated_at": "2026-12-10 17:54:48"
+        },
+        {
+            "id_seccion": 7,
+            "id_pagina": 6,
+            "tipo": "pie",
+            "ancla": null,
+            "nombre_admin": "Pie de página",
+            "orden": 0,
+            "visible": "S",
+            "contenido": "{\"lists\": {\"lista2\": [{\"tpl\": 0, \"fields\": {}, \"visible\": true}, {\"tpl\": 1, \"fields\": {}, \"visible\": true}, {\"tpl\": 1, \"fields\": {\"url1\": \"https://www.instagram.com/\"}, \"visible\": true}], \"lista3\": [{\"tpl\": 0, \"fields\": {\"txt1\": \"Inicio\"}, \"visible\": true}, {\"tpl\": 1, \"fields\": {}, \"visible\": true}, {\"tpl\": 2, \"fields\": {}, \"visible\": true}, {\"tpl\": 3, \"fields\": {}, \"visible\": true}]}}",
+            "contenido_borrador": "{\"lists\": {\"lista2\": [{\"tpl\": 0, \"fields\": {}, \"visible\": true}, {\"tpl\": 1, \"fields\": {}, \"visible\": true}, {\"tpl\": 1, \"fields\": {\"url1\": \"https://www.instagram.com/\"}, \"visible\": true}], \"lista3\": [{\"tpl\": 0, \"fields\": {\"txt1\": \"Inicio\"}, \"visible\": true}, {\"tpl\": 1, \"fields\": {}, \"visible\": true}, {\"tpl\": 2, \"fields\": {}, \"visible\": true}, {\"tpl\": 3, \"fields\": {}, \"visible\": true}]}}",
+            "publicado_at": "2026-12-10 18:04:02",
+            "Activo": "S",
+            "created_at": "2026-12-10 17:47:00",
+            "updated_at": "2026-12-10 18:06:41"
+        },
+        {
+            "id_seccion": 8,
+            "id_pagina": 4,
+            "tipo": "channels",
+            "ancla": null,
+            "nombre_admin": "Canales",
+            "orden": 0,
+            "visible": "S",
+            "contenido": "{\"lists\": {\"lista1\": [{\"tpl\": 0, \"fields\": {\"txt2\": \"99999132431\", \"txt3\": \"Llamadas y WhatsApp\"}, \"visible\": true}, {\"tpl\": 1, \"fields\": {\"txt2\": \"ejemplogmail.com\"}, \"visible\": true}, {\"tpl\": 2, \"fields\": {\"txt2\": \"24/7\", \"txt3\": \"Lun-Dom\"}, \"visible\": true}, {\"tpl\": 3, \"fields\": {}, \"visible\": true}]}}",
+            "contenido_borrador": "{\"lists\": {\"lista1\": [{\"tpl\": 0, \"fields\": {\"txt2\": \"99999132431\", \"txt3\": \"Llamadas y WhatsApp\"}, \"visible\": true}, {\"tpl\": 1, \"fields\": {\"txt2\": \"ejemplogmail.com\"}, \"visible\": true}, {\"tpl\": 2, \"fields\": {\"txt2\": \"24/7\", \"txt3\": \"Lun-Dom\"}, \"visible\": true}, {\"tpl\": 3, \"fields\": {}, \"visible\": true}]}}",
+            "publicado_at": "2026-12-10 18:06:44",
+            "Activo": "S",
+            "created_at": "2026-12-10 17:54:03",
+            "updated_at": "2026-12-10 18:06:44"
+        },
+        {
+            "id_seccion": 9,
+            "id_pagina": 2,
+            "tipo": "about-certs",
+            "ancla": null,
+            "nombre_admin": "Certificados + políticas",
+            "orden": 0,
+            "visible": "S",
+            "contenido": "{\"lists\": {\"lista1\": [{\"tpl\": 0, \"fields\": {}, \"visible\": true}, {\"tpl\": 1, \"fields\": {}, \"visible\": true}, {\"tpl\": 2, \"fields\": {}, \"visible\": true}]}}",
+            "contenido_borrador": "{\"lists\": {\"lista1\": [{\"tpl\": 0, \"fields\": {}, \"visible\": true}, {\"tpl\": 1, \"fields\": {}, \"visible\": true}, {\"tpl\": 2, \"fields\": {}, \"visible\": true}]}}",
+            "publicado_at": "2026-12-10 18:04:02",
+            "Activo": "S",
+            "created_at": "2026-12-10 18:03:58",
+            "updated_at": "2026-12-10 18:04:02"
+        }
+    ],
+    "web_convocatoria": [
+        {
+            "id_convocatoria": 1,
+            "slug": "conductor-cisterna",
+            "titulo": "Conductor de cisterna de combustible",
+            "area": "Operaciones",
+            "ciudad": "Arequipa",
+            "modalidad": "Tiempo completo",
+            "publicado": "2026-12-01",
+            "cierre": null,
+            "resumen": "Conducción de unidades de transporte de hidrocarburos en rutas de costa y sierra.",
+            "requisitos": "[\"Licencia de conducir A-IIIc\", \"Capacitación en materiales peligrosos (Hazmat)\", \"Disponibilidad para viajar\"]",
+            "es_ejemplo": "S",
+            "orden": 0,
+            "visible": "S",
+            "Activo": "S",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13"
+        },
+        {
+            "id_convocatoria": 2,
+            "slug": "mecanico-automotriz",
+            "titulo": "Mecánico automotriz de vehículos pesados",
+            "area": "Mantenimiento",
+            "ciudad": "Arequipa",
+            "modalidad": "Tiempo completo",
+            "publicado": "2026-12-01",
+            "cierre": null,
+            "resumen": "Mantenimiento preventivo y correctivo de tractos y semirremolques en el taller de la planta.",
+            "requisitos": "[\"Formación técnica en mecánica automotriz\", \"Experiencia en vehículos pesados\"]",
+            "es_ejemplo": "S",
+            "orden": 1,
+            "visible": "S",
+            "Activo": "S",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13"
+        },
+        {
+            "id_convocatoria": 3,
+            "slug": "asistente-hsec",
+            "titulo": "Asistente HSEC",
+            "area": "HSEC",
+            "ciudad": "Lima",
+            "modalidad": "Tiempo completo",
+            "publicado": "2026-12-01",
+            "cierre": null,
+            "resumen": "Apoyo en la gestión de seguridad, salud ocupacional, medio ambiente y comunidades.",
+            "requisitos": "[\"Formación en seguridad industrial o afines\", \"Conocimiento de normas ISO 45001 e ISO 14001\"]",
+            "es_ejemplo": "S",
+            "orden": 2,
+            "visible": "S",
+            "Activo": "S",
+            "created_at": "2026-12-09 16:33:13",
+            "updated_at": "2026-12-09 16:33:13"
+        }
+    ]
+}

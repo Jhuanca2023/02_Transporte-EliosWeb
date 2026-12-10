@@ -22,8 +22,7 @@ export default defineConfig(({ mode }) => {
         overlay: false
       },
       cors: {
-        // origin: 'http://localhost:8000',//desarrollo
-        origin: 'https://rossety.pe',//produccion
+        origin: 'http://localhost:8000', // solo servidor de desarrollo
         credentials: false
       },
       // Proxy SOLO para desarrollo local: vite dev sirve en :5173 y reenvia

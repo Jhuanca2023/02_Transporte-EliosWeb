@@ -12,7 +12,6 @@ import useAuth from "app/hooks/useAuth";
 import { SIDEBAR_RESET_STATE_KEY } from "app/hooks/useSidebarModuleReset";
 import useTabs from "app/contexts/TabsContext";
 import { normalizeTabPath } from "app/contexts/TabsContext";
-import FavoriteIcon from "@mui/icons-material/Favorite";
 import MenuFavoriteHeart from "app/components/MenuFavoriteHeart";
 import { pathsMatch } from "app/utils/flattenNavItems";
 import { filterNavItems } from "./filterNavItems";
@@ -261,14 +260,11 @@ export default function MatxVerticalNav({ items, searchQuery = "", variant = "si
                   {item.name}
                 </StyledText>
                 <Box mx="auto" />
-                {variant === "favoritos" ? (
-                  <FavoriteIcon
-                    className="sidenavHoverShow"
-                    sx={{ fontSize: 18, color: "rgba(255,255,255,0.92)", mr: 0.75, flexShrink: 0 }}
-                  />
-                ) : (
-                  <MenuFavoriteHeart item={item} mode={mode} />
-                )}
+                <MenuFavoriteHeart
+                  item={item}
+                  mode={mode}
+                  allowRemove={variant === "favoritos"}
+                />
                 {item.badge && (
                   <BadgeValue className="sidenavHoverShow">{item.badge.value}</BadgeValue>
                 )}
