@@ -165,6 +165,12 @@ class EmailTemplate
         if (! $preview && $message instanceof Message) {
             return $message->embed($real);
         }
+        // Vista previa del panel: la imagen va incrustada, así no depende del dominio, del https ni del proxy.
+        if ($preview && filesize($real) <= 3 * 1024 * 1024) {
+            $mime = (function_exists('mime_content_type') ? mime_content_type($real) : null) ?: (str_ends_with(strtolower($real), '.png') ? 'image/png' : 'image/jpeg');
+
+            return 'data:' . $mime . ';base64,' . base64_encode((string) file_get_contents($real));
+        }
 
         return asset(ltrim($path, '/'));
     }

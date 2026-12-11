@@ -1,0 +1,91 @@
+# =====================================================================
+#  Transportes Elio — producción (https://transporte-elios.com)
+#  Al subir al servidor, este archivo se renombra a .env
+#  Completa las líneas marcadas con  >>> COMPLETAR
+# =====================================================================
+
+APP_NAME="Transportes Elio"
+APP_ENV=production
+APP_KEY=base64:oNZ9ebOz4PrjiNc7V3CYsACtyNQDvO1nUOS+NoWJlXA=
+APP_DEBUG=false
+APP_URL=https://transporte-elios.com
+APP_TIMEZONE=America/Lima
+APP_VERSION=1.0.0
+
+LOG_CHANNEL=stack
+LOG_DEPRECATIONS_CHANNEL=null
+LOG_LEVEL=error
+
+# --- Sitio público (SEO) ---
+ELIO_SITE_URL=https://transporte-elios.com
+ELIO_GOOGLE_VERIFICATION=
+ELIO_BING_VERIFICATION=
+ELIO_BOLSA_ACTIVA=false
+
+# --- Base de datos (cPanel → Bases de datos MySQL) ---
+# Si la conexión falla, revisa en cPanel el nombre exacto del usuario (con o sin el prefijo minedukj_)
+# y que el usuario esté asignado a la base con "Todos los privilegios".
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=minedukj_bd_transportes
+DB_USERNAME=minedukj_TransportesElio
+DB_PASSWORD=TransportesElio
+DB_TIMEZONE=-05:00
+
+# --- Panel administrativo (se sirve en /admin del mismo dominio) ---
+APP_URL_FROND=https://transporte-elios.com
+FRONTEND_URL=https://transporte-elios.com/admin
+FRONTEND_OAUTH_PATH=/admin
+# Solo si el contenido de public/ va dentro de public_html y el código en otra carpeta:
+# APP_PUBLIC_PATH=/home/USUARIO_CPANEL/public_html
+APP_PUBLIC_PATH=
+
+CORS_ALLOWED_ORIGINS=https://transporte-elios.com,https://www.transporte-elios.com
+
+SESSION_DRIVER=file
+SESSION_LIFETIME=120
+SESSION_DOMAIN=transporte-elios.com
+SESSION_SECURE_COOKIE=true
+
+# --- Primer administrador (php artisan db:seed) ---
+# Sin ADMIN_PASSWORD se genera una contraseña temporal y se muestra una vez.
+ADMIN_EMAIL=subastas@transporte-elios.com
+ADMIN_PASSWORD=
+
+# --- Inicio de sesión con Google / Microsoft (opcional) ---
+# Crear las credenciales para este dominio y cargarlas aquí o en el panel.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=https://transporte-elios.com/api/auth/oauth/callback/google
+GOOGLE_REDIRECT=https://transporte-elios.com/api/auth/oauth/callback/google
+MICROSOFT_CLIENT_ID=
+MICROSOFT_CLIENT_SECRET=
+MICROSOFT_TENANT_ID=common
+MICROSOFT_REDIRECT_URI=https://transporte-elios.com/api/auth/oauth/callback/microsoft
+
+BROADCAST_DRIVER=log
+CACHE_DRIVER=file
+FILESYSTEM_DISK=local
+QUEUE_CONNECTION=sync
+
+# --- Correo (buzón subastas@transporte-elios.com en cPanel → Cuentas de correo) ---
+MAIL_MAILER=smtp
+MAIL_HOST=mail.transporte-elios.com
+MAIL_PORT=465
+MAIL_ENCRYPTION=ssl
+MAIL_USERNAME=subastas@transporte-elios.com
+# Contraseña del buzón info@ (cPanel → Cuentas de correo). Si tiene símbolos, ponla entre comillas simples.
+MAIL_PASSWORD=TransportesElios
+MAIL_FROM_ADDRESS=subastas@transporte-elios.com
+MAIL_FROM_NAME="Transportes Elio"
+MAIL_CONTACT_TO=subastas@transporte-elios.com
+MAIL_EHLO_DOMAIN=transporte-elios.com
+
+# --- Autenticación del panel (JWT) ---
+JWT_SECRET=27833467b9c0e500432fd9444a8abc356d1717040fd0c102adf5f00b6888736d
+JWT_TTL=480
+JWT_BLACKLIST_GRACE_PERIOD=30
+AUTH_REFRESH_DAYS=365
+AUTH_2FA_TRUSTED_DEVICE_DAYS=5
+
