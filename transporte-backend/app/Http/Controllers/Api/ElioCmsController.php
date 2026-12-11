@@ -17,7 +17,7 @@ use Illuminate\Support\Str;
  */
 class ElioCmsController extends Controller
 {
-    private const SLUGS = ['inicio', 'nosotros', 'servicios', 'contacto', 'bolsa-trabajo', ElioCms::COMUN];
+    private const SLUGS = ['inicio', 'nosotros', 'servicios', 'servicio-combustibles', 'servicio-carga', 'servicio-escolta', 'contacto', 'bolsa-trabajo', ElioCms::COMUN];
 
     private function ok($result = null, string $message = 'OK')
     {
@@ -83,10 +83,13 @@ class ElioCmsController extends Controller
             'contenido'   => (object) $cms->documento($slug, true),
             'comun'       => (object) $cms->documento(ElioCms::COMUN, true),
             'preview_url' => URL::temporarySignedRoute('elio.preview', now()->addHours(8), ['slug' => $slug]),
-            'web_url'     => url(ElioCms::PAGINAS[$slug] === 'index' ? '/' : '/' . $slug),
+            'web_url'     => url(ElioCms::ruta($slug)),
             'titulo_seo'  => $pagina->titulo_seo ?? '',
             'descripcion_seo' => $pagina->descripcion_seo ?? '',
             'og_imagen'   => $pagina->og_imagen ?? '',
+            // Para la vista previa de Google: URL pública real y lo que usa la web si los campos quedan vacíos
+            'url_publica' => ElioCms::abs(ElioCms::ruta($slug)),
+            'seo_plantilla' => ElioCms::seoPlantilla($slug),
             'pendientes'  => $this->pendientes(),
         ]);
     }
@@ -222,7 +225,7 @@ class ElioCmsController extends Controller
     {
         $id = $this->idPagina($slug);
         $data = $request->validate([
-            'titulo_seo'      => 'required|string|max:70',
+            'titulo_seo'      => 'nullable|string|max:70',
             'descripcion_seo' => 'nullable|string|max:170',
             'og_imagen'       => 'nullable|string|max:500',
         ]);
