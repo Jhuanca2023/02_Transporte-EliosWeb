@@ -13,7 +13,18 @@ import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import LockIcon from "@mui/icons-material/Lock";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 
-const DESC_MAX = 180;
+const DESC_MAX = 170;
+const TITULO_MAX = 70;
+
+/* Dirección pública de la página (la web, no el panel): https://dominio/ruta */
+const partesUrl = (url, ruta) => {
+  try {
+    const u = new URL(url);
+    return { host: u.host, ruta: u.pathname };
+  } catch {
+    return { host: window.location.host, ruta: ruta || "/" };
+  }
+};
 
 /* ─── Character-count helper ─── */
 function CharCount({ value, max }) {
@@ -83,6 +94,8 @@ const MetadatosPaginaEditPage = ({ accessButton, dataRowEditNew, ...props }) => 
     if (esNuevo) props.crearMetadatos(payload);
     else         props.actualizarMetadatos(payload);
   };
+
+  const web = partesUrl(dataRowEditNew?.url_publica, slug);
 
   const puedeGrabar = (esNuevo && accessButton?.crear) || (!esNuevo && accessButton?.editar);
 
@@ -234,6 +247,7 @@ const MetadatosPaginaEditPage = ({ accessButton, dataRowEditNew, ...props }) => 
                   fullWidth size="small"
                   placeholder="Ej: Inicio | Mi Empresa — Servicios de impresión"
                   value={titulo}
+                  inputProps={{ maxLength: TITULO_MAX }}
                   onChange={(e) => { setTitulo(e.target.value); setErrors((x) => ({ ...x, titulo: "" })); }}
                   error={Boolean(errors.titulo)}
                   helperText={errors.titulo || "Aparece en la pestaña del navegador y en los resultados de Google."}
@@ -361,7 +375,7 @@ const MetadatosPaginaEditPage = ({ accessButton, dataRowEditNew, ...props }) => 
                 ))}
                 <Box sx={{ flex: 1, ml: 1, bgcolor: "#fff", borderRadius: 1, px: 1, py: 0.3, border: "1px solid #e2e8f0" }}>
                   <Typography sx={{ fontSize: "0.62rem", color: "#5f6368" }}>
-                    {window.location.host}{slug || "/"}
+                    {web.host}{web.ruta}
                   </Typography>
                 </Box>
               </Box>
@@ -371,7 +385,7 @@ const MetadatosPaginaEditPage = ({ accessButton, dataRowEditNew, ...props }) => 
                   {titulo || <span style={{ color: "#94a3b8" }}>Título de la página…</span>}
                 </Typography>
                 <Typography sx={{ fontSize: "0.68rem", color: "#006621", mb: 0.4 }}>
-                  {window.location.host} › {String(slug || "").replace(/^\//, "") || "inicio"}
+                  {[web.host, ...web.ruta.split("/").filter(Boolean)].join(" › ")}
                 </Typography>
                 <Typography sx={{
                   fontSize: "0.68rem", color: "#545454", lineHeight: 1.5,
@@ -386,7 +400,7 @@ const MetadatosPaginaEditPage = ({ accessButton, dataRowEditNew, ...props }) => 
             <Box sx={{ mt: 2.5, display: "flex", flexDirection: "column", gap: 1.5 }}>
               {/* Tip cards */}
               {[
-                { label: "Slug", value: slug || "—", note: "Identificador único. No modificable.", icon: "🔑" },
+                { label: "Dirección", value: "", note: `${web.host}${web.ruta} · No modificable.`, icon: "🔑" },
                 { label: "Título", value: titulo ? `${titulo.length} car.` : "—", note: "Óptimo: 50–60 caracteres.", icon: "📋" },
                 { label: "Descripción", value: descripcion ? `${descripcion.length} car.` : "—", note: "Óptimo: 120–160 caracteres.", icon: "📝" },
               ].map(({ label, value, note, icon }) => (

@@ -33,6 +33,8 @@ class MetadatosPaginaController extends Controller
             'nombre_pagina' => $p->ruta !== '' ? $p->ruta : '/'.$p->slug,
             'nombre' => $p->nombre,
             'slug' => $p->slug,
+            // Dirección pública real (para la vista previa de Google del panel)
+            'url_publica' => ElioCms::abs(ElioCms::ruta($p->slug)),
             'titulo_pagina' => (string) $p->titulo_seo,
             'descripcion_pagina' => (string) $p->descripcion_seo,
             'activo' => 'S',
@@ -70,11 +72,11 @@ class MetadatosPaginaController extends Controller
     {
         $v = Validator::make($request->all(), [
             'id' => 'required|integer',
-            'titulo_pagina' => 'required|string|min:10|max:75',
-            'descripcion_pagina' => 'required|string|min:50|max:180',
+            'titulo_pagina' => 'required|string|min:10|max:70',
+            'descripcion_pagina' => 'required|string|min:50|max:170',
         ], [
-            'titulo_pagina.max' => 'El título debe tener como máximo 75 caracteres para que Google lo muestre completo.',
-            'descripcion_pagina.max' => 'La descripción debe tener como máximo 180 caracteres para que Google la muestre completa.',
+            'titulo_pagina.max' => 'El título debe tener como máximo 70 caracteres para que Google lo muestre completo.',
+            'descripcion_pagina.max' => 'La descripción debe tener como máximo 170 caracteres para que Google la muestre completa.',
             'descripcion_pagina.min' => 'La descripción debe tener al menos 50 caracteres.',
         ]);
         if ($v->fails()) {

@@ -6,7 +6,8 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Web — Transportes Elio
 |--------------------------------------------------------------------------
-| Sitio institucional: Inicio, Nosotros, Servicios, Contacto y Bolsa de trabajo.
+| Sitio institucional: Inicio, Nosotros, Servicios (y una página por servicio),
+| Contacto y Bolsa de trabajo.
 |
 | Cada página se arma con la plantilla (resources/elio/*.html) y el contenido
 | publicado desde el admin (App\Support\ElioCms). /cms-preview/{slug} muestra
@@ -44,22 +45,17 @@ if (! function_exists('adminSpaResponse')) {
     }
 }
 
-$elioPaginas = [
-    '/'              => 'index',
-    '/nosotros'      => 'nosotros',
-    '/servicios'     => 'servicios',
-    '/contacto'      => 'contacto',
-    '/bolsa-trabajo' => 'bolsa-trabajo',
-];
+// slug => URL pública (incluye las páginas de cada servicio: /servicios/carga-general, ...)
+$elioPaginas = \App\Support\ElioCms::RUTAS;
 
-foreach ($elioPaginas as $uri => $archivo) {
+foreach ($elioPaginas as $slug => $uri) {
+    $archivo = \App\Support\ElioCms::PAGINAS[$slug];
     // Bolsa de trabajo desactivada (config/elio.php): la página lleva a Contacto
-    if ($archivo === 'bolsa-trabajo' && ! config('elio.bolsa_activa')) {
+    if ($slug === 'bolsa-trabajo' && ! config('elio.bolsa_activa')) {
         Route::get($uri, fn () => redirect('/contacto'))->name($archivo);
         Route::get("/{$archivo}.html", fn () => redirect('/contacto'));
         continue;
     }
-    $slug = $archivo === 'index' ? 'inicio' : $archivo;
     Route::get($uri, fn () => response(\App\Support\ElioCms::publico($slug), 200, [
         'Content-Type' => 'text/html; charset=UTF-8',
     ]))->name($archivo === 'index' ? 'home' : $archivo);
@@ -72,7 +68,7 @@ Route::get('/cms-preview/{slug}', fn (string $slug) => response((new \App\Suppor
     'Content-Type'  => 'text/html; charset=UTF-8',
     'Cache-Control' => 'no-store',
     'X-Robots-Tag'  => 'noindex, nofollow',
-]))->middleware('signed')->where('slug', 'inicio|nosotros|servicios|contacto|bolsa-trabajo')->name('elio.preview');
+]))->middleware('signed')->where('slug', implode('|', array_keys(\App\Support\ElioCms::PAGINAS)))->name('elio.preview');
 
 Route::get('/robots.txt', fn () => response(
     "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /cms-preview\nDisallow: /storage/\n\n"
@@ -83,7 +79,6 @@ Route::get('/robots.txt', fn () => response(
 // Sitemap: solo páginas públicas que responden 200 (la bolsa entra solo si está activa),
 // con la fecha real de la última publicación de cada página.
 Route::get('/sitemap.xml', function () use ($elioPaginas) {
-    $slugs = ['/' => 'inicio', '/nosotros' => 'nosotros', '/servicios' => 'servicios', '/contacto' => 'contacto', '/bolsa-trabajo' => 'bolsa-trabajo'];
     $paginas = \Illuminate\Support\Facades\DB::table('web_pagina')->get()->keyBy('slug');
     $fecha = function (?object $p) {
         if (! $p) return null;
@@ -92,11 +87,10 @@ Route::get('/sitemap.xml', function () use ($elioPaginas) {
         return $f ? \Illuminate\Support\Carbon::parse($f)->toAtomString() : null;
     };
     $comun = $fecha($paginas->get('comun'));
-    $prioridad = ['inicio' => '1.0', 'servicios' => '0.9', 'nosotros' => '0.8', 'contacto' => '0.8', 'bolsa-trabajo' => '0.6'];
-    $urls = collect(array_keys($elioPaginas))
-        ->filter(fn ($u) => $u !== '/bolsa-trabajo' || config('elio.bolsa_activa'))
-        ->map(function ($u) use ($slugs, $paginas, $fecha, $comun, $prioridad) {
-            $slug = $slugs[$u] ?? ltrim($u, '/');
+    $prioridad = ['inicio' => '1.0', 'servicios' => '0.9', 'servicio-combustibles' => '0.9', 'servicio-carga' => '0.8', 'servicio-escolta' => '0.8', 'nosotros' => '0.8', 'contacto' => '0.8', 'bolsa-trabajo' => '0.6'];
+    $urls = collect($elioPaginas)
+        ->filter(fn ($u, $slug) => $slug !== 'bolsa-trabajo' || config('elio.bolsa_activa'))
+        ->map(function ($u, $slug) use ($paginas, $fecha, $comun, $prioridad) {
             $lastmod = max(array_filter([$fecha($paginas->get($slug)), $comun]) ?: ['']);
             return '  <url><loc>'.e(\App\Support\ElioCms::abs($u)).'</loc>'
                 .($lastmod ? '<lastmod>'.$lastmod.'</lastmod>' : '')

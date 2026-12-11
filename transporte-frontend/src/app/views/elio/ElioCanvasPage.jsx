@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   Alert, Badge, Box, Button, Chip, CircularProgress, Collapse, Dialog, DialogActions, DialogContent, DialogTitle,
-  Divider, IconButton, Slide, TextField,
+  Divider, IconButton, Slide,
   Tooltip, Typography,
 } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -28,6 +28,7 @@ import {
 } from "app/api/elio_cms.api";
 import { confirmAction, handleErrorMessages, toastSuccess } from "app/components/notify-messages";
 import { GroupEditor } from "./canvas/CmsFields";
+import SeoPanel from "./canvas/SeoPanel";
 import { ELIO } from "./canvas/elioTheme";
 
 /* Bloques comunes con entrada propia en el menú lateral */
@@ -40,6 +41,9 @@ const PAGINAS = [
   { slug: "inicio", nombre: "Inicio" },
   { slug: "nosotros", nombre: "Nosotros" },
   { slug: "servicios", nombre: "Servicios" },
+  { slug: "servicio-combustibles", nombre: "Servicio: Combustibles líquidos" },
+  { slug: "servicio-carga", nombre: "Servicio: Carga en general" },
+  { slug: "servicio-escolta", nombre: "Servicio: Camioneta de escolta" },
   { slug: "contacto", nombre: "Contacto" },
   { slug: "bolsa-trabajo", nombre: "Bolsa de trabajo" },
 ];
@@ -485,15 +489,7 @@ export default function ElioCanvasPage() {
       ))}
 
       <Eyebrow>Buscadores (Google)</Eyebrow>
-      <Box sx={{ display: "grid", gap: 1.25 }}>
-        <TextField size="small" label="Título de la pestaña" value={seo.titulo_seo} inputProps={{ maxLength: 70 }}
-          helperText={`${seo.titulo_seo.length}/70`} onChange={(e) => setSeo({ ...seo, titulo_seo: e.target.value })} />
-        <TextField size="small" multiline minRows={2} label="Descripción" value={seo.descripcion_seo} inputProps={{ maxLength: 170 }}
-          helperText={`${seo.descripcion_seo.length}/170`} onChange={(e) => setSeo({ ...seo, descripcion_seo: e.target.value })} />
-        <TextField size="small" label="Imagen al compartir (Open Graph)" value={seo.og_imagen} inputProps={{ maxLength: 500 }}
-          helperText="Ruta pública o URL HTTPS de la imagen" onChange={(e) => setSeo({ ...seo, og_imagen: e.target.value })} />
-        <Button variant="outlined" size="small" onClick={guardarSeo} sx={{ justifySelf: "start", textTransform: "none", fontWeight: 600 }}>Guardar datos de buscadores</Button>
-      </Box>
+      <SeoPanel seo={seo} setSeo={setSeo} info={info} onSave={guardarSeo} />
     </Box>
   );
 

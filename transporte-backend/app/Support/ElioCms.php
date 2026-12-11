@@ -37,9 +37,52 @@ class ElioCms
         'servicios'     => 'servicios',
         'contacto'      => 'contacto',
         'bolsa-trabajo' => 'bolsa-trabajo',
+        'servicio-combustibles' => 'servicio-combustibles',
+        'servicio-carga'        => 'servicio-carga',
+        'servicio-escolta'      => 'servicio-escolta',
+    ];
+
+    /** slug => URL pública (las páginas de cada servicio cuelgan de /servicios) */
+    public const RUTAS = [
+        'inicio'                => '/',
+        'nosotros'              => '/nosotros',
+        'servicios'             => '/servicios',
+        'servicio-combustibles' => '/servicios/transporte-de-combustibles',
+        'servicio-carga'        => '/servicios/carga-general',
+        'servicio-escolta'      => '/servicios/camioneta-de-escolta',
+        'contacto'              => '/contacto',
+        'bolsa-trabajo'         => '/bolsa-trabajo',
+    ];
+
+    /** Páginas de detalle de servicio: slug => [nombre del servicio, ancla en /servicios] */
+    public const SERVICIOS = [
+        'servicio-combustibles' => ['Transporte de combustibles líquidos', 'combustibles'],
+        'servicio-carga'        => ['Transporte de carga en general', 'carga-general'],
+        'servicio-escolta'      => ['Camioneta de escolta', 'escolta'],
     ];
 
     public const COMUN = 'comun';
+
+    /** Título, descripción e imagen al compartir que trae la plantilla (los usa la web si el panel los deja vacíos). */
+    public static function seoPlantilla(string $slug): array
+    {
+        $archivo = self::PAGINAS[$slug] ?? null;
+        $html = $archivo ? (string) @file_get_contents(resource_path("elio/{$archivo}.html")) : '';
+        $leer = fn (string $re) => preg_match($re, $html, $m) ? html_entity_decode(trim($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8') : '';
+        $imagen = $leer('/<meta\s+property="og:image"\s+content="([^"]*)"/i');
+
+        return [
+            'titulo'      => $leer('/<title>(.*?)<\/title>/is'),
+            'descripcion' => $leer('/<meta\s+name="description"\s+content="([^"]*)"/i'),
+            'imagen'      => $imagen !== '' ? self::abs($imagen) : '',
+        ];
+    }
+
+    /** URL pública (ruta) de una página. */
+    public static function ruta(string $slug): string
+    {
+        return self::RUTAS[$slug] ?? '/' . $slug;
+    }
 
     /** Bloques comunes a todas las páginas: selector XPath => [clave, etiqueta] */
     private const GLOBALES = [
@@ -70,7 +113,9 @@ class ElioCms
     /** HTML público (con caché hasta publicar). */
     public static function publico(string $slug): string
     {
-        $key = 'elio_cms_html_' . $slug . '_' . self::version() . '_' . date('Ymd') . (config('elio.bolsa_activa') ? '_b' : '')
+        // La clave cambia también al modificar una plantilla (deploy o git pull): nunca se sirve HTML viejo
+        $plantillas = max(array_map('filemtime', glob(resource_path('elio/*.html')) ?: [__FILE__]));
+        $key = 'elio_cms_html_' . $slug . '_' . self::version() . '_' . $plantillas . '_' . date('Ymd') . (config('elio.bolsa_activa') ? '_b' : '')
             . '_' . substr(md5(self::urlSitio()), 0, 8);
 
         return Cache::remember($key, now()->addDay(), fn () => (new self())->render($slug, false));
@@ -803,7 +848,7 @@ class ElioCms
             $putMeta('name', 'twitter:description', $description);
             $putMeta('name', 'twitter:image', $image);
 
-            $canonical = self::abs($slug === 'inicio' ? '/' : '/' . $slug);
+            $canonical = self::abs(self::ruta($slug));
             $link = $xp->query("//link[@rel='canonical']")->item(0);
             if (! $link instanceof DOMElement) {
                 $link = $dom->createElement('link');
@@ -891,16 +936,30 @@ class ElioCms
             }
         }
 
-        // Rutas limpias en lugar de *.html
+        // Rutas limpias en lugar de *.html (servicio-carga.html → /servicios/carga-general)
+        $porArchivo = [];
+        foreach (self::PAGINAS as $s => $archivo) {
+            $porArchivo[$archivo] = self::ruta($s);
+        }
         foreach ($xp->query('//a[@href]') as $a) {
             $h = $a->getAttribute('href');
-            $nuevo = preg_replace_callback('/^(index|nosotros|servicios|contacto|bolsa-trabajo)\.html([?#].*)?$/', function ($m) {
-                $ruta = $m[1] === 'index' ? '/' : '/' . $m[1];
+            if (preg_match('/^([a-z-]+)\.html([?#].*)?$/', $h, $m) && isset($porArchivo[$m[1]])) {
+                $a->setAttribute('href', $porArchivo[$m[1]] . ($m[2] ?? ''));
+            }
+        }
 
-                return $ruta . ($m[2] ?? '');
-            }, $h);
-            if ($nuevo !== $h) {
-                $a->setAttribute('href', $nuevo);
+        // Páginas en subcarpeta (/servicios/...): los recursos relativos pasan a la raíz del sitio
+        if (substr_count(self::ruta($slug), '/') > 1) {
+            foreach ($xp->query('//*[@src or @href or @srcset or @imagesrcset or @content]') as $n) {
+                foreach (['src', 'href', 'srcset', 'imagesrcset', 'content'] as $at) {
+                    if ($n->hasAttribute($at)) {
+                        $v = $n->getAttribute($at);
+                        $nv = preg_replace('#(^|,\s*)assets/#', '$1/assets/', $v);
+                        if ($nv !== $v) {
+                            $n->setAttribute($at, $nv);
+                        }
+                    }
+                }
             }
         }
 
@@ -1025,8 +1084,11 @@ class ElioCms
 
         $nombrePagina = $pagina->nombre ?? ucfirst(str_replace('-', ' ', $slug));
         $migas = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => $base . '/']];
+        if (isset(self::SERVICIOS[$slug])) {
+            $migas[] = ['@type' => 'ListItem', 'position' => 2, 'name' => 'Servicios', 'item' => self::abs(self::ruta('servicios'))];
+        }
         if ($slug !== 'inicio') {
-            $migas[] = ['@type' => 'ListItem', 'position' => 2, 'name' => $nombrePagina, 'item' => $canonical];
+            $migas[] = ['@type' => 'ListItem', 'position' => count($migas) + 1, 'name' => self::SERVICIOS[$slug][0] ?? $nombrePagina, 'item' => $canonical];
         }
         $webPage = [
             '@type' => $slug === 'contacto' ? 'ContactPage' : ($slug === 'nosotros' ? 'AboutPage' : 'WebPage'),
@@ -1040,18 +1102,33 @@ class ElioCms
         $graph[] = $webPage;
         $graph[] = ['@type' => 'BreadcrumbList', '@id' => $canonical . '#breadcrumb', 'itemListElement' => $migas];
 
-        // Servicios: los tres que muestra la página (nombre y ancla reales)
-        if ($slug === 'servicios' || $slug === 'inicio') {
-            foreach ([
-                ['Transporte de combustibles líquidos', 'combustibles'],
-                ['Transporte de carga en general', 'carga-general'],
-                ['Camioneta de escolta', 'escolta'],
-            ] as [$nombre, $ancla]) {
-                $graph[] = [
-                    '@type' => 'Service', 'name' => $nombre, 'serviceType' => $nombre,
-                    'url' => $base . '/servicios#' . $ancla, 'provider' => $org,
-                    'areaServed' => ['@type' => 'Country', 'name' => 'Perú'],
-                ];
+        // Servicios: cada uno con su propia página
+        $servicio = function (string $s, bool $completo) use ($org, $image, $description) {
+            [$nombre] = self::SERVICIOS[$s];
+            $url = self::abs(self::ruta($s));
+            $item = [
+                '@type' => 'Service', '@id' => $url . '#service', 'name' => $nombre, 'serviceType' => $nombre,
+                'url' => $url, 'provider' => $org,
+                'areaServed' => ['@type' => 'Country', 'name' => 'Perú'],
+            ];
+            if ($completo) {
+                $item['description'] = $description ?: null;
+                $item['image'] = $image ?: null;
+                $item['mainEntityOfPage'] = ['@id' => $url . '#webpage'];
+            }
+
+            return array_filter($item, fn ($v) => $v !== null);
+        };
+        if (isset(self::SERVICIOS[$slug])) {
+            $graph[] = $servicio($slug, true);
+        } elseif ($slug === 'servicios' || $slug === 'inicio') {
+            $lista = [];
+            foreach (array_keys(self::SERVICIOS) as $i => $s) {
+                $graph[] = $servicio($s, false);
+                $lista[] = ['@type' => 'ListItem', 'position' => $i + 1, 'url' => self::abs(self::ruta($s)), 'name' => self::SERVICIOS[$s][0]];
+            }
+            if ($slug === 'servicios') {
+                $graph[] = ['@type' => 'ItemList', '@id' => $canonical . '#servicios', 'name' => 'Servicios de ' . $sitio, 'itemListElement' => $lista];
             }
         }
 

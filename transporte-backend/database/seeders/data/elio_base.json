@@ -505,7 +505,7 @@
             "created_at": "2026-12-09 16:33:13",
             "updated_at": "2026-12-09 16:33:13",
             "Activo": "S",
-            "orden": 3,
+            "orden": 6,
             "orden_sidebar": null,
             "Icon": "call"
         },
@@ -518,7 +518,7 @@
             "created_at": "2026-12-09 16:33:13",
             "updated_at": "2026-12-10 16:50:21",
             "Activo": "N",
-            "orden": 4,
+            "orden": 7,
             "orden_sidebar": null,
             "Icon": "badge"
         },
@@ -557,7 +557,7 @@
             "created_at": "2026-12-10 16:50:22",
             "updated_at": "2026-12-10 16:50:22",
             "Activo": "S",
-            "orden": 5,
+            "orden": 8,
             "orden_sidebar": null,
             "Icon": "web_asset"
         },
@@ -570,9 +570,48 @@
             "created_at": "2026-12-10 16:50:22",
             "updated_at": "2026-12-10 16:50:22",
             "Activo": "S",
-            "orden": 6,
+            "orden": 9,
             "orden_sidebar": null,
             "Icon": "vertical_align_bottom"
+        },
+        {
+            "id_menu": 261,
+            "id_modulo": 97,
+            "id_menu_padre": null,
+            "nombre": "Servicio · Combustibles",
+            "url": "/sitio-web/servicio-combustibles",
+            "created_at": "2026-12-11 12:00:00",
+            "updated_at": "2026-12-11 12:00:00",
+            "Activo": "S",
+            "orden": 3,
+            "orden_sidebar": null,
+            "Icon": "local_gas_station"
+        },
+        {
+            "id_menu": 262,
+            "id_modulo": 97,
+            "id_menu_padre": null,
+            "nombre": "Servicio · Carga general",
+            "url": "/sitio-web/servicio-carga",
+            "created_at": "2026-12-11 12:00:00",
+            "updated_at": "2026-12-11 12:00:00",
+            "Activo": "S",
+            "orden": 4,
+            "orden_sidebar": null,
+            "Icon": "inventory_2"
+        },
+        {
+            "id_menu": 263,
+            "id_modulo": 97,
+            "id_menu_padre": null,
+            "nombre": "Servicio · Escolta",
+            "url": "/sitio-web/servicio-escolta",
+            "created_at": "2026-12-11 12:00:00",
+            "updated_at": "2026-12-11 12:00:00",
+            "Activo": "S",
+            "orden": 5,
+            "orden_sidebar": null,
+            "Icon": "directions_car"
         }
     ],
     "sistema_objetos": [
@@ -1292,6 +1331,30 @@
         {
             "id_roles": 24,
             "id_menu": 260
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 261
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 261
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 262
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 262
+        },
+        {
+            "id_roles": 1,
+            "id_menu": 263
+        },
+        {
+            "id_roles": 24,
+            "id_menu": 263
         }
     ],
     "seguridad_roles_modulo": [
@@ -3129,6 +3192,48 @@
             "Activo": "S",
             "created_at": "2026-12-09 16:33:13",
             "updated_at": "2026-12-09 16:33:13"
+        },
+        {
+            "id_pagina": 7,
+            "slug": "servicio-combustibles",
+            "nombre": "Servicio: Combustibles líquidos",
+            "ruta": "/servicios/transporte-de-combustibles",
+            "en_menu": 0,
+            "orden_menu": 3,
+            "titulo_seo": "Transporte de combustibles líquidos | Transportes Elio",
+            "descripcion_seo": "Transporte terrestre de combustibles líquidos con unidades certificadas por OSINERGMIN, DREM y MTC, conductores con formación Hazmat y monitoreo GPS.",
+            "og_imagen": null,
+            "Activo": "S",
+            "created_at": "2026-12-11 12:00:00",
+            "updated_at": "2026-12-11 12:00:00"
+        },
+        {
+            "id_pagina": 8,
+            "slug": "servicio-carga",
+            "nombre": "Servicio: Carga en general",
+            "ruta": "/servicios/carga-general",
+            "en_menu": 0,
+            "orden_menu": 3,
+            "titulo_seo": "Transporte de carga en general | Transportes Elio",
+            "descripcion_seo": "Transporte de carga en general por carretera en el Perú, con análisis de riesgos por ruta (IPERC), procedimientos de carga y descarga y monitoreo GPS.",
+            "og_imagen": null,
+            "Activo": "S",
+            "created_at": "2026-12-11 12:00:00",
+            "updated_at": "2026-12-11 12:00:00"
+        },
+        {
+            "id_pagina": 9,
+            "slug": "servicio-escolta",
+            "nombre": "Servicio: Camioneta de escolta",
+            "ruta": "/servicios/camioneta-de-escolta",
+            "en_menu": 0,
+            "orden_menu": 3,
+            "titulo_seo": "Camioneta de escolta en carretera | Transportes Elio",
+            "descripcion_seo": "Camioneta de escolta para acompañar unidades de transporte en carretera: apoyo a la operación en convoy y a la seguridad vial en todo el recorrido.",
+            "og_imagen": null,
+            "Activo": "S",
+            "created_at": "2026-12-11 12:00:00",
+            "updated_at": "2026-12-11 12:00:00"
         }
     ],
     "web_seccion": [
