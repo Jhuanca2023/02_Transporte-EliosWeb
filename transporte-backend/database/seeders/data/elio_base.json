@@ -580,8 +580,8 @@
             "id_menu_padre": null,
             "nombre": "Servicio · Combustibles",
             "url": "/sitio-web/servicio-combustibles",
-            "created_at": "2026-12-11 12:00:00",
-            "updated_at": "2026-12-11 12:00:00",
+            "created_at": "2026-12-11 13:50:09",
+            "updated_at": "2026-12-11 13:50:09",
             "Activo": "S",
             "orden": 3,
             "orden_sidebar": null,
@@ -593,8 +593,8 @@
             "id_menu_padre": null,
             "nombre": "Servicio · Carga general",
             "url": "/sitio-web/servicio-carga",
-            "created_at": "2026-12-11 12:00:00",
-            "updated_at": "2026-12-11 12:00:00",
+            "created_at": "2026-12-11 13:50:09",
+            "updated_at": "2026-12-11 13:50:09",
             "Activo": "S",
             "orden": 4,
             "orden_sidebar": null,
@@ -606,8 +606,8 @@
             "id_menu_padre": null,
             "nombre": "Servicio · Escolta",
             "url": "/sitio-web/servicio-escolta",
-            "created_at": "2026-12-11 12:00:00",
-            "updated_at": "2026-12-11 12:00:00",
+            "created_at": "2026-12-11 13:50:09",
+            "updated_at": "2026-12-11 13:50:09",
             "Activo": "S",
             "orden": 5,
             "orden_sidebar": null,
@@ -3204,8 +3204,8 @@
             "descripcion_seo": "Transporte terrestre de combustibles líquidos con unidades certificadas por OSINERGMIN, DREM y MTC, conductores con formación Hazmat y monitoreo GPS.",
             "og_imagen": null,
             "Activo": "S",
-            "created_at": "2026-12-11 12:00:00",
-            "updated_at": "2026-12-11 12:00:00"
+            "created_at": "2026-12-11 13:50:09",
+            "updated_at": "2026-12-11 13:50:09"
         },
         {
             "id_pagina": 8,
@@ -3218,8 +3218,8 @@
             "descripcion_seo": "Transporte de carga en general por carretera en el Perú, con análisis de riesgos por ruta (IPERC), procedimientos de carga y descarga y monitoreo GPS.",
             "og_imagen": null,
             "Activo": "S",
-            "created_at": "2026-12-11 12:00:00",
-            "updated_at": "2026-12-11 12:00:00"
+            "created_at": "2026-12-11 13:50:09",
+            "updated_at": "2026-12-11 13:50:09"
         },
         {
             "id_pagina": 9,
@@ -3232,8 +3232,8 @@
             "descripcion_seo": "Camioneta de escolta para acompañar unidades de transporte en carretera: apoyo a la operación en convoy y a la seguridad vial en todo el recorrido.",
             "og_imagen": null,
             "Activo": "S",
-            "created_at": "2026-12-11 12:00:00",
-            "updated_at": "2026-12-11 12:00:00"
+            "created_at": "2026-12-11 13:50:09",
+            "updated_at": "2026-12-11 13:50:09"
         }
     ],
     "web_seccion": [
@@ -3340,7 +3340,7 @@
             "publicado_at": "2026-12-10 18:04:02",
             "Activo": "S",
             "created_at": "2026-12-10 17:47:00",
-            "updated_at": "2026-12-10 18:06:41"
+            "updated_at": "2026-12-10 18:37:53"
         },
         {
             "id_seccion": 8,
@@ -3370,7 +3370,22 @@
             "publicado_at": "2026-12-10 18:04:02",
             "Activo": "S",
             "created_at": "2026-12-10 18:03:58",
-            "updated_at": "2026-12-10 18:04:02"
+            "updated_at": "2026-12-10 18:37:53"
+        },
+        {
+            "id_seccion": 10,
+            "id_pagina": 2,
+            "tipo": "page",
+            "ancla": null,
+            "nombre_admin": "Banner grande",
+            "orden": 0,
+            "visible": "S",
+            "contenido": "{\"fields\": {\"tit1\": \"Personas que\\n*mueven* energía\"}}",
+            "contenido_borrador": "{\"fields\": {\"tit1\": \"Personas que\\n*mueven* energía\"}}",
+            "publicado_at": "2026-12-10 18:37:27",
+            "Activo": "S",
+            "created_at": "2026-12-10 18:37:15",
+            "updated_at": "2026-12-10 18:37:53"
         }
     ],
     "web_convocatoria": [

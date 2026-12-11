@@ -1,0 +1,149 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  LUCDESOFT — Configuración del entorno
+#  LOCAL  → valores activos tal como están
+#  PROD   → reemplaza con el valor indicado en el comentario  # PROD: ...
+# ══════════════════════════════════════════════════════════════════════════════
+
+APP_NAME="TranportesElios"
+APP_ENV=local
+APP_KEY=base64:7fzM38+uJ3DjWDz6StGMpiRc49bm2oBFpeSk6/wIDd8=
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+APP_TIMEZONE=America/Lima
+APP_VERSION=v3.7
+
+# ── LOG ─────────────────────────────────────────────────────────────────────
+LOG_CHANNEL=stack
+LOG_DEPRECATIONS_CHANNEL=null
+LOG_LEVEL=error
+
+# ── BASE DE DATOS ────────────────────────────────────────────────────────────
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=bd_transportes
+DB_USERNAME=root
+DB_PASSWORD=Jhuanca
+
+# Offset MySQL para alinear NOW() con America/Lima en hostings que usan UTC
+
+DB_TIMEZONE=-05:00
+
+
+# ── URLs / SPA ───────────────────────────────────────────────────────────────
+APP_URL_FROND=http://localhost:5173
+FRONTEND_URL=http://localhost:5173/admin
+FRONTEND_OAUTH_PATH=/admin
+
+# cPanel (laravel + public_html separados). En local dejar comentado:
+APP_PUBLIC_PATH=
+VITE_PUBLIC_DIR=public
+
+
+# Web Push (alertas campus)
+VAPID_PUBLIC_KEY=BCcpMa2XAa5P4ey8XDLyKDZ2P41vINxvZskq-xvW86L_g66mr3lafQ223ZV34YI2t43jCfqURpmdRjzxsEZFHe4
+VAPID_PRIVATE_KEY=AGQzdUtCpPfEyBrUziRWAiveoD9CuFxtnIXSXOJ9Oco
+VAPID_SUBJECT=mailto:infoventas@rossety.pe
+
+# ── CORS ─────────────────────────────────────────────────────────────────────
+CORS_ALLOWED_ORIGINS=https://rossety.pe,https://www.rossety.pe
+
+# ── SESIÓN ───────────────────────────────────────────────────────────────────
+SESSION_DRIVER=file
+SESSION_LIFETIME=120
+SESSION_DOMAIN=null
+SESSION_SECURE_COOKIE=false
+
+# ── MICROSOFT OAUTH ──────────────────────────────────────────────────────────
+MICROSOFT_CLIENT_ID=
+MICROSOFT_CLIENT_SECRET=
+MICROSOFT_TENANT_ID=common
+MICROSOFT_REDIRECT_URI=https://rossety.pe/api/auth/oauth/callback/microsoft   # PROD: https://rossety.pe/api/auth/oauth/callback/microsoft
+
+# ── GOOGLE OAUTH ─────────────────────────────────────────────────────────────
+GOOGLE_CLIENT_ID=738626213234-areus6ls1n3fro3f6a66btbgidge8hgj.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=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
+GOOGLE_REDIRECT_URI=https://rossety.pe/api/auth/oauth/callback/google         # PROD: https://rossety.pe/api/auth/oauth/callback/google
+GOOGLE_REDIRECT=https://rossety.pe/api/auth/oauth/callback/google             # PROD: https://rossety.pe/api/auth/oauth/callback/google
+
+# ── CACHÉ / COLAS ────────────────────────────────────────────────────────────
+BROADCAST_DRIVER=log
+CACHE_DRIVER=file
+FILESYSTEM_DISK=local
+QUEUE_CONNECTION=sync
+
+# Looking to send emails in production? Check out our Email API/SMTP product!
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=81ffb775dc9751
+MAIL_PASSWORD=65b989c3f9b5a7
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS="josehuanca612@gmail.com"
+MAIL_FROM_NAME="${APP_NAME}"
+
+
+
+
+# ── REDIS / MEMCACHED ────────────────────────────────────────────────────────
+MEMCACHED_HOST=127.0.0.1
+REDIS_HOST=127.0.0.1
+REDIS_PASSWORD=null
+REDIS_PORT=6379
+
+# ── AWS (sin uso) ────────────────────────────────────────────────────────────
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_DEFAULT_REGION=us-east-1
+AWS_BUCKET=
+AWS_USE_PATH_STYLE_ENDPOINT=false
+
+# ── PUSHER (sin uso) ─────────────────────────────────────────────────────────
+PUSHER_APP_ID=
+PUSHER_APP_KEY=
+PUSHER_APP_SECRET=
+PUSHER_HOST=
+PUSHER_PORT=443
+PUSHER_SCHEME=https
+PUSHER_APP_CLUSTER=mt1
+
+VITE_APP_NAME="${APP_NAME}"
+VITE_PUSHER_APP_KEY="${PUSHER_APP_KEY}"
+VITE_PUSHER_HOST="${PUSHER_HOST}"
+VITE_PUSHER_PORT="${PUSHER_PORT}"
+VITE_PUSHER_SCHEME="${PUSHER_SCHEME}"
+VITE_PUSHER_APP_CLUSTER="${PUSHER_APP_CLUSTER}"
+
+# ── PASARELAS DE PAGO ────────────────────────────────────────────────────────
+IZIPAY_ENV=sandbox
+IZIPAY_USERNAME=73069800
+IZIPAY_PASSWORD=testpassword_xrmnAdZ73MzhATBeR9PsZws6Z7nWaH7sf6SQt9Yao16wY
+IZIPAY_PUBLIC_KEY=73069800:testpublickey_sJOzUvnDLs7pi2NLZttXAxxQa2ygWmqD7Rqkbg9H49yWK
+IZIPAY_SHA256_KEY=GKzM5bHgdoVFSGaYNbWIJ4twfSj60tvae8pcRfxR7EWGC
+
+CULQI_PUBLIC_KEY=pk_test_rKVnWyH0sIFGkFy5
+CULQI_SECRET_KEY=sk_test_0oKyWggojV00KeDh
+CULQI_RSA_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDLnfTPD5Exm1BU5Qx+gfEocg/H\nKX86aIo30HCZWm2Qh9AdhlesEcSDgvPl+zKwUMsvacuB4r8szwsSAN7svOhldvRx\npzUnFY4vgXmr+eOM/BfkTDX2cGfFD7x/c7m2R4Lcev3vZH8z28d1LMbRsq6Mdvvw\nfNFZNn/Kjxu8EqEzbwIDAQAB\n-----END PUBLIC KEY-----"
+CULQI_RSA_ID=ba29a588-edd1-4663-b53e-6dd94ebf050d
+CULQI_WEBHOOK_SECRET=xxxxxxxxxxxx
+
+# ── JWT ──────────────────────────────────────────────────────────────────────
+JWT_SECRET=bj2DQQYiqvINkqUxB9F1JimYghUjMQsUhj7zC9yhrC8ZPs6LY2QTfaKZdrwwOE66
+JWT_TTL=480
+JWT_BLACKLIST_GRACE_PERIOD=30
+AUTH_REFRESH_DAYS=365
+AUTH_2FA_TRUSTED_DEVICE_DAYS=5
+
+# ── reCAPTCHA v3 ─────────────────────────────────────────────────────────────
+RECAPTCHA_SITE_KEY=6LdBBIMsAAAAABKVzizow8qL-u2qSln2LY_vyd-4
+RECAPTCHA_SECRET_KEY=6LdBBIMsAAAAAIGuVXiLZybamO5Z8K06yMO2lXGs
+
+# ── TinyMCE ──────────────────────────────────────────────────────────────────
+TINYMCE_API_KEY=7kx5ow2ria5bsv0pijvdi26i26p2tfbklerk4i3llm2q3prp
+L5_SWAGGER_CONST_HOST=https://rossety.pe/api
+L5_FORMAT_TO_USE_FOR_DOCS=json
+L5_SWAGGER_GENERATE_ALWAYS=false
+MAIL_EHLO_DOMAIN=rossety.pe
+ROSSETY_COUPONS_ENABLED=false
+# MAIL_PASSWORD corresponde al buzón infoventas@rossety.pe; valor entre comillas simples para conservar caracteres especiales.
+# Ruta pública confirmada en cPanel; código privado en /home/rossetyp/Laravel.

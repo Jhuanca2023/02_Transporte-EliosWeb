@@ -11,10 +11,10 @@ const PUBLIC_AUTH_TIMEOUT_MS = 15000;
 
 function authAxiosErrorMessage(error, fallback) {
   if (error?.code === 'ECONNABORTED') {
-    return `El servidor no respondió a tiempo. Verifique que el backend esté activo (${authJWTConfig.domain || 'API'}).`;
+    return 'El servidor no respondió a tiempo. Intente de nuevo en unos segundos.';
   }
   if (error?.message === 'Network Error' || !error?.response) {
-    return `No se pudo conectar con el servidor. ¿Está corriendo el backend en ${authJWTConfig.domain || 'localhost:8000'}?`;
+    return 'No se pudo conectar con el servidor. Revise su conexión e intente de nuevo.';
   }
   return error?.response?.data?.message || error?.message || fallback;
 }

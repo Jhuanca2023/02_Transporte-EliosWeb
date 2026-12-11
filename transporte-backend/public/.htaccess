@@ -5,6 +5,13 @@
 
     RewriteEngine On
 
+    # Dominio canónico: www y http pasan a https://transporte-elios.com (no afecta a localhost)
+    RewriteCond %{HTTP_HOST} ^www\.transporte-elios\.com$ [NC]
+    RewriteRule ^ https://transporte-elios.com%{REQUEST_URI} [L,R=301]
+    RewriteCond %{HTTP_HOST} ^transporte-elios\.com$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://transporte-elios.com%{REQUEST_URI} [L,R=301]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

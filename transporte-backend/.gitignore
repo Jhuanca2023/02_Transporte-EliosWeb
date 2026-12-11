@@ -11,6 +11,7 @@
 .env
 .env.backup
 .env.production
+.env_produccion
 .env_produccion.backup
 .phpunit.result.cache
 Homestead.json
