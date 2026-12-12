@@ -1,3 +1,8 @@
+# LiteSpeed: no servir copias en caché (quedaban páginas del WordPress antiguo del dominio)
+<IfModule LiteSpeed>
+    CacheLookup off
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
