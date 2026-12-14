@@ -235,6 +235,55 @@ class ElioCmsController extends Controller
         return $this->ok($data, 'Datos para buscadores guardados');
     }
 
+    /** GET /elio-cms/whatsapp: número y mensaje del botón flotante */
+    public function whatsapp()
+    {
+        return $this->ok($this->datosWhatsapp());
+    }
+
+    private function datosWhatsapp(): array
+    {
+        $e = DB::table('web_empresa')->first();
+
+        return [
+            'numero'  => (string) ($e->whatsapp ?? ''),
+            'mensaje' => (string) ($e->whatsapp_mensaje ?? ''),
+            'visible' => ($e->whatsapp_visible ?? 'S') !== 'N',
+            'enlace'  => ElioCms::enlaceWhatsapp(),
+        ];
+    }
+
+    /** POST /elio-cms/whatsapp: se aplica a la web al guardar (no pasa por borrador) */
+    public function guardarWhatsapp(Request $request)
+    {
+        $data = $request->validate([
+            'numero'  => 'nullable|string|max:25',
+            'mensaje' => 'nullable|string|max:255',
+            'visible' => 'nullable|boolean',
+        ]);
+        $numero = trim((string) ($data['numero'] ?? ''));
+        if ($numero !== '' && ElioCms::numeroWhatsapp($numero) === '') {
+            return $this->fail('Escriba un número válido: 9 dígitos de celular (ej.: 987 654 321) o con código de país (ej.: +51 987 654 321).');
+        }
+        $valores = [
+            'whatsapp'         => $numero === '' ? null : ElioCms::numeroWhatsapp($numero),
+            'whatsapp_mensaje' => trim((string) ($data['mensaje'] ?? '')) ?: null,
+            'updated_at'       => now(),
+        ];
+        if ($request->has('visible')) {
+            $valores['whatsapp_visible'] = $request->boolean('visible') ? 'S' : 'N';
+        }
+        $id = DB::table('web_empresa')->value('id_empresa');
+        if ($id) {
+            DB::table('web_empresa')->where('id_empresa', $id)->update($valores);
+        } else {
+            DB::table('web_empresa')->insert($valores + ['es_demo' => 'S', 'created_at' => now()]);
+        }
+        ElioCms::limpiarCache();
+
+        return $this->ok($this->datosWhatsapp(), 'WhatsApp guardado. Ya se aplica en la web.');
+    }
+
     /** POST /elio-cms/imagen (multipart: imagen) */
     public function imagen(Request $request)
     {

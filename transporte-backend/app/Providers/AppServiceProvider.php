@@ -16,10 +16,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // Sanctum está instalado pero no se usa (el panel inicia sesión con JWT):
-        // no crear su tabla personal_access_tokens.
-        \Laravel\Sanctum\Sanctum::ignoreMigrations();
-
         if ($publicPath = config('app.public_path')) {
             $this->app->usePublicPath($publicPath);
         }

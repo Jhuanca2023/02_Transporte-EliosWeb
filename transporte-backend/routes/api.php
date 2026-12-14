@@ -38,7 +38,6 @@ use Carbon\Carbon;
 Route::get('/', function () {
     return response()->json([
         'message' => 'API de Transportes Elio',
-        'documentation' => is_file(config('l5-swagger.defaults.paths.docs', storage_path('api-docs')).'/'.config('l5-swagger.documentations.default.paths.docs_json', 'api-docs.json')) ? url('/api/documentation') : null,
         'status' => 'Operativo'
     ]);
 });
@@ -241,6 +240,8 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/elio-cms/publicar',               [ElioCmsController::class, 'publicar']);
     Route::post('/elio-cms/imagen',                 [ElioCmsController::class, 'imagen']);
     Route::post('/elio-cms/documento',              [ElioCmsController::class, 'documento']);
+    Route::get('/elio-cms/whatsapp',                [ElioCmsController::class, 'whatsapp']);
+    Route::post('/elio-cms/whatsapp',               [ElioCmsController::class, 'guardarWhatsapp']);
 
     // Bolsa de trabajo
     Route::get('/elio-bolsa/convocatorias',          [ElioBolsaController::class, 'convocatorias']);

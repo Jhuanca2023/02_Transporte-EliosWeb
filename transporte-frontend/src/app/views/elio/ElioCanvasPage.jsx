@@ -28,6 +28,7 @@ import {
 } from "app/api/elio_cms.api";
 import { confirmAction, handleErrorMessages, toastSuccess } from "app/components/notify-messages";
 import { GroupEditor } from "./canvas/CmsFields";
+import WhatsappConfig from "./canvas/WhatsappConfig";
 import SeoPanel from "./canvas/SeoPanel";
 import { ELIO } from "./canvas/elioTheme";
 
@@ -541,9 +542,16 @@ export default function ElioCanvasPage() {
         </Alert>
       )}
 
+      {section.sec === "whatsapp" && (
+        <>
+          <Eyebrow>Número y mensaje</Eyebrow>
+          <WhatsappConfig />
+        </>
+      )}
+
       {section.groups.length > 0 && (
         <>
-          <Eyebrow>Textos e imágenes</Eyebrow>
+          <Eyebrow>{section.sec === "whatsapp" ? "Burbuja de bienvenida" : "Textos e imágenes"}</Eyebrow>
           {renderGroups(section.groups, {})}
         </>
       )}

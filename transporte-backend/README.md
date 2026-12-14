@@ -1,6 +1,6 @@
 # Transportes Elio — sitio web y panel administrativo
 
-- **Backend:** Laravel 10 (PHP 8.2+) y MySQL 8. Sirve el sitio público y la API del panel.
+- **Backend:** Laravel 12 (PHP 8.2 o superior) y MySQL 8. Sirve el sitio público y la API del panel.
 - **Panel:** React + Vite en `../transporte-frontend`, publicado en `public/admin`.
 - **Sitio público:** plantillas en `resources/elio/*.html`, editables desde el panel (Sitio web) y renderizadas por `App\Support\ElioCms`. Los cambios llegan a la web al pulsar **Publicar**.
 
@@ -40,13 +40,12 @@ En desarrollo: `php artisan serve` (puerto 8000) y `pnpm run dev` (puerto 5173).
 | `ELIO_GOOGLE_VERIFICATION`, `ELIO_BING_VERIFICATION` | Verificación en Google Search Console y Bing |
 | `ELIO_BOLSA_ACTIVA` | `true` muestra la bolsa de trabajo |
 | `MAIL_CONTACT_TO` | Buzón que recibe las cotizaciones del formulario |
-| `L5_SWAGGER_CONST_HOST` | URL de la API en la documentación (`/api/documentation`) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Primer administrador al ejecutar `db:seed` |
 
 ## Despliegue (cPanel u otro hosting)
 
 1. Subir el código sin `bootstrap/cache/*.php` (la caché local guarda rutas y claves de tu equipo).
-2. Crear el `.env` de producción con `APP_ENV=production` y `APP_DEBUG=false`.
+2. Subir `.env_produccion` como `.env` y completar las líneas marcadas con `>>> COMPLETAR` (base de datos y contraseña del correo).
 3. En la terminal del hosting: `php artisan migrate --force` y, solo la primera vez, `php artisan db:seed --force`.
 4. Ejecutar `php artisan optimize:clear` después de cada subida.
 5. Dar permisos de escritura a `storage/` y `bootstrap/cache/` (755 o 775).
@@ -64,6 +63,5 @@ Nunca apuntes `phpunit.xml` a la base real.
 
 ```bash
 php artisan optimize:clear          # limpiar cachés
-php artisan l5-swagger:generate     # regenerar la documentación de la API
 php artisan tinker --execute="App\Support\ElioCms::limpiarCache();"   # tras editar plantillas a mano
 ```

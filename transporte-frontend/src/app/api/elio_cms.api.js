@@ -30,3 +30,5 @@ export const bolsaEliminarConvocatoria = (id) => apiClient.post(`${BOLSA}/convoc
 export const bolsaPostulaciones = (params) => apiClient.get(`${BOLSA}/postulaciones`, { params }).then((r) => r.data.result);
 export const bolsaEstadoPostulacion = (data) => apiClient.post(`${BOLSA}/postulaciones/estado`, data).then((r) => r.data);
 export const bolsaDescargarCv = (id) => apiClient.get(`${BOLSA}/postulaciones/${id}/cv`, { responseType: "blob" });
+export const cmsWhatsapp = () => apiClient.get(`${CMS}/whatsapp`).then((r) => r.data.result);
+export const cmsGuardarWhatsapp = (data) => apiClient.post(`${CMS}/whatsapp`, data).then((r) => r.data);

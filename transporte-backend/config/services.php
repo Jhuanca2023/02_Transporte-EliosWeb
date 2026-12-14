@@ -44,13 +44,6 @@ return [
         'tenant' => env('MICROSOFT_TENANT_ID', 'common'),
     ],
 
-    'culqi' => [
-        'public_key' => env('CULQI_PUBLIC_KEY'),
-        'secret_key' => env('CULQI_SECRET_KEY'),
-        'rsa_id' => env('CULQI_RSA_ID'),
-        'rsa_public_key' => env('CULQI_RSA_PUBLIC_KEY'),
-        'webhook_secret' => env('CULQI_WEBHOOK_SECRET'),
-    ],
 
     'recaptcha' => [
         'site' => env('RECAPTCHA_SITE_KEY'),

@@ -93,7 +93,7 @@ class ElioCms
     ];
 
     /** Zonas que no se editan desde el lienzo (navegación, formularios, controles). */
-    private const SALTAR_CLASES = ['footer-credits', 'hero-slider__ui', 'menu-toggle', 'jobs__list', 'jobs-filter'];
+    private const SALTAR_CLASES = ['wa__btn', 'footer-credits', 'hero-slider__ui', 'menu-toggle', 'jobs__list', 'jobs-filter'];
     private const SALTAR_TAGS = ['script', 'style', 'svg', 'form', 'button', 'select', 'noscript', 'template', 'iframe'];
 
     private const ATTRS = ['data-cms-t', 'data-cms-k', 'data-cms-href', 'data-cms-img', 'data-cms-icon', 'data-cms-cap', 'data-cms-vid',
@@ -114,7 +114,10 @@ class ElioCms
     public static function publico(string $slug): string
     {
         // La clave cambia también al modificar una plantilla (deploy o git pull): nunca se sirve HTML viejo
-        $plantillas = max(array_map('filemtime', glob(resource_path('elio/*.html')) ?: [__FILE__]));
+        // La caché se renueva si cambian las plantillas, este archivo o los datos de la empresa (p. ej. el WhatsApp).
+        $plantillas = max(array_map('filemtime', array_merge(glob(resource_path('elio/*.html')) ?: [], [__FILE__])));
+        $empresa = self::empresa();
+        $plantillas .= '_' . md5((string) ($empresa->updated_at ?? '') . (string) ($empresa->whatsapp ?? ''));
         $key = 'elio_cms_html_' . $slug . '_' . self::version() . '_' . $plantillas . '_' . date('Ymd') . (config('elio.bolsa_activa') ? '_b' : '')
             . '_' . substr(md5(self::urlSitio()), 0, 8);
 
@@ -248,6 +251,7 @@ class ElioCms
             $o->setAttribute('data-cms-i', $o->getAttribute('data-cms-tpl'));
         }
 
+        $this->whatsapp($xp);
         $this->extras($dom, $xp, $slug, $preview);
 
         if (! $preview) {
@@ -255,6 +259,62 @@ class ElioCms
         }
 
         return $this->html5->saveHTML($dom);
+    }
+
+    /** Número de WhatsApp en formato internacional (solo dígitos). Un número peruano de 9 dígitos recibe el 51. */
+    public static function numeroWhatsapp(?string $valor): string
+    {
+        $d = preg_replace('/\D+/', '', (string) $valor);
+        if (strlen($d) === 9 && str_starts_with($d, '9')) {
+            $d = '51' . $d;
+        }
+
+        return strlen($d) >= 10 && strlen($d) <= 15 ? $d : '';
+    }
+
+    /** Fila de datos de la empresa (o null). */
+    private static function empresa(): ?object
+    {
+        try {
+            return Schema::hasTable('web_empresa') ? DB::table('web_empresa')->first() : null;
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    /** Enlace directo a WhatsApp con el mensaje inicial, o '' si no hay número válido. */
+    public static function enlaceWhatsapp(): string
+    {
+        $e = self::empresa();
+        $numero = self::numeroWhatsapp($e->whatsapp ?? '');
+        if ($numero === '') {
+            return '';
+        }
+        $mensaje = trim((string) ($e->whatsapp_mensaje ?? ''));
+
+        return 'https://wa.me/' . $numero . ($mensaje !== '' ? '?text=' . rawurlencode($mensaje) : '');
+    }
+
+    /** Botón flotante: abre WhatsApp con el número de la empresa; sin número sigue llevando al formulario. */
+    private function whatsapp(DOMXPath $xp): void
+    {
+        $caja = $xp->query('//div[@data-wa]')->item(0);
+        if (! $caja instanceof DOMElement) {
+            return;
+        }
+        $e = self::empresa();
+        if ($e && ($e->whatsapp_visible ?? 'S') === 'N') {
+            $caja->parentNode?->removeChild($caja);
+
+            return;
+        }
+        $url = self::enlaceWhatsapp();
+        $btn = $xp->query(".//a[contains(concat(' ',normalize-space(@class),' '),' wa__btn ')]", $caja)->item(0);
+        if ($url !== '' && $btn instanceof DOMElement) {
+            $btn->setAttribute('href', $url);
+            $btn->setAttribute('target', '_blank');
+            $btn->setAttribute('rel', 'noopener');
+        }
     }
 
     /** Contenido por sección: borrador (preview) o publicado. */

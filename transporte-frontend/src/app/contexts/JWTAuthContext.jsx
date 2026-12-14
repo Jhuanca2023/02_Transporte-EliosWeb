@@ -54,8 +54,8 @@ let authBootstrapping = false;
 // En dev, apiClient/apiFormDataClient usan ruta relativa para pasar por el
 // proxy de Vite (server.proxy en vite.config.js) y evitar CORS/cortes de
 // archivos al llamar directo a localhost:8000. En build de produccion,
-// import.meta.env.DEV es false y se mantiene el dominio completo de siempre.
-const API_URL = import.meta.env.DEV ? "/api" : authJWTConfig.domain + "/api";
+// import.meta.env.DEV es false: usa VITE_AUTHJWT_DOMAIN (vacío en .env.production = mismo dominio).
+const API_URL = import.meta.env.DEV ? "/api" : String(authJWTConfig.domain || "").replace(/\/$/, "") + "/api";
 
 /** Convierte avatar (ruta relativa del backend o base64) a URL usable para la img. */
 const getAvatarUrl = (avatar, avatarBase64) => {

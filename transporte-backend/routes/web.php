@@ -146,4 +146,4 @@ Route::get('/admin', function () {
         return redirect()->away($frontend . '/admin');
     }
     return file_get_contents($indexHtml);
-});
+})->where('any', '.*');
