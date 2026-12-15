@@ -17,7 +17,7 @@ use Illuminate\Support\Str;
  */
 class ElioCmsController extends Controller
 {
-    private const SLUGS = ['inicio', 'nosotros', 'servicios', 'servicio-combustibles', 'servicio-carga', 'servicio-escolta', 'contacto', 'bolsa-trabajo', ElioCms::COMUN];
+    private const SLUGS = ['inicio', 'nosotros', 'servicios', 'servicio-combustibles', 'servicio-carga', 'servicio-escolta', 'venta-unidades', 'contacto', 'bolsa-trabajo', ElioCms::COMUN];
 
     private function ok($result = null, string $message = 'OK')
     {

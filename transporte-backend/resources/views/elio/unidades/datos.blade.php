@@ -1,0 +1,1 @@
+data-consultar="{{ $u->slug }}" data-codigo="{{ $u->codigo }}" data-titulo="{{ $u->titulo }}" data-detalle="{{ implode(' · ', array_filter([$u->categoria ?? null, $u->anio, $u->km_txt])) }}" data-foto="{{ $u->imagenes[0]['src'] ?? '' }}" aria-haspopup="dialog"

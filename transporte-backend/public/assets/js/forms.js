@@ -18,6 +18,13 @@
   var PHONE_RE = /^\+?[\d\s()-]{7,20}$/;
   var NAME_RE = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .-]+$/;
 
+  /* RUC peruano: prefijo válido y dígito verificador (módulo 11) */
+  function rucValido(v) {
+    if (!/^(10|15|16|17|20)\d{9}$/.test(v)) return false;
+    var suma = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2].reduce(function (t, peso, i) { return t + peso * +v[i]; }, 0);
+    return (11 - (suma % 11)) % 10 === +v[10];
+  }
+
   function formatSize(bytes) {
     return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
   }
@@ -37,6 +44,8 @@
         return EMAIL_RE.test(v) ? '' : 'Ingrese un correo válido, por ejemplo nombre@empresa.com.';
       case 'telefono':
         return PHONE_RE.test(v) && v.replace(/\D/g, '').length >= 7 ? '' : 'Ingrese un teléfono válido (mínimo 7 dígitos).';
+      case 'ruc':
+        return rucValido(v) ? '' : 'Ingrese un RUC válido de 11 dígitos.';
       case 'dni':
         return /^\d{8}$/.test(v) || /^[A-Za-z0-9]{8,12}$/.test(v) ? '' : 'Ingrese un DNI de 8 dígitos o un carné de extranjería válido.';
       default:
@@ -79,7 +88,15 @@
       return new Promise(function (resolve) { setTimeout(resolve, 900); });
     }
     return fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r; });
+      .then(function (r) {
+        if (r.ok) return r;
+        return r.json().catch(function () { return {}; }).then(function (body) {
+          var err = new Error('HTTP ' + r.status);
+          err.status = r.status;
+          err.body = body || {};
+          throw err;
+        });
+      });
   }
 
   function setup(form) {
@@ -130,13 +147,31 @@
       form.setAttribute('aria-busy', 'true');
       send(form.getAttribute('data-endpoint'), data).then(function () {
         showSuccess(data);
-      }).catch(function () {
-        status.textContent = 'No pudimos enviar su información. Inténtelo nuevamente en unos minutos.';
+      }).catch(function (err) {
+        status.textContent = errorMessage(err);
       }).then(function () {
         form.classList.remove('is-sending');
         form.removeAttribute('aria-busy');
       });
     });
+
+    /* El servidor también valida: sus mensajes se muestran junto a cada campo */
+    function errorMessage(err) {
+      var body = err.body || {};
+      if (err.status === 422 && body.errors) {
+        var marcados = controls.filter(function (el) {
+          if (body.errors[el.name]) setState(el, body.errors[el.name][0]);
+          return body.errors[el.name];
+        });
+        if (marcados.length) {
+          marcados[0].focus();
+          return marcados.length === 1 ? 'Revise el campo marcado.' : 'Revise los ' + marcados.length + ' campos marcados.';
+        }
+      }
+      if (err.status === 422 && body.message) return body.message;
+      if (err.status === 429) return 'Envió varias solicitudes seguidas. Espere un minuto e inténtelo nuevamente.';
+      return 'No pudimos enviar su información. Inténtelo nuevamente en unos minutos.';
+    }
 
     function showSuccess(data) {
       if (!success) return;
@@ -159,7 +194,9 @@
       void success.offsetWidth;
       success.classList.add('is-in');
       success.focus({ preventScroll: true });
-      if (E.scrollTo) E.scrollTo(card);
+      var dialog = card.closest('dialog');
+      if (dialog) dialog.scrollTop = 0;
+      else if (E.scrollTo) E.scrollTo(card);
     }
 
     var again = success && success.querySelector('[data-form-reset]');

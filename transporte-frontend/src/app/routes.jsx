@@ -27,6 +27,10 @@ const ContactoMensajesIndexPage = Loadable(lazy(() => import("app/views/web/cont
 const ElioCanvasPage = Loadable(lazy(() => import("app/views/elio/ElioCanvasPage")));
 const ConvocatoriasPage = Loadable(lazy(() => import("app/views/elio/bolsa/ConvocatoriasPage")));
 const PostulacionesPage = Loadable(lazy(() => import("app/views/elio/bolsa/PostulacionesPage")));
+const UnidadesPage = Loadable(lazy(() => import("app/views/elio/unidades/UnidadesPage")));
+const UnidadEditorPage = Loadable(lazy(() => import("app/views/elio/unidades/UnidadEditorPage")));
+const CategoriasUnidadPage = Loadable(lazy(() => import("app/views/elio/unidades/CategoriasPage")));
+const SolicitudesUnidadPage = Loadable(lazy(() => import("app/views/elio/unidades/SolicitudesPage")));
 const InformeSistemaPage = Loadable(lazy(() => import("app/views/informe_sistema/InformeSistemaPage")));
 
 const routes = [
@@ -59,6 +63,12 @@ const routes = [
       { path: "/sitio-web/:slug", element: <ElioCanvasPage /> },
       { path: "/bolsa/convocatorias", element: <ConvocatoriasPage /> },
       { path: "/bolsa/postulaciones", element: <PostulacionesPage /> },
+      { path: "/unidades", element: <Navigate to="/unidades/lista" replace /> },
+      { path: "/unidades/lista", element: <UnidadesPage /> },
+      { path: "/unidades/nueva", element: <UnidadEditorPage key="nueva" /> },
+      { path: "/unidades/editar/:id", element: <UnidadEditorPage /> },
+      { path: "/unidades/categorias", element: <CategoriasUnidadPage /> },
+      { path: "/unidades/solicitudes", element: <SolicitudesUnidadPage /> },
       { path: "/informe-sistema/index", element: <InformeSistemaPage /> },
       { path: "/informe_sistema/index", element: <Navigate to="/informe-sistema/index" replace /> },
       // Cualquier pantalla retirada vuelve al inicio del panel

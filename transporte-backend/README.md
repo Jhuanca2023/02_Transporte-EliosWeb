@@ -32,6 +32,16 @@ DEPLOY_LARAVEL_ADMIN=1 node scripts/deploy-admin-to-laravel.js   # copia dist/ a
 
 En desarrollo: `php artisan serve` (puerto 8000) y `pnpm run dev` (puerto 5173).
 
+### Venta de unidades
+
+- Página pública `/venta-de-unidades` (catálogo con categorías, buscador, filtros y páginas de 9) y
+  ficha `/venta-de-unidades/{slug}` con carrusel de fotos y el botón **Solicitar información**.
+- Panel → **Venta de unidades**: *Unidades* (listado paginado, editor con vista previa en vivo de la
+  ficha), *Categorías* (con foto y orden) y *Solicitudes de información*.
+- Cada solicitud se guarda en `web_contacto_mensaje` (origen `web-unidades`) con el código, nombre y
+  enlace de la unidad, y llega por correo a `MAIL_CONTACT_TO`. Las unidades vendidas no reciben solicitudes.
+- Unidades de ejemplo (opcionales, con la etiqueta «Ejemplo»): `php artisan db:seed --class=UnidadesEjemploSeeder`.
+
 ## Variables del sitio (`.env`)
 
 | Variable | Uso |
