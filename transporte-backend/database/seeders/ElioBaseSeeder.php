@@ -30,5 +30,8 @@ class ElioBaseSeeder extends Seeder
             $this->command?->info("  $tabla: " . count($filas));
         }
         DB::statement('SET FOREIGN_KEY_CHECKS=1');
+
+        // Venta de unidades: página, opción en el menú del sitio y módulo del panel (repetible)
+        (require database_path('migrations/2026_12_14_000000_venta_de_unidades.php'))->up();
     }
 }

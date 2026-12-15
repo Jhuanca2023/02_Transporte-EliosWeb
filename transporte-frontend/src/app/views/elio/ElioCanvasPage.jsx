@@ -18,6 +18,7 @@ import PublishIcon from "@mui/icons-material/RocketLaunchOutlined";
 import UndoIcon from "@mui/icons-material/UndoOutlined";
 import TouchIcon from "@mui/icons-material/TouchAppOutlined";
 import WorkIcon from "@mui/icons-material/WorkOutline";
+import LocalShippingIcon from "@mui/icons-material/LocalShippingOutlined";
 import WebAssetOutlinedIcon from "@mui/icons-material/WebAssetOutlined";
 import VerticalAlignBottomOutlinedIcon from "@mui/icons-material/VerticalAlignBottomOutlined";
 import SaveIcon from "@mui/icons-material/SaveOutlined";
@@ -47,6 +48,7 @@ const PAGINAS = [
   { slug: "servicio-escolta", nombre: "Servicio: Camioneta de escolta" },
   { slug: "contacto", nombre: "Contacto" },
   { slug: "bolsa-trabajo", nombre: "Bolsa de trabajo" },
+  { slug: "venta-unidades", nombre: "Venta de unidades" },
 ];
 const clone = (o) => JSON.parse(JSON.stringify(o ?? {}));
 
@@ -539,6 +541,13 @@ export default function ElioCanvasPage() {
         <Alert severity="info" icon={<WorkIcon />} sx={{ mb: 1.5, borderRadius: "10px" }}
           action={<Button size="small" onClick={() => navigate("/bolsa/convocatorias")}>Abrir</Button>}>
           Los puestos se publican desde <b>Bolsa de trabajo → Convocatorias</b>.
+        </Alert>
+      )}
+
+      {slug === "venta-unidades" && section.scope === "pagina" && (
+        <Alert severity="info" icon={<LocalShippingIcon />} sx={{ mb: 1.5, borderRadius: "10px" }}
+          action={<Button size="small" onClick={() => navigate("/unidades/lista")}>Abrir</Button>}>
+          Aquí se editan los textos y fotos de la página. Las unidades, sus fotos y las categorías se cargan en <b>Venta de unidades</b>.
         </Alert>
       )}
 

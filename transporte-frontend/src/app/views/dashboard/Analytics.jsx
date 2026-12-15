@@ -212,7 +212,9 @@ const CMS_LINKS_TODOS = [
   { label: "Contacto",         sub: "Datos y formulario de cotización", Icon: EditNoteOutlinedIcon,      accent: "#0062a0", path: "/sitio-web/contacto" },
   { label: "Convocatorias",    sub: "Publicar puestos de trabajo",     Icon: WorkspacePremiumIcon,       accent: "#4fae1f", path: "/bolsa/convocatorias", bolsa: true },
   { label: "Postulaciones",    sub: "CV recibidos desde la web",       Icon: VerifiedUserOutlinedIcon,   accent: "#4fae1f", path: "/bolsa/postulaciones", bolsa: true },
-  { label: "Mensajes",         sub: "Solicitudes de cotización",       Icon: FormatQuoteIcon,            accent: "#4fae1f", path: "/contacto-mensajes/index" },
+  { label: "Venta de unidades", sub: "Unidades, fotos y categorías",   Icon: MiscellaneousServicesIcon,  accent: "#0062a0", path: "/unidades/lista" },
+  { label: "Solicitudes",      sub: "Interesados en unidades en venta", Icon: FormatQuoteIcon,            accent: "#4fae1f", path: "/unidades/solicitudes" },
+  { label: "Mensajes",         sub: "Contacto y cotizaciones",         Icon: FormatQuoteIcon,            accent: "#4fae1f", path: "/contacto-mensajes/index" },
 ];
 const CMS_LINKS = CMS_LINKS_TODOS.filter((l) => BOLSA_ACTIVA || !l.bolsa);
 

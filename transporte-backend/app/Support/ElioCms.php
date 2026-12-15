@@ -40,6 +40,12 @@ class ElioCms
         'servicio-combustibles' => 'servicio-combustibles',
         'servicio-carga'        => 'servicio-carga',
         'servicio-escolta'      => 'servicio-escolta',
+        'venta-unidades'        => 'venta-unidades',
+    ];
+
+    /** Plantillas que no se editan en el lienzo: su contenido sale de otro módulo del panel. */
+    private const INTERNAS = [
+        'venta-unidad' => 'venta-unidad', // ficha de una unidad en venta (App\Support\ElioUnidades)
     ];
 
     /** slug => URL pública (las páginas de cada servicio cuelgan de /servicios) */
@@ -50,6 +56,7 @@ class ElioCms
         'servicio-combustibles' => '/servicios/transporte-de-combustibles',
         'servicio-carga'        => '/servicios/carga-general',
         'servicio-escolta'      => '/servicios/camioneta-de-escolta',
+        'venta-unidades'        => '/venta-de-unidades',
         'contacto'              => '/contacto',
         'bolsa-trabajo'         => '/bolsa-trabajo',
     ];
@@ -96,10 +103,16 @@ class ElioCms
     private const SALTAR_CLASES = ['wa__btn', 'footer-credits', 'hero-slider__ui', 'menu-toggle', 'jobs__list', 'jobs-filter'];
     private const SALTAR_TAGS = ['script', 'style', 'svg', 'form', 'button', 'select', 'noscript', 'template', 'iframe'];
 
+    /** Fuerza "movimiento reducido" dentro de las vistas previas del panel. */
+    private const SIN_ANIMACION = "window.__ELIO_CMS__=1;(function(){var m=window.matchMedia.bind(window);window.matchMedia=function(q){if(/prefers-reduced-motion/.test(q)){return{matches:true,media:q,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}}}return m(q)}})();";
+
     private const ATTRS = ['data-cms-t', 'data-cms-k', 'data-cms-href', 'data-cms-img', 'data-cms-icon', 'data-cms-cap', 'data-cms-vid',
         'data-cms-label', 'data-cms-list', 'data-cms-tpl', 'data-cms-i', 'data-cms-sec', 'data-cms-scope', 'data-cms-hidden', 'data-cms-item-label', 'data-cms-skip'];
 
     private HTML5 $html5;
+
+    /** Datos de una página interna: titulo, descripcion, ruta, imagen, noindex, estatica, nombre, padre, schema. */
+    private array $interna = [];
 
     public function __construct()
     {
@@ -113,15 +126,34 @@ class ElioCms
     /** HTML público (con caché hasta publicar). */
     public static function publico(string $slug): string
     {
+        return Cache::remember(self::claveCache($slug), now()->addDay(), fn () => (new self())->render($slug, false));
+    }
+
+    /** Página interna (p. ej. la ficha de una unidad) con su propio título, dirección y datos para buscadores. */
+    public static function paginaInterna(string $slug, array $datos): string
+    {
+        $crear = function () use ($slug, $datos) {
+            $cms = new self();
+            $cms->interna = $datos;
+
+            return $cms->render($slug, false);
+        };
+
+        return ! empty($datos['estatica'])
+            ? $crear()
+            : Cache::remember(self::claveCache($slug) . '_' . md5(json_encode($datos)), now()->addDay(), $crear);
+    }
+
+    private static function claveCache(string $slug): string
+    {
         // La clave cambia también al modificar una plantilla (deploy o git pull): nunca se sirve HTML viejo
         // La caché se renueva si cambian las plantillas, este archivo o los datos de la empresa (p. ej. el WhatsApp).
         $plantillas = max(array_map('filemtime', array_merge(glob(resource_path('elio/*.html')) ?: [], [__FILE__])));
         $empresa = self::empresa();
         $plantillas .= '_' . md5((string) ($empresa->updated_at ?? '') . (string) ($empresa->whatsapp ?? ''));
-        $key = 'elio_cms_html_' . $slug . '_' . self::version() . '_' . $plantillas . '_' . date('Ymd') . (config('elio.bolsa_activa') ? '_b' : '')
-            . '_' . substr(md5(self::urlSitio()), 0, 8);
 
-        return Cache::remember($key, now()->addDay(), fn () => (new self())->render($slug, false));
+        return 'elio_cms_html_' . $slug . '_' . self::version() . '_' . $plantillas . '_' . date('Ymd') . (config('elio.bolsa_activa') ? '_b' : '')
+            . '_' . substr(md5(self::urlSitio()), 0, 8);
     }
 
     /**
@@ -166,7 +198,7 @@ class ElioCms
 
     public function render(string $slug, bool $preview): string
     {
-        $archivo = self::PAGINAS[$slug] ?? null;
+        $archivo = self::PAGINAS[$slug] ?? ($this->interna ? self::INTERNAS[$slug] ?? null : null);
         abort_unless($archivo, 404);
 
         $dom = $this->html5->loadHTML(file_get_contents(resource_path("elio/{$archivo}.html")));
@@ -885,6 +917,17 @@ class ElioCms
             }
         }
 
+        if ($this->interna) {
+            $t = $xp->query('//head/title')->item(0);
+            if ($t) {
+                $t->textContent = $this->interna['titulo'];
+            }
+            $this->meta($xp, "//meta[@property='og:title']", $this->interna['titulo']);
+            $this->meta($xp, "//meta[@name='description']", $this->interna['descripcion']);
+            $this->meta($xp, "//meta[@property='og:description']", $this->interna['descripcion']);
+            $this->meta($xp, "//meta[@property='og:image']", $this->interna['imagen']);
+        }
+
         if ($head instanceof DOMElement) {
             $putMeta = function (string $attribute, string $key, string $value) use ($dom, $xp, $head): void {
                 if ($value === '') return;
@@ -908,7 +951,7 @@ class ElioCms
             $putMeta('name', 'twitter:description', $description);
             $putMeta('name', 'twitter:image', $image);
 
-            $canonical = self::abs(self::ruta($slug));
+            $canonical = self::abs($this->interna['ruta'] ?? self::ruta($slug));
             $link = $xp->query("//link[@rel='canonical']")->item(0);
             if (! $link instanceof DOMElement) {
                 $link = $dom->createElement('link');
@@ -1009,7 +1052,7 @@ class ElioCms
         }
 
         // Páginas en subcarpeta (/servicios/...): los recursos relativos pasan a la raíz del sitio
-        if (substr_count(self::ruta($slug), '/') > 1) {
+        if ($this->interna || substr_count(self::ruta($slug), '/') > 1) {
             foreach ($xp->query('//*[@src or @href or @srcset or @imagesrcset or @content]') as $n) {
                 foreach (['src', 'href', 'srcset', 'imagesrcset', 'content'] as $at) {
                     if ($n->hasAttribute($at)) {
@@ -1023,6 +1066,13 @@ class ElioCms
             }
         }
 
+        // Vista previa del editor de unidades: sin animaciones, para que no parpadee al escribir
+        if (! empty($this->interna['estatica']) && $head instanceof DOMElement) {
+            $sin = $dom->createElement('script');
+            $sin->appendChild($dom->createTextNode(self::SIN_ANIMACION));
+            $head->insertBefore($sin, $head->firstChild);
+        }
+
         if ($preview && $head instanceof DOMElement) {
             $base = $dom->createElement('base');
             $base->setAttribute('href', rtrim(url('/'), '/') . '/');
@@ -1030,7 +1080,7 @@ class ElioCms
 
             // Sin animaciones en el lienzo: el contenido queda estable al editar
             $sin = $dom->createElement('script');
-            $sin->appendChild($dom->createTextNode("window.__ELIO_CMS__=1;(function(){var m=window.matchMedia.bind(window);window.matchMedia=function(q){if(/prefers-reduced-motion/.test(q)){return{matches:true,media:q,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}}}return m(q)}})();"));
+            $sin->appendChild($dom->createTextNode(self::SIN_ANIMACION));
             $head->insertBefore($sin, $base->nextSibling);
 
             $v = @filemtime(public_path('assets/cms/canvas.js')) ?: 1;
@@ -1103,7 +1153,7 @@ class ElioCms
         $sitio = 'Transportes Elio S.A.C.';
         $base = self::urlSitio();
 
-        $putMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+        $putMeta('name', 'robots', ! empty($this->interna['noindex']) ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
         $putMeta('property', 'og:url', $canonical);
         $putMeta('property', 'og:type', 'website');
         $putMeta('property', 'og:locale', 'es_PE');
@@ -1142,10 +1192,13 @@ class ElioCms
             ];
         }
 
-        $nombrePagina = $pagina->nombre ?? ucfirst(str_replace('-', ' ', $slug));
+        $nombrePagina = $this->interna['nombre'] ?? $pagina->nombre ?? ucfirst(str_replace('-', ' ', $slug));
         $migas = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => $base . '/']];
         if (isset(self::SERVICIOS[$slug])) {
             $migas[] = ['@type' => 'ListItem', 'position' => 2, 'name' => 'Servicios', 'item' => self::abs(self::ruta('servicios'))];
+        }
+        if (! empty($this->interna['padre'])) {
+            $migas[] = ['@type' => 'ListItem', 'position' => 2, 'name' => $this->interna['padre'][0], 'item' => self::abs($this->interna['padre'][1])];
         }
         if ($slug !== 'inicio') {
             $migas[] = ['@type' => 'ListItem', 'position' => count($migas) + 1, 'name' => self::SERVICIOS[$slug][0] ?? $nombrePagina, 'item' => $canonical];
@@ -1161,6 +1214,10 @@ class ElioCms
         }
         $graph[] = $webPage;
         $graph[] = ['@type' => 'BreadcrumbList', '@id' => $canonical . '#breadcrumb', 'itemListElement' => $migas];
+
+        if (! empty($this->interna['schema'])) {
+            $graph[] = $this->interna['schema'];
+        }
 
         // Servicios: cada uno con su propia página
         $servicio = function (string $s, bool $completo) use ($org, $image, $description) {

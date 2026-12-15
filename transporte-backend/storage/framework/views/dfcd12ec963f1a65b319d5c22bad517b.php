@@ -27,7 +27,7 @@
  $baja=$d['baja']??$unsubscribeLink??null;
  /* Tarjeta destacada y datos clave según el tipo de correo */
  $destacado=match($kind){
-   'contacto'=>['Asunto',$txt_asunto??''],
+   'contacto'=>!empty($unidad)?['Unidad consultada',$unidad['titulo']]:['Asunto',$txt_asunto??''],
    'postulacion'=>['Puesto',$txt_puesto??''],
    'recuperacion'=>['Cuenta',$email??''],
    'verificacion'=>['Cuenta',$email??($nombre??'')],
@@ -35,7 +35,7 @@
  };
  $tipo=$copy['nombre']??ucfirst($kind);
  $filas=match($kind){
-   'contacto'=>[['Nombre',$txt_nombre??''],['Empresa',$txt_empresa??''],['Servicio',$txt_servicio??''],['Correo',$txt_email??''],['Teléfono',$txt_telefono??'']],
+   'contacto'=>[['Nombre',$txt_nombre??''],['Empresa',$txt_empresa??''],['RUC',$txt_ruc??''],['Dirección',$txt_direccion??''],['Servicio',$txt_servicio??''],['Correo',$txt_email??''],['Teléfono',$txt_telefono??'']],
    'postulacion'=>[['Nombre',$txt_nombre??''],['DNI',$txt_dni??''],['Correo',$txt_email??''],['Teléfono',$txt_telefono??''],['Ciudad',$txt_ciudad??''],['Licencia',$txt_licencia??''],['Experiencia',$txt_experiencia??''],['CV adjunto',$txt_cv??'']],
    default=>[],
  };
@@ -78,6 +78,7 @@
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr><td style="padding:18px 20px;background:<?php echo e($suave); ?>;border:1px solid <?php echo e($borde); ?>;border-left:4px solid <?php echo e($acento); ?>;border-radius:8px">
 <p style="margin:0 0 6px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:bold;color:<?php echo e($gris); ?>"><?php echo e($destacado[0]); ?></p>
 <p style="margin:0;font-size:20px;line-height:1.35;font-weight:bold;color:<?php echo e($acento); ?>;word-break:break-word"><?php echo e($destacado[1]); ?></p>
+<?php if($kind==='contacto' && !empty($unidad)): ?><p style="margin:8px 0 0;font-size:14px;line-height:1.7;color:<?php echo e($cfg['texto']); ?>">Código: <strong><?php echo e($unidad['codigo']); ?></strong><?php if($unidad['modelo']): ?><br>Modelo: <?php echo e($unidad['modelo']); ?><?php endif; ?> <?php if($unidad['url']): ?><br><a href="<?php echo e($unidad['url']); ?>" style="color:<?php echo e($acento); ?>;font-weight:bold;word-break:break-all">Ver la unidad en la web</a><?php endif; ?></p><?php endif; ?>
 </td></tr></table>
 <?php endif; ?>
 

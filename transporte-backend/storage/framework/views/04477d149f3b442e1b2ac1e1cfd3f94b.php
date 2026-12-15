@@ -1,0 +1,2 @@
+<?php echo $__env->make('email.shared.message', ['emailType' => 'contacto'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php /**PATH D:\JOSE\PROYECTOS\02_Transporte-EliosWeb\transportes-elio\transporte-backend\resources\views/email/formContacto.blade.php ENDPATH**/ ?>

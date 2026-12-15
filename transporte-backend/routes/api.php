@@ -22,6 +22,7 @@ use App\Http\Controllers\Api\BackupController;
 use App\Http\Controllers\Api\WebContactoMensajeController;
 use App\Http\Controllers\Api\ElioCmsController;
 use App\Http\Controllers\Api\ElioBolsaController;
+use App\Http\Controllers\Api\ElioUnidadesController;
 use Carbon\Carbon;
 
 /*
@@ -79,6 +80,7 @@ Route::get('/config/favicon', [AppFaviconController::class, 'obtener']);
 // Formularios públicos del sitio (Transportes Elio)
 Route::post('/web/cotizacion',  [ElioBolsaController::class, 'cotizacion'])->middleware('throttle:5,1');
 Route::post('/web/postulacion', [ElioBolsaController::class, 'postulacion'])->middleware('throttle:5,1');
+Route::post('/web/unidad-consulta', [ElioUnidadesController::class, 'consulta'])->middleware('throttle:5,1');
 
 Route::group(['middleware' => ['auth:api']], function () {
     Route::get('/email-template', [\App\Http\Controllers\Api\EmailTemplateController::class, 'index']);
@@ -204,6 +206,7 @@ Route::group(['middleware' => ['auth:api']], function () {
     // Web Contacto Mensajes (solo lectura admin)
     Route::get('/web_contacto_mensaje/listar',                    [WebContactoMensajeController::class, 'listar']);
     Route::get('/web_contacto_mensaje/obtener',                   [WebContactoMensajeController::class, 'obtener']);
+    Route::post('/web_contacto_mensaje/estado',                   [WebContactoMensajeController::class, 'estado']);
     Route::delete('/web_contacto_mensaje/eliminar',                [WebContactoMensajeController::class, 'eliminar']);
 
     
@@ -244,6 +247,20 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/elio-cms/whatsapp',               [ElioCmsController::class, 'guardarWhatsapp']);
 
     // Bolsa de trabajo
+    // Venta de unidades: catálogo, categorías y vista previa de la ficha
+    Route::get('/elio-unidades',                     [ElioUnidadesController::class, 'listar']);
+    Route::get('/elio-unidades/categorias',          [ElioUnidadesController::class, 'categorias']);
+    Route::post('/elio-unidades/categorias/guardar', [ElioUnidadesController::class, 'guardarCategoria']);
+    Route::post('/elio-unidades/categorias/ordenar', [ElioUnidadesController::class, 'ordenarCategorias']);
+    Route::post('/elio-unidades/categorias/eliminar',[ElioUnidadesController::class, 'eliminarCategoria']);
+    Route::post('/elio-unidades/guardar',            [ElioUnidadesController::class, 'guardar']);
+    Route::post('/elio-unidades/duplicar',           [ElioUnidadesController::class, 'duplicar']);
+    Route::post('/elio-unidades/cambiar',            [ElioUnidadesController::class, 'cambiar']);
+    Route::post('/elio-unidades/eliminar',           [ElioUnidadesController::class, 'eliminar']);
+    Route::post('/elio-unidades/imagen',             [ElioUnidadesController::class, 'imagen']);
+    Route::post('/elio-unidades/vista-previa',       [ElioUnidadesController::class, 'vistaPrevia']);
+    Route::get('/elio-unidades/{id}',                [ElioUnidadesController::class, 'obtener'])->whereNumber('id');
+
     Route::get('/elio-bolsa/convocatorias',          [ElioBolsaController::class, 'convocatorias']);
     Route::post('/elio-bolsa/convocatorias/guardar', [ElioBolsaController::class, 'guardarConvocatoria']);
     Route::post('/elio-bolsa/convocatorias/eliminar',[ElioBolsaController::class, 'eliminarConvocatoria']);
