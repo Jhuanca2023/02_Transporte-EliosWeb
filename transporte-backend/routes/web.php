@@ -98,6 +98,20 @@ Route::get('/cms-preview/{slug}', fn (string $slug) => response($slug === 'venta
     'X-Robots-Tag'  => 'noindex, nofollow',
 ]))->middleware('signed')->where('slug', implode('|', array_keys(\App\Support\ElioCms::PAGINAS)))->name('elio.preview');
 
+/*
+ | Fotos subidas (Spatie, disco «media»). El servidor web las entrega directo desde la carpeta
+ | pública; esta ruta solo actúa si no las encuentra ahí (p. ej. en cPanel, cuando se guardaron en
+ | laravel/public y el sitio se sirve desde public_html). Lee el archivo desde el disco donde se guardó.
+ */
+Route::get('/storage_/media/{ruta}', function (string $ruta) {
+    $ruta = str_replace('\\', '/', $ruta);
+    abort_if(str_contains($ruta, '..') || ! preg_match('/\.(webp|jpe?g|png|gif|avif)$/i', $ruta), 404);
+    $disco = \Illuminate\Support\Facades\Storage::disk('media');
+    abort_unless($disco->exists($ruta), 404);
+
+    return response()->file($disco->path($ruta), ['Cache-Control' => 'public, max-age=31536000, immutable']);
+})->where('ruta', '.*');
+
 Route::get('/robots.txt', fn () => response(
     "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /cms-preview\nDisallow: /unidad-preview\nDisallow: /storage/\n\n"
     ."Sitemap: ".\App\Support\ElioCms::abs('/sitemap.xml')."\n",
