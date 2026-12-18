@@ -99,18 +99,21 @@ Route::get('/cms-preview/{slug}', fn (string $slug) => response($slug === 'venta
 ]))->middleware('signed')->where('slug', implode('|', array_keys(\App\Support\ElioCms::PAGINAS)))->name('elio.preview');
 
 /*
- | Fotos subidas (Spatie, disco «media»). El servidor web las entrega directo desde la carpeta
- | pública; esta ruta solo actúa si no las encuentra ahí (p. ej. en cPanel, cuando se guardaron en
- | laravel/public y el sitio se sirve desde public_html). Lee el archivo desde el disco donde se guardó.
+ | Archivos subidos desde el panel (editor de páginas, unidades, plantillas de correo…).
+ | El servidor web los entrega directo desde la carpeta pública; estas rutas solo actúan si no los
+ | encuentra ahí. Pasa en cPanel cuando el disco de subidas quedó en Laravel/public y el sitio se
+ | sirve desde public_html (APP_PUBLIC_PATH vacío o configuración en caché): se leen desde donde
+ | realmente se guardaron. Solo imágenes y PDF; nunca rutas con «..».
  */
-Route::get('/storage_/media/{ruta}', function (string $ruta) {
-    $ruta = str_replace('\\', '/', $ruta);
-    abort_if(str_contains($ruta, '..') || ! preg_match('/\.(webp|jpe?g|png|gif|avif)$/i', $ruta), 404);
-    $disco = \Illuminate\Support\Facades\Storage::disk('media');
+Route::get('/{carpeta}/{ruta}', function (string $carpeta, string $ruta) {
+    $ruta = $carpeta.'/'.str_replace('\\', '/', $ruta);
+    abort_if(str_contains($ruta, '..') || ! preg_match('/\.(webp|jpe?g|png|gif|avif|svg|pdf)$/i', $ruta), 404);
+    $disco = \Illuminate\Support\Facades\Storage::disk('public_imagenes');
     abort_unless($disco->exists($ruta), 404);
+    $tipo = str_ends_with(strtolower($ruta), '.svg') ? ['Content-Type' => 'image/svg+xml', 'Content-Security-Policy' => "script-src 'none'"] : [];
 
-    return response()->file($disco->path($ruta), ['Cache-Control' => 'public, max-age=31536000, immutable']);
-})->where('ruta', '.*');
+    return response()->file($disco->path($ruta), ['Cache-Control' => 'public, max-age=31536000, immutable'] + $tipo);
+})->where(['carpeta' => 'imagenes|storage_|documentos', 'ruta' => '.*']);
 
 Route::get('/robots.txt', fn () => response(
     "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /cms-preview\nDisallow: /unidad-preview\nDisallow: /storage/\n\n"

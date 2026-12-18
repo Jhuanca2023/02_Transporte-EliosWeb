@@ -156,10 +156,18 @@ class EmailTemplate
         if (preg_match('#^https?://#i', $path)) {
             return $path;
         }
-        $file = public_path(ltrim($path, '/'));
-        $root = realpath(public_path());
-        $real = realpath($file);
-        if (! $real || ! str_starts_with(str_replace('\\', '/', $real), str_replace('\\', '/', $root).'/')) {
+        // El logo/banner se sube al disco de subidas; en cPanel su carpeta puede no ser la pública del sitio
+        $real = null;
+        $raices = array_unique([\Illuminate\Support\Facades\Storage::disk('public_imagenes')->path(''), public_path()]);
+        foreach ($raices as $raiz) {
+            $root = realpath($raiz);
+            $f = $root ? realpath($root.DIRECTORY_SEPARATOR.ltrim($path, '/')) : false;
+            if ($f && is_file($f) && str_starts_with(str_replace('\\', '/', $f), str_replace('\\', '/', $root).'/')) {
+                $real = $f;
+                break;
+            }
+        }
+        if (! $real) {
             return null;
         }
         if (! $preview && $message instanceof Message) {
