@@ -18,13 +18,6 @@
   var PHONE_RE = /^\+?[\d\s()-]{7,20}$/;
   var NAME_RE = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .-]+$/;
 
-  /* RUC peruano: prefijo válido y dígito verificador (módulo 11) */
-  function rucValido(v) {
-    if (!/^(10|15|16|17|20)\d{9}$/.test(v)) return false;
-    var suma = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2].reduce(function (t, peso, i) { return t + peso * +v[i]; }, 0);
-    return (11 - (suma % 11)) % 10 === +v[10];
-  }
-
   function formatSize(bytes) {
     return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
   }
@@ -42,10 +35,14 @@
         return NAME_RE.test(v) ? '' : 'Use solo letras y espacios.';
       case 'correo':
         return EMAIL_RE.test(v) ? '' : 'Ingrese un correo válido, por ejemplo nombre@empresa.com.';
+      case 'correo_confirmacion':
+        return EMAIL_RE.test(v) ? '' : 'Ingrese un correo válido, por ejemplo nombre@empresa.com.';
       case 'telefono':
         return PHONE_RE.test(v) && v.replace(/\D/g, '').length >= 7 ? '' : 'Ingrese un teléfono válido (mínimo 7 dígitos).';
+      case 'telefono_confirmacion':
+        return PHONE_RE.test(v) && v.replace(/\D/g, '').length >= 7 ? '' : 'Ingrese un teléfono válido (mínimo 7 dígitos).';
       case 'ruc':
-        return rucValido(v) ? '' : 'Ingrese un RUC válido de 11 dígitos.';
+        return /^(\d{8}|\d{11})$/.test(v) ? '' : 'Ingrese un RUC de 11 dígitos o un DNI de 8 dígitos.';
       case 'dni':
         return /^\d{8}$/.test(v) || /^[A-Za-z0-9]{8,12}$/.test(v) ? '' : 'Ingrese un DNI de 8 dígitos o un carné de extranjería válido.';
       default:
@@ -78,6 +75,14 @@
 
   function validate(el) {
     var msg = messageFor(el);
+    if (!msg && el.name === 'correo_confirmacion') {
+      var correo = el.form && el.form.elements.correo;
+      if (correo && el.value.trim() !== correo.value.trim()) msg = 'El correo repetido no coincide.';
+    }
+    if (!msg && el.name === 'telefono_confirmacion') {
+      var telefono = el.form && el.form.elements.telefono;
+      if (telefono && el.value.replace(/\D/g, '') !== telefono.value.replace(/\D/g, '')) msg = 'El teléfono repetido no coincide.';
+    }
     setState(el, msg);
     return !msg;
   }

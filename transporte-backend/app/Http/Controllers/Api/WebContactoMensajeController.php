@@ -33,7 +33,7 @@ class WebContactoMensajeController extends Controller
         if (! empty($d['q'])) {
             $like = '%' . addcslashes(trim($d['q']), '%_\\') . '%';
             $q->where(function ($w) use ($like) {
-                foreach (['nombre', 'apellido', 'email', 'telefono', 'empresa', 'ruc', 'asunto', 'unidad_codigo', 'unidad_titulo'] as $col) {
+                foreach (['nombre', 'apellido', 'email', 'telefono', 'empresa', 'ruc', 'departamento', 'asunto', 'unidad_codigo', 'unidad_titulo'] as $col) {
                     $w->orWhere($col, 'like', $like);
                 }
             });

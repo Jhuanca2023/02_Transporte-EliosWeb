@@ -40,8 +40,9 @@ class VentaUnidadesTest extends TestCase
     private function solicitud(string $slug, array $cambios = []): \Illuminate\Testing\TestResponse
     {
         return $this->postJson('/api/web/unidad-consulta', $cambios + [
-            'unidad' => $slug, 'nombre' => 'Cliente de prueba', 'correo' => 'cliente@ejemplo.com', 'telefono' => '999888777',
-            'ruc' => self::RUC, 'direccion' => 'Av. Ejército 123, Arequipa', 'mensaje' => '¿Tiene mantenimiento al día?', 'acepto' => 1,
+            'unidad' => $slug, 'nombre' => 'Cliente de prueba', 'correo' => 'cliente@ejemplo.com', 'correo_confirmacion' => 'cliente@ejemplo.com',
+            'telefono' => '999888777', 'telefono_confirmacion' => '999888777',
+            'ruc' => self::RUC, 'departamento' => 'Arequipa', 'mensaje' => '¿Tiene mantenimiento al día?', 'acepto' => 1,
         ]);
     }
 
@@ -93,8 +94,9 @@ class VentaUnidadesTest extends TestCase
         Mail::fake();
         $u = $this->crear($this->token());
 
-        $this->solicitud($u['slug'], ['ruc' => '20123456789'])->assertStatus(422)->assertJsonValidationErrors(['ruc']);
-        $this->solicitud($u['slug'], ['correo' => 'no-es-correo', 'direccion' => ''])->assertStatus(422)->assertJsonValidationErrors(['correo', 'direccion']);
+        $this->solicitud($u['slug'], ['ruc' => '123'])->assertStatus(422)->assertJsonValidationErrors(['ruc']);
+        $this->solicitud($u['slug'], ['correo' => 'no-es-correo', 'correo_confirmacion' => 'otro@ejemplo.com', 'departamento' => ''])->assertStatus(422)
+            ->assertJsonValidationErrors(['correo', 'correo_confirmacion', 'departamento']);
         $this->assertSame(0, DB::table('web_contacto_mensaje')->count());
 
         // El RUC es opcional: sin él también se acepta
@@ -109,12 +111,39 @@ class VentaUnidadesTest extends TestCase
         $this->assertSame($u['codigo'], $m->unidad_codigo);
         $this->assertStringEndsWith("/venta-de-unidades/{$u['slug']}", $m->unidad_url);
         $this->assertSame(self::RUC, $m->ruc);
+        $this->assertSame('Arequipa', $m->departamento);
         Mail::assertSent(ContactMessageMail::class, fn ($mail) => str_contains($mail->render(), $u['codigo']) && str_contains($mail->render(), self::RUC));
 
         // Una unidad vendida ya no recibe solicitudes
         DB::table('web_unidad')->where('id_unidad', $u['id_unidad'])->update(['estado' => 'vendida']);
         $this->solicitud($u['slug'])->assertStatus(422);
         $this->assertSame(1, DB::table('web_contacto_mensaje')->count());
+    }
+
+    public function test_solicitud_acepta_dni_de_ocho_digitos(): void
+    {
+        $u = $this->crear($this->token());
+
+        $this->solicitud($u['slug'], ['ruc' => '12345678'])->assertOk();
+        $this->assertSame('12345678', DB::table('web_contacto_mensaje')->value('ruc'));
+    }
+
+    public function test_solicitud_acepta_ruc_de_once_digitos_sin_validar_digito_verificador(): void
+    {
+        $u = $this->crear($this->token());
+
+        $this->solicitud($u['slug'], ['ruc' => '12345678912'])->assertOk();
+        $this->assertSame('12345678912', DB::table('web_contacto_mensaje')->value('ruc'));
+    }
+
+    public function test_solicitud_exige_confirmar_correo_y_telefono(): void
+    {
+        $u = $this->crear($this->token());
+
+        $this->solicitud($u['slug'], [
+            'correo_confirmacion' => 'otro@ejemplo.com',
+            'telefono_confirmacion' => '999888778',
+        ])->assertStatus(422)->assertJsonValidationErrors(['correo_confirmacion', 'telefono_confirmacion']);
     }
 
     public function test_panel_lista_unidades_y_mensajes_con_paginas_y_filtros(): void

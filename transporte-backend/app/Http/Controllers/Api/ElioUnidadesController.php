@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Rules\Ruc;
+use App\Rules\DocumentoIdentidad;
 use App\Support\AvisoContacto;
 use App\Support\CmsImageStorage;
 use App\Support\ElioCms;
@@ -356,21 +356,29 @@ class ElioUnidadesController extends Controller
         if (filled($request->input('web'))) {
             return $this->ok(null, 'Solicitud recibida'); // honeypot
         }
-        $request->merge(['ruc' => preg_replace('/\s+/', '', (string) $request->input('ruc'))]);
+        $request->merge([
+            'ruc' => preg_replace('/\s+/', '', (string) $request->input('ruc')),
+            'telefono' => preg_replace('/\D+/', '', (string) $request->input('telefono')),
+            'telefono_confirmacion' => preg_replace('/\D+/', '', (string) $request->input('telefono_confirmacion')),
+        ]);
         $d = $request->validate([
             'unidad'    => 'required|string|max:160',
             'nombre'    => 'required|string|min:3|max:120',
             'correo'    => 'required|email|max:160',
+            'correo_confirmacion' => 'required|email|max:160|same:correo',
             'telefono'  => ['required', 'string', 'max:20', 'regex:/^\+?[\d\s()-]{7,20}$/'],
-            'ruc'       => ['nullable', new Ruc()],
-            'direccion' => 'required|string|min:5|max:200',
+            'telefono_confirmacion' => ['required', 'string', 'max:20', 'regex:/^\+?[\d\s()-]{7,20}$/', 'same:telefono'],
+            'ruc'       => ['nullable', new DocumentoIdentidad()],
+            'departamento' => 'required|string|min:2|max:100',
             'mensaje'   => 'nullable|string|max:1500',
             'acepto'    => 'accepted',
         ], [
             'nombre.*'        => 'Ingrese su nombre completo o la razón social.',
             'correo.*'        => 'Ingrese un correo válido.',
+            'correo_confirmacion.*' => 'Repita el mismo correo electrónico.',
             'telefono.*'      => 'Ingrese un teléfono válido.',
-            'direccion.*'     => 'Ingrese su dirección.',
+            'telefono_confirmacion.*' => 'Repita el mismo teléfono.',
+            'departamento.*'  => 'Ingrese su departamento.',
             'mensaje.*'       => 'El mensaje puede tener hasta 1500 caracteres.',
             'acepto.*'        => 'Debe aceptar el tratamiento de sus datos.',
         ]);
@@ -385,7 +393,7 @@ class ElioUnidadesController extends Controller
             'email'             => $d['correo'],
             'telefono'          => strip_tags($d['telefono']),
             'ruc'               => filled($d['ruc'] ?? null) ? $d['ruc'] : null,
-            'direccion'         => strip_tags($d['direccion']),
+            'departamento'      => strip_tags($d['departamento']),
             'asunto'            => Str::limit("Información de la unidad {$u->codigo} · {$u->titulo}", 190),
             'producto_interes'  => Str::limit("{$u->codigo} · {$u->titulo}", 190),
             'tipo_servicio'     => 'Venta de unidades',

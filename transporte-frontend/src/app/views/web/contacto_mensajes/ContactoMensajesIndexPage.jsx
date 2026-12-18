@@ -136,8 +136,8 @@ function DetailPanel({ open, panelLeft, detail, onClose, onEstado }) {
     { icon: <EmailIcon sx={{ fontSize: 14 }} />, label: "Email", value: detail.email },
     { icon: <PhoneIcon sx={{ fontSize: 14 }} />, label: "Teléfono", value: detail.telefono },
     { icon: <BusinessIcon sx={{ fontSize: 14 }} />, label: "Empresa", value: detail.empresa },
-    { icon: <BadgeIcon sx={{ fontSize: 14 }} />, label: "RUC", value: detail.ruc },
-    { icon: <PlaceIcon sx={{ fontSize: 14 }} />, label: "Dirección", value: detail.direccion },
+    { icon: <BadgeIcon sx={{ fontSize: 14 }} />, label: "RUC / DNI", value: detail.ruc },
+    { icon: <PlaceIcon sx={{ fontSize: 14 }} />, label: "Departamento", value: detail.departamento },
     { icon: <CategoryIcon sx={{ fontSize: 14 }} />, label: "Asunto", value: detail.asunto || detail.producto_interes },
     { icon: <CalendarTodayIcon sx={{ fontSize: 14 }} />, label: "Mensaje recibido", value: fmtFecha(detail.created_at) },
     { icon: <CalendarTodayIcon sx={{ fontSize: 14 }} />, label: "Fecha de entrega solicitada", value: detail.fecha_mensaje ? new Date(`${detail.fecha_mensaje.slice(0, 10)}T12:00:00`).toLocaleDateString("es-PE") : null },
@@ -426,7 +426,7 @@ export default function ContactoMensajesIndexPage({ origenFijo = "", titulo = "M
                       <Box minWidth={0}>
                         <Typography sx={{ fontSize: "0.82rem", fontWeight: nuevo ? 800 : 600, color: "#0d2c47", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.nombre} {r.apellido}</Typography>
                         <Typography sx={{ fontSize: "0.68rem", color: "#64748b", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                          {[r.telefono, r.ruc ? `RUC ${r.ruc}` : r.email].filter(Boolean).join(" · ")}
+                          {[r.telefono, r.ruc ? `RUC/DNI ${r.ruc}` : r.email].filter(Boolean).join(" · ")}
                         </Typography>
                       </Box>
                     </TCell>

@@ -35,7 +35,7 @@
  };
  $tipo=$copy['nombre']??ucfirst($kind);
  $filas=match($kind){
-   'contacto'=>[['Nombre',$txt_nombre??''],['Empresa',$txt_empresa??''],['RUC',$txt_ruc??''],['Dirección',$txt_direccion??''],['Servicio',$txt_servicio??''],['Correo',$txt_email??''],['Teléfono',$txt_telefono??'']],
+   'contacto'=>[['Nombre',$txt_nombre??''],['Empresa',$txt_empresa??''],['RUC / DNI',$txt_ruc??''],['Departamento',$txt_departamento??''],['Servicio',$txt_servicio??''],['Correo',$txt_email??''],['Teléfono',$txt_telefono??'']],
    'postulacion'=>[['Nombre',$txt_nombre??''],['DNI',$txt_dni??''],['Correo',$txt_email??''],['Teléfono',$txt_telefono??''],['Ciudad',$txt_ciudad??''],['Licencia',$txt_licencia??''],['Experiencia',$txt_experiencia??''],['CV adjunto',$txt_cv??'']],
    default=>[],
  };

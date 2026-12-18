@@ -36,7 +36,7 @@ class ContactMessageMail extends Mailable
                 'txt_empresa' => $this->contacto->empresa,
                 'txt_servicio' => $this->contacto->tipo_servicio,
                 'txt_ruc' => $this->contacto->ruc,
-                'txt_direccion' => $this->contacto->direccion,
+                'txt_departamento' => $this->contacto->departamento,
                 'unidad' => $unidad,
                 'txt_mensaje' => $this->contacto->mensaje,
             ]);

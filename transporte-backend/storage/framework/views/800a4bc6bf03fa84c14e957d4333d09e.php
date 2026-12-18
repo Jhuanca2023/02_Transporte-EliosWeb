@@ -26,21 +26,33 @@
             <span class="field__error" id="fu-correo-error"></span>
           </div>
           <div class="field">
-            <label for="fu-telefono">Teléfono <span class="req" aria-hidden="true">*</span></label>
-            <input id="fu-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="+51 999 999 999" data-required-msg="Ingrese un teléfono de contacto." aria-describedby="fu-telefono-error">
-            <span class="field__error" id="fu-telefono-error"></span>
+            <label for="fu-correo-confirmacion">Repetir correo electrónico <span class="req" aria-hidden="true">*</span></label>
+            <input id="fu-correo-confirmacion" name="correo_confirmacion" type="email" autocomplete="email" inputmode="email" required maxlength="160" data-required-msg="Repita su correo electrónico." aria-describedby="fu-correo-confirmacion-error">
+            <span class="field__error" id="fu-correo-confirmacion-error"></span>
           </div>
         </div>
         <div class="form-row">
           <div class="field">
-            <label for="fu-ruc">RUC (opcional)</label>
-            <input id="fu-ruc" name="ruc" type="text" inputmode="numeric" maxlength="11" placeholder="11 dígitos" autocomplete="off" aria-describedby="fu-ruc-error">
+            <label for="fu-telefono">Teléfono <span class="req" aria-hidden="true">*</span></label>
+            <input id="fu-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="+51 999 999 999" data-required-msg="Ingrese un teléfono de contacto." aria-describedby="fu-telefono-error">
+            <span class="field__error" id="fu-telefono-error"></span>
+          </div>
+          <div class="field">
+            <label for="fu-telefono-confirmacion">Repetir teléfono <span class="req" aria-hidden="true">*</span></label>
+            <input id="fu-telefono-confirmacion" name="telefono_confirmacion" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="+51 999 999 999" data-required-msg="Repita su teléfono de contacto." aria-describedby="fu-telefono-confirmacion-error">
+            <span class="field__error" id="fu-telefono-confirmacion-error"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="fu-ruc">RUC / DNI (opcional)</label>
+            <input id="fu-ruc" name="ruc" type="text" inputmode="numeric" maxlength="11" placeholder="RUC (11) o DNI (8)" autocomplete="off" aria-describedby="fu-ruc-error">
             <span class="field__error" id="fu-ruc-error"></span>
           </div>
           <div class="field">
-            <label for="fu-direccion">Dirección <span class="req" aria-hidden="true">*</span></label>
-            <input id="fu-direccion" name="direccion" type="text" autocomplete="street-address" required minlength="5" maxlength="200" data-required-msg="Ingrese su dirección." aria-describedby="fu-direccion-error">
-            <span class="field__error" id="fu-direccion-error"></span>
+            <label for="fu-departamento">Departamento <span class="req" aria-hidden="true">*</span></label>
+            <input id="fu-departamento" name="departamento" type="text" autocomplete="address-level1" required minlength="2" maxlength="100" data-required-msg="Ingrese su departamento." aria-describedby="fu-departamento-error">
+            <span class="field__error" id="fu-departamento-error"></span>
           </div>
         </div>
         <div class="field">
